@@ -28,6 +28,7 @@ import TabletClaim from './tablet/actions/TabletClaim.tsx';
 import TabletStatusChange from './tablet/actions/TabletStatusChange.tsx';
 
 import { registerSW } from "virtual:pwa-register";
+import TabletBrowse from './tablet/actions/TabletBrowse.tsx';
 
 // add this to prompt for a refresh
 const updateSW = registerSW({
@@ -68,6 +69,7 @@ createRoot(document.getElementById('root')!).render(
                   <Route path="actions">
                     <Route path="claim" element={<TabletClaim />}/>
                     <Route path="status" element={<TabletStatusChange />}/>
+                    <Route path="browse" element={<TabletBrowse />}/>
                   </Route>
                 </Route>
               </Routes>

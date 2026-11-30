@@ -5,12 +5,12 @@ import LocaleTime from "../../lib/localeTime";
 import { UnifiedStaticData } from "../../lib/unifiedStaticData";
 import { cnw } from "../../lib/tailwindUtil";
 
-export default function TabletTaskData({ task }: { task: Task & { fscn: string } }) {
+export default function TabletTaskData({ task, isConfirm = true }: { task: Task & { fscn: string }, isConfirm?: boolean }) {
   const unifiedStaticState = useContext(UnifiedStaticData);
 
   return <div>
-    <h1 className="text-7xl font-bold mb-3">Comfirm <span style={{ fontFamily: "JetBrains Mono" }}>P{task.part.toString().padStart(3, "0")}</span></h1>
-    <p className="text-3xl text-gray-500 mb-3">Make sure that the data below is correct</p>
+    <h1 className="text-7xl font-bold mb-3">{isConfirm ? "Comfirm " : "Part "}<span style={{ fontFamily: "JetBrains Mono" }}>P{task.part.toString().padStart(3, "0")}</span></h1>
+    {isConfirm && <p className="text-3xl text-gray-500 mb-3">Make sure that the data below is correct</p>}
     <table className="w-full lg:w-lg border border-gray-700 overflow-hidden text-2xl">
       <tbody>
         <tr>

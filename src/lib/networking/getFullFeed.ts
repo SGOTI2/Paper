@@ -3,7 +3,7 @@ import { db } from "./firebase";
 import { convertFromDoc } from "./convertDoc";
 
 export default async function GetFullFeed(fscn: string, usingCache: boolean = false) {
-  console.log("req")
+  console.log(`Full Feed ${usingCache ? "local" : "remote"} request for fscn: ${fscn}`)
   const query_ = query(collection(db!, "/"+fscn));
   const docs = usingCache ? await getDocsFromCache(query_) : await getDocs(query_);
 

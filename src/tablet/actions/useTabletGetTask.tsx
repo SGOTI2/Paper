@@ -22,16 +22,24 @@ export default function useTabletGetTask(title: string, desc: string) {
     setProblems("Could not find that part")
   }
 
+  function goBack() {
+    setTask(undefined);
+    setProblems(undefined);
+  }
+
   return {
     task: task,
-    taskOverlay: <div className="p-5 flex flex-col lg:flex-row justify-between items-center h-full xl:mx-32">
-      <div>
-        <h1 className="text-7xl font-bold mb-3">{title}</h1>
-        <p className="text-3xl text-gray-500 mb-3">{desc}</p>
-        {problems && <p className="bg-red-500 rounded-full py-4 px-5 mb-3 text-xl">{problems}</p>}
-        <Link to="/tablet/home/" className="mt-3 py-4 bg-blue-500 rounded-xl text-xl px-6 cursor-pointer inline-block">Go Back</Link>
+    goBack: goBack,
+    taskOverlay: <div className="flex items-center justify-center h-full w-full">
+      <div className="p-5 flex flex-col lg:flex-row justify-between items-center lg:mx-16 lg:h-full lg:w-full xl:mx-32">
+        <div className="me-auto lg:me-3">
+          <h1 className="text-7xl font-bold mb-3 min-w-0 text-wrap">{title}</h1>
+          <p className="text-3xl text-gray-500 mb-3">{desc}</p>
+          {problems && <p className="bg-red-500 rounded-full py-4 px-5 mb-3 text-xl">{problems}</p>}
+          <Link to="/tablet/home/" className="my-3 py-4 bg-blue-500 rounded-xl text-xl px-6 cursor-pointer inline-block">Go Back</Link>
+        </div>
+        <BigNumpad defaultNumber={0} onSubmit={findPart} usePartPrefix/>
       </div>
-      <BigNumpad defaultNumber={0} onSubmit={findPart} />
     </div>
   }
 }

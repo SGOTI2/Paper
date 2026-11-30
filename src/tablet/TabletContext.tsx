@@ -1,5 +1,7 @@
 import { createContext, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
+import { FeedManagerProvider } from "../lib/feedManager";
+import TabletFeedAcquisition from "./TabletFeedAcquisition";
 
 type ContextType = {
   SID?: number
@@ -40,7 +42,10 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
       setLastInteraction: setLastInteraction,
       logout: logout
     }}>
-      {children}
+      <FeedManagerProvider>
+        <TabletFeedAcquisition />
+        {children}
+      </FeedManagerProvider>
     </TabletContext>
   )
 }

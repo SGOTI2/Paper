@@ -39,18 +39,18 @@ export default function TabletClaim() {
       return;
     }
     setLoading(false);
-    navigate("/tablet/home")
+    navigate("/tablet/home");
   }
   
-  const { task, taskOverlay } = useTabletGetTask("Claim Part", "Please Input the Part ID");
+  const { task, goBack, taskOverlay } = useTabletGetTask("Claim Part", "Please Input the Part ID");
   if (!task) return taskOverlay;
 
-  return <div className="p-5 flex flex-col lg:flex-row justify-between items-center h-full xl:mx-32">
+  return <div className="p-5 flex flex-col lg:flex-row justify-between items-center h-full m-12 my-4 lg:my-12 xl:mx-32">
     <TabletTaskData task={task} />
-    <div>
+    <div className="">
       <h4 className="text-4xl font-semibold mb-3">Is the Part Correct?</h4>
       <div className="flex gap-3">
-        <button className={cnw("p-3 bg-red-500 rounded-xl text-2xl font-bold px-6 cursor-pointer", "opacity-45", comfirmed !== false)} onClick={() => setComfirmed(false)}>No</button>
+        <button className={cnw("p-3 bg-red-500 rounded-xl text-2xl font-bold px-6 cursor-pointer", "opacity-45", comfirmed !== false)} onClick={() => {setComfirmed(null);goBack();}}>No</button>
         <button className={cnw("p-3 bg-green-500 rounded-xl text-2xl font-bold px-6 cursor-pointer", "opacity-45", comfirmed !== true)} onClick={() => setComfirmed(true)}>Yes</button>
       </div>
       <h4 className="text-4xl font-semibold mb-3 mt-12">Are You Starting Now?</h4>

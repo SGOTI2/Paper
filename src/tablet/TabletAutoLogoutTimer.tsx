@@ -14,7 +14,7 @@ export default function TabletAutoLogoutTimer() {
   const hasCompleted = useRef(false);
 
   const onCountdownComplete = () => {
-    tabletContext.logout()
+    // tabletContext.logout()
     hasCompleted.current = false;
     setRemaining(60 * 1000 - 1);
   };
@@ -49,12 +49,14 @@ export default function TabletAutoLogoutTimer() {
       window.addEventListener("mousedown", eventCallback);
       window.addEventListener("touchstart", eventCallback);
       window.addEventListener("touchend", eventCallback);
+      window.addEventListener("scroll", eventCallback);
       return () => {
           window.removeEventListener("keydown", eventCallback);
           window.removeEventListener("mousemove", eventCallback);
           window.removeEventListener("mousedown", eventCallback);
           window.removeEventListener("touchstart", eventCallback);
           window.removeEventListener("touchend", eventCallback);
+          window.removeEventListener("scroll", eventCallback);
       };
   }, [eventCallback]);
 

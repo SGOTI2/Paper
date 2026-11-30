@@ -22,12 +22,14 @@ export default function TabletLogin() {
     navigate("/tablet/home")
   }
 
-  return <div className="p-5 flex flex-col lg:flex-row justify-between items-center h-full xl:mx-32">
-    <div>
-      <h1 className="text-7xl font-bold mb-3">Quick Login</h1>
-      <p className="text-3xl text-gray-500 mb-3">Please enter your student code</p>
-      {problems && <p className="bg-red-500 rounded-full py-4 px-5 mb-3 text-xl">{problems}</p>}
+  return <div className="flex items-center justify-center h-full w-full">
+    <div className="p-5 flex flex-col lg:flex-row justify-between items-center lg:mx-16 lg:h-full lg:w-full xl:mx-32">
+      <div>
+        <h1 className="text-7xl font-bold mb-3">Quick Login</h1>
+        <p className="text-3xl text-gray-500 mb-3">Please enter your student code</p>
+        {problems && <p className="bg-red-500 rounded-full py-4 px-5 mb-3 text-xl">{problems}</p>}
+      </div>
+      <BigNumpad defaultNumber={0} onSubmit={login} />
     </div>
-    <BigNumpad defaultNumber={0} onSubmit={login} />
   </div>
 }

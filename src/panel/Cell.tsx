@@ -8,14 +8,16 @@ import useOverflow from "./useOverflow";
 import { UnifiedStaticData } from "../lib/unifiedStaticData";
 
 // DataKey represents the key in `task` that this cell represents
-export default function Cell({ task, dataKey }: { task: Task, dataKey: keyof Task }) {
+export default function Cell({ task, dataKey, listStyle = false }: { task: Task, dataKey: keyof Task, listStyle?: boolean }) {
   const { ref, overflowing, overflowingAmount } = useOverflow<HTMLTableCellElement>();
   const unifiedStaticState = useContext(UnifiedStaticData);
 
   return (
     <td 
       className={cnw(
-        "relative border border-gray-700 py-1.5 ps-2 overflow-hidden whitespace-nowrap",
+        "relative overflow-hidden whitespace-nowrap",
+        "border border-gray-700 py-1.5 ps-2", !listStyle,
+        "py-4 ps-5", listStyle,
         "bg-red-500/40",   dataKey == "priority" && task.priority == TaskPriority.High,
         "bg-yellow-500/40",dataKey == "priority" && task.priority == TaskPriority.Medium,
         "bg-blue-500/40",  dataKey == "priority" && task.priority == TaskPriority.Low,
@@ -26,13 +28,14 @@ export default function Cell({ task, dataKey }: { task: Task, dataKey: keyof Tas
         "bg-gray-500/40",  dataKey == "status" && task.status == TaskStatus.Outdated,
         "line-through", task.status == TaskStatus.Outdated,
         "opacity-20", ([TaskStatus.Outdated, TaskStatus.Done, TaskStatus.Hold] as number[]).includes(task.status),
-        "seeMe", task.priority == TaskPriority.Urgent || (task.due < new Date() && ([TaskStatus.InProgress, TaskStatus.NotStarted] as number[]).includes(task.status)),
+        "seeMe", !listStyle && (task.priority == TaskPriority.Urgent || (task.due < new Date() && ([TaskStatus.InProgress, TaskStatus.NotStarted] as number[]).includes(task.status))),
       )} 
       ref={ref}
     >
       <span 
         className={cnw(
-          "top-1.5", 
+          "top-1.5", !listStyle,
+          "top-4", listStyle,
           "marquee", overflowing
         )} 
         style={{

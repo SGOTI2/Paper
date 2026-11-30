@@ -8,18 +8,18 @@ function NumpadButton({ children, onClick, className = "" }: { children: ReactNo
   </button>
 }
 
-export default function BigNumpad({defaultNumber, onSubmit}: { defaultNumber: number, onSubmit: (num: number) => void }) {
+export default function BigNumpad({defaultNumber, onSubmit, usePartPrefix = false}: { defaultNumber: number, onSubmit: (num: number) => void, usePartPrefix?: boolean }) {
   const [num, setNumber] = useState<number>(defaultNumber);
 
   return <div className="rounded-xl border border-gray-700 bg-gray-900 p-6 w-100 max-h-full aspect-5/8" style={{ fontFamily: "JetBrains Mono" }}>
     <input 
       className="w-full text-9xl my-6 mt-2 text-center"
-      type="number" 
-      value={num} 
+      value={usePartPrefix ? "P" + num.toString().padStart(3, "0") : num.toString()}
       onChange={(e) => {
-        if (e.target.valueAsNumber) {
-          setNumber(e.target.valueAsNumber)
-          e.target.value = e.target.valueAsNumber.toString()
+        let value = parseInt(e.target.value.toLowerCase().replace("P", ""))
+        if (value) {
+          setNumber(value)
+          e.target.value = usePartPrefix ? "P" + value.toString().padStart(3, "0") : value.toString()
         } else {
           setNumber(0)
         }
