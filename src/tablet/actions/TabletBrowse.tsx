@@ -25,7 +25,7 @@ export default function TabletBrowse() {
   const feedManager = useContext(FeedManager);
   const unifiedStaticState = useContext(UnifiedStaticData);
 
-  const [selectedTask, setSelectedTask] = useState<Task & { fscn: string } | null>(null);
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [searchText, setSearchText] = useState<string>("");
 
   function searchFilter(task: Task) {
@@ -77,10 +77,10 @@ export default function TabletBrowse() {
       </div>
     </div>
     <div>
-      {Object.entries(feedManager.feeds).map((([fscn, feed]) => ((feed.data.length === 0 && searchText === "") || ((feed?.data ?? []) as Task[]).filter(searchFilter).length !== 0) && <>
-        <h4 className="text-3xl lg:text-3xl font-bold mb-3">{unifiedStaticState.fscnMapping[fscn]}</h4>
+      {Object.entries(feedManager.feeds).filter((feed) => feed[1].isDependent).map((([feedId, feed]) => ((feed.data.length === 0 && searchText === "") || ((feed?.data ?? []) as Task[]).filter(searchFilter).length !== 0) && <>
+        <h4 className="text-3xl lg:text-3xl font-bold mb-3">{feedId}</h4>
         <div className="flex-1 relative overflow-hidden mb-12">
-          {(!feed           && (<FeedError>FSCN "{fscn}" does not have a feed in feedManager</FeedError>)) ||
+          {(!feed           && (<FeedError>Feed {feedId} does not have a feed in feedManager</FeedError>)) ||
           (feed.isAcquiring && (<FeedError>Acquiring Live Feed</FeedError>)) ||
           (!feed.available  && (<FeedError>Feed Unavilable - Not attempting to connect</FeedError>)) ||
             <div className="overflow-y-scroll h-full">
@@ -101,7 +101,7 @@ export default function TabletBrowse() {
                   </tr>))}
                   {((feed?.data ?? []) as Task[]).filter(searchFilter).map((task, taskIndex) => (
                     <tr className="leading-none overflow-hidden h-4 bg-gray-800/30" key={taskIndex} onClick={() => {
-                      setSelectedTask({...task, fscn: fscn});
+                      setSelectedTask(task);
                     }}>
                       {(["status", "name", "priority", "part", "owner"] as Array<keyof Task>).map((dataKey) => 
                         <Cell task={task} dataKey={dataKey} key={taskIndex+dataKey} listStyle/>

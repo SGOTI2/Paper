@@ -19,20 +19,20 @@ type FormData = {
   part: string;
   qty: string;
   due: string;
-  fscn: string;
+  machine: number;
 };
 
 type ValidationErrors = Partial<Record<keyof FormData, string>>;
 
 const initialForm: FormData = {
-  status: -1,
+  status: 0,
   name: "",
   subteam: -1,
   priority: 0,
   part: "",
   qty: "",
   due: "",
-  fscn: ""
+  machine: 0
 };
 
 export default function TaskAdder() {
@@ -51,7 +51,7 @@ export default function TaskAdder() {
     setForm(produce((draft) => {
       draft[key] = value;
     }));
-    if (key == "part" || key == "fscn") {
+    if (key == "part") {
       setEligibleForAdd(false);
     }
   }
@@ -62,8 +62,8 @@ export default function TaskAdder() {
     if (values.status < 0)
       issues.status = "Please select a status.";
 
-    if (!values.fscn.trim())
-      issues.fscn = "Please select a machine.";
+    if (values.machine < 0)
+      issues.machine = "Please select a machine.";
 
     if (!values.name.trim())
       issues.name = "Field cannot be empty.";
@@ -111,19 +111,20 @@ export default function TaskAdder() {
       due: Timestamp.fromDate(new Date(form.due)),
       owner: -1
     };
-
+    
     setLoading(true);
 
     try {
       if (eligibleForAdd) {
-        await sendTask(form.fscn.trim(), data);
+        await sendTask(data);
         setForm(initialForm);
       } else {
-        await fullUpdateTask(form.fscn.trim(), data);
+        await fullUpdateTask(data);
+        setForm(initialForm);
       }
     } catch (e: any) {
       if ((e as FirestoreError).code == "not-found") {
-        setErr("That part number does not exist for the selected manufacturer")
+        setErr("That part number does not exist")
         setEligibleForAdd(true);
       } else {
         setErr((e as FirestoreError).code);
@@ -202,20 +203,20 @@ export default function TaskAdder() {
           </label>
           <select
             className={inputStyle}
-            value={form.fscn}
+            value={form.machine}
             onChange={(e) =>
-              updateField("fscn", e.target.value)
+              updateField("machine", Number(e.target.value))
             }
           >
             <option value={""}>Select...</option>
 
-            {Object.entries(unifiedStaticState.fscnMapping).map((option) => (
+            {Object.entries(unifiedStaticState.machineMapping).map((option) => (
               <option key={option[0]} value={option[0]}>
                 {option[1]}
               </option>
             ))}
           </select>
-          {errorText("fscn")}
+          {errorText("machine")}
         </div>
 
         <div>

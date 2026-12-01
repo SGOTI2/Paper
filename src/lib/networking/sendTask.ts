@@ -12,6 +12,6 @@ export type TaskData = {
   owner: number
 }
 
-export default async function sendTask(fscn: string, data: TaskData) {
-  await setDoc(doc(db!, fscn, data.pid.toString()), data);
+export default async function sendTask(data: TaskData) {
+  await setDoc(doc(db!, "parts", data.pid.toString()), data);
 }

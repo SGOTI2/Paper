@@ -24,7 +24,7 @@ export default function TabletClaim() {
     }
     setLoading(true);
     try {
-      await quickUpdateTask(task?.fscn, {
+      await quickUpdateTask({
         pid: task.part,
         owner: tabletContext.SID,
         status: startingNow ? TaskStatus.InProgress : task.status

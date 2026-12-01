@@ -1,21 +1,18 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import BigNumpad from "../BigNumpad";
 import GetFullFeed from "../../lib/networking/getFullFeed";
-import { UnifiedStaticData } from "../../lib/unifiedStaticData";
 import type { Task } from "../../lib/Task";
 import { Link } from "react-router";
+import { collection } from "firebase/firestore";
+import { db } from "../../lib/networking/firebase";
 
 export default function useTabletGetTask(title: string, desc: string) {
-  const unifiedStaticState = useContext(UnifiedStaticData);
-  const [task, setTask] = useState<Task & { fscn: string }>();
+  const [task, setTask] = useState<Task>();
   const [problems, setProblems] = useState<string>();
 
   async function findPart(partNumber: number) {
     if (!partNumber) return setProblems("Enter a number please");
-    const feedPromises = unifiedStaticState.fscn.map((fscn) =>
-      GetFullFeed(fscn, true).then((tasks) => tasks.filter((t) => t && t.part === partNumber).map((v) => {return {fscn: fscn, ...v as Task}}))
-    )
-    const tasks = (await Promise.allSettled(feedPromises)).flatMap((v) => v.status == "fulfilled" ? v.value : []);
+    const tasks = (await GetFullFeed(collection(db!, "parts"), true).then((tasks) => tasks.filter((t) => t && t.part === partNumber))).filter((v) => v != undefined);
     if (tasks.length !== 0)
       return setTask(tasks[0]);
     

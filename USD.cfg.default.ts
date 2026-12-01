@@ -7,13 +7,12 @@ export default {
     4: "Intake",
     5: "Hang",
     6: "RCS",
-  }, 
-  fscn: ["LEXAN_CNC", "CNC", "WOOD_LASER", "SHOP"],
-  fscnMapping: {
-    "LEXAN_CNC": "Lexan CNC",
-    "CNC": "Metal CNC",
-    "WOOD_LASER": "Laser",
-    "SHOP": "Shop",
+  },
+  machines: [0, 1, 2],
+  machineMapping: {
+    0: "CNC",
+    1: "Laser",
+    2: "Shop"
   },
   SINNCT: {}
 }

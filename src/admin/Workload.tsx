@@ -4,7 +4,6 @@ import Cell from "../panel/Cell";
 import { useContext, type ReactNode } from "react";
 import { FeedManager } from "../lib/feedManager";
 import { UnifiedStaticData } from "../lib/unifiedStaticData";
-import TabletFeedAcquisition from "../tablet/TabletFeedAcquisition";
 
 export default function AdminWorkload() {
   const feedManager = useContext(FeedManager);

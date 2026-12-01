@@ -27,7 +27,7 @@ export default function TabletStatusChange() {
     }
     setLoading(true);
     try {
-      await quickUpdateTask(task?.fscn, {
+      await quickUpdateTask({
         pid: task.part,
         owner: tabletContext.SID,
         status: status

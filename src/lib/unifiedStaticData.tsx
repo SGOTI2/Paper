@@ -7,16 +7,16 @@ type ContextType = {
   subteamMapping: {
     [k: number]: string
   }
-  fscn: string[] // FireStore Collection Name - The internal name for a panel feed in the database
-  fscnMapping: {
-    [fscn: string]: string // FSCN -> Human Text
+  machines: number[]
+  machineMapping: {
+    [machineId: number]: string
   }
   SINNCT: { // Student Identification Number Name Conversion Table
     [SID: number]: string // Student Identification Number
   }
 }
 
-const providerlessContext: ContextType = {subteamMapping: {}, fscn: [], fscnMapping: {}, SINNCT: {}}
+const providerlessContext: ContextType = {subteamMapping: {}, machines: [], machineMapping: {}, SINNCT: {}}
 
 export const UnifiedStaticData = createContext(providerlessContext)
 

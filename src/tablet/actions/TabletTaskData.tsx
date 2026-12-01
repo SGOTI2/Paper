@@ -5,7 +5,7 @@ import LocaleTime from "../../lib/localeTime";
 import { UnifiedStaticData } from "../../lib/unifiedStaticData";
 import { cnw } from "../../lib/tailwindUtil";
 
-export default function TabletTaskData({ task, isConfirm = true }: { task: Task & { fscn: string }, isConfirm?: boolean }) {
+export default function TabletTaskData({ task, isConfirm = true }: { task: Task, isConfirm?: boolean }) {
   const unifiedStaticState = useContext(UnifiedStaticData);
 
   return <div>
@@ -33,7 +33,7 @@ export default function TabletTaskData({ task, isConfirm = true }: { task: Task 
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Machine</td>
-          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{unifiedStaticState.fscnMapping[task.fscn]}</td>
+          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{unifiedStaticState.machineMapping[task.machine]}</td>
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Subteam</td>

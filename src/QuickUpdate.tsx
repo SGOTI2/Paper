@@ -1,11 +1,11 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { TaskStatus } from "./lib/Task";
 import { separateByCamelCase } from "./lib/util";
 import { UnifiedStaticData } from "./lib/unifiedStaticData";
 import { produce } from "immer";
 import { FirestoreError } from "firebase/firestore";
 import { quickUpdateTask, type QuickTaskData } from "./lib/networking/updateTask";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { cnw } from "./lib/tailwindUtil";
 import { MdCheck } from "react-icons/md";
 import deleteTask from "./lib/networking/deleteTask";
@@ -15,19 +15,18 @@ const statusOptions = Object.keys(TaskStatus).map((v) => separateByCamelCase(v))
 type FormData = {
   status: number;
   part: string;
-  fscn: string;
+  machine: number;
 };
 
 type ValidationErrors = Partial<Record<keyof FormData, string>>;
 
 const initialForm: FormData = {
-  status: -1,
+  status: 0,
   part: "",
-  fscn: ""
+  machine: 0
 };
 
 export default function QuickUpdate() {
-  const [searchParams] = useSearchParams({ p: "", f: "" });
   const unifiedStaticState = useContext(UnifiedStaticData);
 
   const [form, setForm] = useState<FormData>(initialForm);
@@ -51,8 +50,8 @@ export default function QuickUpdate() {
     if (values.status < 0 && !willDelete) // IDC about weather the status is correct if were deleting it anyways
       issues.status = "Please select a status.";
 
-    if (!values.fscn.trim())
-      issues.fscn = "Please select a machine.";
+    if (values.machine < 0)
+      issues.machine = "Please select a machine.";
 
     if (!values.part.trim())
       issues.part = "Field cannot be empty.";
@@ -82,13 +81,13 @@ export default function QuickUpdate() {
 
     try {
       if (willDelete) {
-        await deleteTask(form.fscn.trim(), data.pid);
+        await deleteTask(data.pid);
       } else {
-        await quickUpdateTask(form.fscn.trim(), data);
+        await quickUpdateTask(data);
       }
     } catch (e: any) {
       if ((e as FirestoreError).code == "not-found") {
-        setErr("That part number does not exist for the selected manufacturer")
+        setErr("That part number does not exist")
       } else {
         setErr((e as FirestoreError).code);
       }
@@ -100,14 +99,6 @@ export default function QuickUpdate() {
 
     setForm(initialForm);
   }
-
-  useEffect(() => {
-    updateField("part", searchParams.get("p") ?? "");
-    const supposedFSCN = searchParams.get("f") ?? "";
-    if (unifiedStaticState.fscn.find((k) => k == supposedFSCN)) {
-      updateField("fscn", supposedFSCN);
-    }
-  }, [searchParams, unifiedStaticState.fscn]);
 
   const inputStyle =
     "bg-gray-900 px-3 py-2 border rounded border-gray-800 placeholder-gray-500 outline-none focus:border-blue-500 w-full";
@@ -147,20 +138,20 @@ export default function QuickUpdate() {
           </label>
           <select
             className={inputStyle}
-            value={form.fscn}
+            value={form.machine}
             onChange={(e) =>
-              updateField("fscn", e.target.value)
+              updateField("machine", Number(e.target.value))
             }
           >
             <option value={""}>Select...</option>
 
-            {Object.entries(unifiedStaticState.fscnMapping).map((option) => (
+            {Object.entries(unifiedStaticState.machineMapping).map((option) => (
               <option key={option[0]} value={option[0]}>
                 {option[1]}
               </option>
             ))}
           </select>
-          {errorText("fscn")}
+          {errorText("machine")}
         </div>
 
         <div>

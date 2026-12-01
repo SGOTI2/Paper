@@ -63,10 +63,10 @@ function SDM_() {
     DEVICE ALLOW: {authContext.isAllowedThisDevice ? "True" : "False"}<br/>
     --- USD ---<br/>
     USD MODIFED (STORED) CONFIG: {USDUsingStoredConfig ? "True" : "False"}<br/>
-    USD FSCN LENGTH: {unifiedStaticData.fscn.length}<br/>
-    USD FSCN MAPPING LENGTH: {Object.keys(unifiedStaticData.fscnMapping).length}<br/>
-    {Object.entries(unifiedStaticData.fscnMapping).map(([fscn, name]) => <>
-      | FSCN {fscn} -&gt; {name}<br/>
+    USD MACHINE LENGTH: {unifiedStaticData.machines.length}<br/>
+    USD MACHINE MAPPING LENGTH: {Object.keys(unifiedStaticData.machineMapping).length}<br/>
+    {Object.entries(unifiedStaticData.machineMapping).map(([machine, name]) => <>
+      | MACHINE {machine} -&gt; {name}<br/>
     </>)}
     USD SINNCT LENGTH: {Object.keys(unifiedStaticData.SINNCT).length}<br/>
     {Object.entries(unifiedStaticData.SINNCT).map(([studentId, student]) => <>
@@ -78,14 +78,19 @@ function SDM_() {
     </>)}
     --- FEEDS ---<br/>
     FEEDS: {Object.keys(feedManager.feeds).length}<br/>
-    {Object.entries(feedManager.feeds).map(([fscn, feed], index) => <>
+    {Object.entries(feedManager.feeds).map(([feedId, feed], index) => <>
       - FEED {index+1} - <br/>
-      FEED {index+1} FSCN: {fscn} <br/>
-      FEED {index+1} Name: {feed.name} <br/>
-      FEED {index+1} Available: {feed.available ? "True" : "False"} <br/>
-      FEED {index+1} Is Acquiring: {feed.isAcquiring ? "True" : "False"} <br/>
-      FEED {index+1} Last Update: {feed.latestUpdate.toISOString()} <br/>
-      FEED {index+1} Data Length: {feed.data.length} <br/>
+      FEED {index+1} ID: {feedId} <br/>
+      FEED {index+1} DEPENDENT: {feed.isDependent ? "True" : "False"} <br/>
+      {feed.isDependent ? <>
+        | PARENT FEED: {feed.hookFeedId}<br/>
+      </> : <>
+        | DEPENDENT FEEDS: {feed.hooks.join(", ")}<br/>
+      </>}
+      FEED {index+1} AVAILABLE: {feed.available ? "True" : "False"} <br/>
+      FEED {index+1} IS ACQUIRING: {feed.isAcquiring ? "True" : "False"} <br/>
+      FEED {index+1} LAST UPDATE: {feed.latestUpdate.toISOString()} <br/>
+      FEED {index+1} DATA LENGTH: {feed.data.length} <br/>
     </>)}
   </p>
 }

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import Version, { obfuscate } from "./Version";
 import LivePanel from "./LivePanel";
 import { UnifiedStaticData } from "../lib/unifiedStaticData";
@@ -9,10 +9,27 @@ import { Link } from "react-router";
 import { fingerprint } from "../auth/Fingerprinting";
 
 import './AuthAlertBackground.css'
+import { FeedManager } from "../lib/feedManager";
+import { collection } from "firebase/firestore";
+import { db } from "../lib/networking/firebase";
 
 export default function PanelAggregator() {
   const authContext = useContext(AuthContext);
   const unifiedStaticState = useContext(UnifiedStaticData);
+  const feedManager = useContext(FeedManager);
+
+  useEffect(() => {
+    if (authContext.user && authContext.claims?.feedAllow && authContext.claims?.verified && authContext.isAllowedThisDevice) {
+      (async () => {
+        feedManager.acquireFeed({
+          feedID: "allParts",
+          name: "All Parts",
+          hookFeed: false,
+          collectionRef: collection(db!, "/parts")
+        })
+      })();
+    }
+  }, [authContext])
 
   const _401 = !authContext.user;
   const _403 = authContext.user && (!authContext.claims?.feedAllow || !authContext.claims?.verified || !authContext.isAllowedThisDevice);
@@ -66,6 +83,7 @@ export default function PanelAggregator() {
     )
   }
 
+
   return (
     <div className="flex-1 pb-5 flex flex-col h-dvh">
       <div className="flex justify-even px-5">
@@ -73,7 +91,7 @@ export default function PanelAggregator() {
           <Time />
         </div>
         <small className="flex-1 text-center text-gray-500 pt-1 hidden lg:block">
-          Paper <Version />
+          PAPER <Version />
         </small>
         <div className="flex-1 text-right pt-5">
           <h3 className="text-base md:text-xl">Parts</h3>
@@ -81,8 +99,16 @@ export default function PanelAggregator() {
         </div>
       </div>
       <div className="flex-1 py-5 gap-5 px-5 grid xl:grid-cols-2 grid-cols-1 overflow-scroll h-full">
-        {unifiedStaticState.fscn.map((fscn, i) => // TODO: Make it so ya can organzize this
-          <LivePanel fscn={fscn} key={i}/>
+        {unifiedStaticState.machines.map((machine, i) => // TODO: Make it so ya can organzize this
+          <LivePanel feedSettings={{
+            feedID: "machine"+machine,
+            name: unifiedStaticState.machineMapping[machine],
+            hookFeed: true,
+            hookFeedId: "allParts",
+            hookCondition: (task) => {
+              return task.machine === machine;
+            },
+          }} key={i}/>
         )}
       </div>
     </div>

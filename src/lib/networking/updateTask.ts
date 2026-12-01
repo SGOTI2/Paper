@@ -8,10 +8,10 @@ export type QuickTaskData = {
   pid: number,
 }
 
-export async function quickUpdateTask(fscn: string, data: QuickTaskData) {
-  await updateDoc(doc(db!, fscn, data.pid.toString()), data);
+export async function quickUpdateTask(data: QuickTaskData) {
+  await updateDoc(doc(db!, "parts", data.pid.toString()), data);
 }
 
-export async function fullUpdateTask(fscn: string, data: TaskData) {
-  await updateDoc(doc(db!, fscn, data.pid.toString()), data);
+export async function fullUpdateTask(data: TaskData) {
+  await updateDoc(doc(db!, "parts", data.pid.toString()), data);
 }

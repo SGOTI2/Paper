@@ -26,5 +26,6 @@ export type Task = {
   qty: number,
   due: Date,
   owner: number,
+  machine: number,
   id: string
 };

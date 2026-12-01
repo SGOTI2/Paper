@@ -1,7 +1,9 @@
-import { createContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { FeedManagerProvider } from "../lib/feedManager";
-import TabletFeedAcquisition from "./TabletFeedAcquisition";
+import { FeedManager } from "../lib/feedManager";
+import { AuthContext } from "../auth/AuthWrapper";
+import { collection } from "firebase/firestore";
+import { db } from "../lib/networking/firebase";
 
 type ContextType = {
   SID?: number
@@ -18,6 +20,8 @@ const providerlessContext: ContextType = {setSID: () => {}, setUsername: () => {
 export const TabletContext = createContext(providerlessContext);
 
 export function TabletContextProvider({ children }: { children: ReactNode }) {
+  const feedManager = useContext(FeedManager);
+  const authContext = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [SID, setSID] = useState<number>();
@@ -32,6 +36,19 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
     navigate("/tablet/login");
   }
 
+  useEffect(() => {
+    if (authContext.user && authContext.claims?.feedAllow && authContext.claims?.verified && authContext.isAllowedThisDevice) {
+      (async () => {
+        feedManager.acquireFeed({
+          feedID: "allParts",
+          name: "All Parts",
+          hookFeed: false,
+          collectionRef: collection(db!, "/parts")
+        })
+      })();
+    }
+  }, [authContext])
+
   return (
     <TabletContext value={{
       SID: SID,
@@ -42,7 +59,6 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
       setLastInteraction: setLastInteraction,
       logout: logout
     }}>
-      <TabletFeedAcquisition />
       {children}
     </TabletContext>
   )
