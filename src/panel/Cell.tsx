@@ -40,7 +40,7 @@ export default function Cell({ task, dataKey, listStyle = false }: { task: Task,
         )} 
         style={{
           "--overflow": `${overflowingAmount}px`,
-          "--duration": `${Math.pow(overflowingAmount,0.6)/10}s`
+          "--duration": `${Math.pow(overflowingAmount,0.8)/8}s`
         } as React.CSSProperties}
       >
         {(() => {

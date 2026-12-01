@@ -42,10 +42,8 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
       setLastInteraction: setLastInteraction,
       logout: logout
     }}>
-      <FeedManagerProvider>
-        <TabletFeedAcquisition />
-        {children}
-      </FeedManagerProvider>
+      <TabletFeedAcquisition />
+      {children}
     </TabletContext>
   )
 }

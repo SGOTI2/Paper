@@ -12,7 +12,7 @@ export default function Navbar({ className }: { className?: string }) {
       <div className="inline-flex items-center">
         <Link to={"/"} className="inline-flex justify-start items-center gap-3">
           <img src="/favicon.svg" className="h-5"/>
-          <h6 className="hidden md:block">Paper</h6>
+          <h6 className="hidden md:block">PAPER</h6>
         </Link>
       </div>
       <Link to={"/addTask"}  className="inline-flex justify-center items-center gap-1 h-6"><MdAdd size={24}/>Add Task</Link>

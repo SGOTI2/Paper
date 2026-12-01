@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Routes, Route, HashRouter } from "react-router";
+import { Routes, Route, HashRouter, Navigate } from "react-router";
 import './index.css'
 import NavbarWrapper from './NavbarWrapper';
 import Home from './Home';
@@ -29,6 +29,8 @@ import TabletStatusChange from './tablet/actions/TabletStatusChange.tsx';
 
 import { registerSW } from "virtual:pwa-register";
 import TabletBrowse from './tablet/actions/TabletBrowse.tsx';
+import { SDM } from './lib/sdm.tsx';
+import AdminWorkload from './admin/Workload.tsx';
 
 // add this to prompt for a refresh
 const updateSW = registerSW({
@@ -45,35 +47,51 @@ createRoot(document.getElementById('root')!).render(
       <UnifiedStaticDataProvider>
         <AuthWrapper>
           <FeedManagerProvider>
-            <HashRouter>
-              <Routes>
-                <Route path='*' element={<NotFound />} />
-                <Route element={<NavbarWrapper />}>
-                  <Route path="/addTask" element={<TaskAdder />}/>
-                  <Route path="/account" element={<Account />}/>
-                  <Route path="/update" element={<QuickUpdate />}/>
-                  <Route path="/fullUpdate" element={<FullUpdate />}/>
-                  <Route path="/USD_Patcher" element={<UnifiedStaticDataUpdater />}/>
+            <SDM>
+              <HashRouter>
+                <Routes>
+                  <Route path='*' element={<NotFound />} />
                   <Route path="/admin" element={<AdminGate />}>
                     <Route path="" element={<Admin />}/>
-                    <Route path="deviceAuth" element={<DeviceAuth />}/>
-                    <Route path="USD_Creator" element={<UnifiedStaticDataCreator />}/>
-                    <Route path="SINNCTManagement" element={<SINNCTManagement />}/>
+                    <Route path="Coordination">
+                      <Route path="Global">
+                        <Route path="Workload" element={<AdminWorkload />}/>
+                      </Route>
+                    </Route>
+                    <Route path="SysAdmin">
+                      <Route path="" element={<Navigate to="/admin" />}/>
+                      <Route path="Users">
+                        <Route path="" element={<Navigate to="/admin" />}/>
+                        <Route path="Device_Auth" element={<DeviceAuth />}/>
+                      </Route>
+                      <Route path="Schema_Configuration">
+                        <Route path="" element={<Navigate to="/admin" />}/>
+                        <Route path="USD_Creator" element={<UnifiedStaticDataCreator />}/>
+                        <Route path="SINNCT_Management" element={<SINNCTManagement />}/>
+                      </Route>
+                    </Route>
                   </Route>
-                </Route>
-                <Route path="/" element={<Home />}/>
-                <Route path="/livefeed" element={<PanelAggregator />}/>
-                <Route path="/tablet" element={<TabletGateway />}>
-                  <Route path="login" element={<TabletLogin />}/>
-                  <Route path="home" element={<TabletHome />}/>
-                  <Route path="actions">
-                    <Route path="claim" element={<TabletClaim />}/>
-                    <Route path="status" element={<TabletStatusChange />}/>
-                    <Route path="browse" element={<TabletBrowse />}/>
+                  <Route element={<NavbarWrapper />}>
+                    <Route path="/addTask" element={<TaskAdder />}/>
+                    <Route path="/account" element={<Account />}/>
+                    <Route path="/update" element={<QuickUpdate />}/>
+                    <Route path="/fullUpdate" element={<FullUpdate />}/>
+                    <Route path="/USD_Patcher" element={<UnifiedStaticDataUpdater />}/>
                   </Route>
-                </Route>
-              </Routes>
-            </HashRouter>
+                  <Route path="/" element={<Home />}/>
+                  <Route path="/livefeed" element={<PanelAggregator />}/>
+                  <Route path="/tablet" element={<TabletGateway />}>
+                    <Route path="login" element={<TabletLogin />}/>
+                    <Route path="home" element={<TabletHome />}/>
+                    <Route path="actions">
+                      <Route path="claim" element={<TabletClaim />}/>
+                      <Route path="status" element={<TabletStatusChange />}/>
+                      <Route path="browse" element={<TabletBrowse />}/>
+                    </Route>
+                  </Route>
+                </Routes>
+              </HashRouter>
+            </SDM>
           </FeedManagerProvider>
         </AuthWrapper>
       </UnifiedStaticDataProvider>

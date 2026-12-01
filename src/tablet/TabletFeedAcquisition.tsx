@@ -13,5 +13,5 @@ export default function TabletFeedAcquisition() {
       })();
     })
   }, [feedManager, unifiedStaticState.fscn])
-  return <></>;
+  return null;
 }
