@@ -1,9 +1,8 @@
 import { createContext, useMemo, useState, type ReactNode } from "react";
-import type { Feed, VisualFeed } from "./networking/types";
+import type { Feed, Task, VisualFeed } from "./networking/types";
 import { produce } from "immer";
 import GetFullFeed from "./networking/getFullFeed";
 import subscribe from "./networking/subscribe";
-import type { Task } from "./Task";
 
 type ContextType = {
   feeds: {
@@ -110,7 +109,7 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
       } as Feed);
     }
 
-    const data = await GetFullFeed(visual.collectionRef);
+    const data = (await GetFullFeed(visual.collectionRef)).filter((v) => !!v);
 
     setFeeds_(produce((draft) => {
       draft[feedId].data = data;

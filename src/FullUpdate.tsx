@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { TaskPriority, TaskStatus } from "./lib/Task";
 import { fusePartPrefix, separateByCamelCase } from "./lib/util";
 import { produce } from "immer";
 import type { TaskData } from "./lib/networking/sendTask";
@@ -7,6 +6,7 @@ import sendTask from "./lib/networking/sendTask";
 import { FirestoreError, Timestamp } from "firebase/firestore";
 import { fullUpdateTask } from "./lib/networking/updateTask";
 import { USD } from "./lib/unifiedStaticData";
+import { TaskPriority, TaskStatus } from "./lib/networking/types";
 
 const statusOptions = Object.keys(TaskStatus).map((v) => separateByCamelCase(v));
 const priorityOptions = Object.keys(TaskPriority).map((v) => separateByCamelCase(v));

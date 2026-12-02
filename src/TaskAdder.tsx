@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TaskPriority, TaskStatus } from "./lib/Task";
+import { TaskPriority, TaskStatus } from "./lib/networking/types";
 import { fusePartPrefix, separateByCamelCase } from "./lib/util";
 import { produce } from "immer";
 import type { TaskData } from "./lib/networking/sendTask";

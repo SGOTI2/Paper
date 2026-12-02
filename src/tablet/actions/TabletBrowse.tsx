@@ -2,7 +2,7 @@ import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { FeedManager } from "../../lib/feedManager";
 import Cell from "../../panel/Cell";
-import { TaskPriority, TaskStatus, type Task } from "../../lib/Task";
+import { TaskPriority, TaskStatus, type Task } from "../../lib/networking/types";
 import { MdClose, MdOpenInNew, MdWarning } from "react-icons/md";
 import TabletModal from "./TabletModal";
 import TabletTaskData from "./TabletTaskData";

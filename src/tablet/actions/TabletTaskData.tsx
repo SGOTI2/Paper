@@ -1,8 +1,8 @@
 import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
-import { TaskPriority, TaskStatus, type Task } from "../../lib/Task";
 import LocaleTime from "../../lib/localeTime";
 import { cnw } from "../../lib/tailwindUtil";
 import { USD } from "../../lib/unifiedStaticData";
+import { TaskPriority, TaskStatus, type Task } from "../../lib/networking/types";
 
 export default function TabletTaskData({ task, isConfirm = true }: { task: Task, isConfirm?: boolean }) {
   return <div>

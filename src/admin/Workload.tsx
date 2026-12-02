@@ -1,5 +1,4 @@
 import { MdWarning } from "react-icons/md";
-import { type Task } from "../lib/Task";
 import Cell from "../panel/Cell";
 import { useContext, type ReactNode } from "react";
 import { FeedManager } from "../lib/feedManager";

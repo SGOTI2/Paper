@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import BigNumpad from "../BigNumpad";
-import type { Task } from "../../lib/Task";
+import type { Task } from "../../lib/networking/types";
 import { Link } from "react-router";
 import { FeedManager } from "../../lib/feedManager";
 

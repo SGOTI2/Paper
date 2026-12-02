@@ -1,4 +1,4 @@
-import { TaskPriority, TaskStatus, type Task } from "../lib/Task";
+import { TaskPriority, TaskStatus, type Task } from "../lib/networking/types";
 import LocaleTime from "../lib/localeTime";
 import { cnw } from "../lib/tailwindUtil";
 import { USD } from "../lib/unifiedStaticData";

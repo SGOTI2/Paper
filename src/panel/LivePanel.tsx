@@ -1,9 +1,8 @@
 import { useContext, useEffect, type ReactNode } from "react";
-import { type Task } from "../lib/Task";
 import Cell from "./Cell";
 import { FeedManager } from "../lib/feedManager";
 import { MdWarning } from "react-icons/md";
-import type { VisualFeed } from "../lib/networking/types";
+import type { Task, VisualFeed } from "../lib/networking/types";
 
 function LivePanelError({ children }: { children: ReactNode }) {
   return (

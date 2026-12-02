@@ -1,5 +1,5 @@
 import type { DocumentData } from "firebase/firestore";
-import type { Task, TaskPriority, TaskStatus } from "../Task";
+import type { Task, TaskPriority, TaskStatus } from "../../lib/networking/types";
 
 export function convertFromDoc(doc: DocumentData, id: string): Task {
   return {

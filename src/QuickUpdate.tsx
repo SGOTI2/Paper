@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TaskStatus } from "./lib/Task";
+import { TaskStatus } from "./lib/networking/types";
 import { fusePartPrefix, separateByCamelCase } from "./lib/util";
 import { produce } from "immer";
 import { FirestoreError } from "firebase/firestore";

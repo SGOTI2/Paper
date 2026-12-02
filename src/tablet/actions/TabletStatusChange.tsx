@@ -4,7 +4,7 @@ import TabletTaskData from "./TabletTaskData";
 import { cnw } from "../../lib/tailwindUtil";
 import { quickUpdateTask } from "../../lib/networking/updateTask";
 import { TabletContext } from "../TabletContext";
-import { TaskStatus } from "../../lib/Task";
+import { TaskStatus } from "../../lib/networking/types";
 import type { FirestoreError } from "firebase/firestore";
 import { useNavigate } from "react-router";
 import { separateByCamelCase } from "../../lib/util";

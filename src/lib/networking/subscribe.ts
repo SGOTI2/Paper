@@ -1,6 +1,6 @@
 // AND DON'T FORGET TO **SMASH** THAT LIKE BUTTON!!!!!
 import { CollectionReference, onSnapshot } from "firebase/firestore";
-import type { Task } from "../Task";
+import type { Task } from "../networking/types";
 import type { Unsubscribe } from "firebase/database";
 import { convertFromDoc } from "./convertDoc";
 
