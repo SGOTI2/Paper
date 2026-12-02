@@ -1,18 +1,15 @@
-import { useContext } from "react";
 import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
 import { TaskPriority, TaskStatus, type Task } from "../../lib/Task";
 import LocaleTime from "../../lib/localeTime";
-import { UnifiedStaticData } from "../../lib/unifiedStaticData";
 import { cnw } from "../../lib/tailwindUtil";
+import { USD } from "../../lib/unifiedStaticData";
 
 export default function TabletTaskData({ task, isConfirm = true }: { task: Task, isConfirm?: boolean }) {
-  const unifiedStaticState = useContext(UnifiedStaticData);
-
   return <div>
     <h1 className="text-7xl font-bold mb-3">
       {isConfirm ? "Comfirm " : "Part "}
       <span style={{ fontFamily: "JetBrains Mono" }}>
-        {unifiedStaticState.subteamPrefixes[crackPartPrefix(task.part)[0]]}
+        {USD.subteamPrefixes[crackPartPrefix(task.part)[0]]}
         -
         {crackPartPrefix(task.part)[1].toString().padStart(3, "0")}
       </span>
@@ -40,11 +37,11 @@ export default function TabletTaskData({ task, isConfirm = true }: { task: Task,
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Machine</td>
-          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{unifiedStaticState.machineMapping[task.machine]}</td>
+          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{USD.machineMapping[task.machine]}</td>
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Subteam</td>
-          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{unifiedStaticState.subteamMapping[task.subteam] ?? "Not Configured"}</td>
+          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{USD.subteamMapping[task.subteam] ?? "Not Configured"}</td>
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Priority</td>
@@ -60,7 +57,7 @@ export default function TabletTaskData({ task, isConfirm = true }: { task: Task,
         </tr>
         <tr>
           <td className="border border-gray-700 p-2">Owner</td>
-          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{unifiedStaticState.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())}</td>
+          <td className="border border-gray-700 p-2" style={{ fontFamily: "JetBrains Mono" }}>{USD.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())}</td>
         </tr>
       </tbody>
     </table>

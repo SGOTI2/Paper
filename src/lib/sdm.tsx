@@ -1,8 +1,8 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
-import { UnifiedStaticData, USDUsingStoredConfig } from "./unifiedStaticData";
 import { FeedManager } from "./feedManager";
+import { USD, USDUsingStoredConfig } from "./unifiedStaticData";
 
 declare const __BUILD_TIME__: string;
 declare const __GIT_HASH__: string;
@@ -42,7 +42,6 @@ export function SDM({ children }: { children: ReactNode }) {
 
 function SDM_() {
   const authContext = useContext(AuthContext);
-  const unifiedStaticData = useContext(UnifiedStaticData);
   const feedManager = useContext(FeedManager);
 
   return <p className="absolute top-1 right-1 p-2 bg-black/70 text-white font-mono text-xs overflow-y-scroll h-full z-10000">
@@ -63,21 +62,21 @@ function SDM_() {
     DEVICE ALLOW: {authContext.isAllowedThisDevice ? "True" : "False"}<br/>
     --- USD ---<br/>
     USD MODIFED (STORED) CONFIG: {USDUsingStoredConfig ? "True" : "False"}<br/>
-    USD MACHINE LENGTH: {unifiedStaticData.machines.length}<br/>
-    USD MACHINE MAPPING LENGTH: {Object.keys(unifiedStaticData.machineMapping).length}<br/>
-    {Object.entries(unifiedStaticData.machineMapping).map(([machine, name]) => <>
+    USD MACHINE LENGTH: {USD.machines.length}<br/>
+    USD MACHINE MAPPING LENGTH: {Object.keys(USD.machineMapping).length}<br/>
+    {Object.entries(USD.machineMapping).map(([machine, name]) => <>
       | MACHINE {machine} -&gt; {name}<br/>
     </>)}
-    USD SUBTEAM PREFIX LENGTH: {Object.keys(unifiedStaticData.subteamPrefixes).length}<br/>
-    {unifiedStaticData.subteamPrefixes.map((prefix, i) => <>
+    USD SUBTEAM PREFIX LENGTH: {Object.keys(USD.subteamPrefixes).length}<br/>
+    {USD.subteamPrefixes.map((prefix, i) => <>
       | PREFIX 0b{i.toString(2).padStart(4,"0")} -&gt; {prefix}<br/>
     </>)}
-    USD SINNCT LENGTH: {Object.keys(unifiedStaticData.SINNCT).length}<br/>
-    {Object.entries(unifiedStaticData.SINNCT).map(([studentId, student]) => <>
+    USD SINNCT LENGTH: {Object.keys(USD.SINNCT).length}<br/>
+    {Object.entries(USD.SINNCT).map(([studentId, student]) => <>
       | STUDENT ID {studentId} -&gt; {student}<br/>
     </>)}
-    USD SUBTEAM MAPPING LENGTH: {Object.keys(unifiedStaticData.subteamMapping).length}<br/>
-    {Object.entries(unifiedStaticData.subteamMapping).map(([subteamId, subteam]) => <>
+    USD SUBTEAM MAPPING LENGTH: {Object.keys(USD.subteamMapping).length}<br/>
+    {Object.entries(USD.subteamMapping).map(([subteamId, subteam]) => <>
       | SUBTEAM ID {subteamId} -&gt; {subteam}<br/>
     </>)}
     --- FEEDS ---<br/>

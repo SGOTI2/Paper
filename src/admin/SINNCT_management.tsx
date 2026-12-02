@@ -1,11 +1,10 @@
-import { useContext, useState } from 'react';
-import { UnifiedStaticData } from '../lib/unifiedStaticData';
+import { useState } from 'react';
+import { USD } from '../lib/unifiedStaticData';
 declare const __BUILD_TIME__: string;
 
 export default function SINNCTManagement() {
-  const unifiedStaticState = useContext(UnifiedStaticData);
   const [fileContent, setFileContent] = useState<string[][]>(() => {
-    return Object.entries(unifiedStaticState.SINNCT).map(([key, value]) => [key, value]);
+    return Object.entries(USD.SINNCT).map(([key, value]) => [key, value]);
   });
   const [problems, setProblems] = useState<string | null>(null);
 
@@ -54,7 +53,7 @@ export default function SINNCTManagement() {
   };
 
   const inbedSINNCT = () => {
-    let USD_data = {...unifiedStaticState};
+    let USD_data = {...USD};
     USD_data.SINNCT = Object.fromEntries(
       fileContent
         .filter(row => row.length >= 2 && row[0].trim() !== '')

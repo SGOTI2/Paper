@@ -1,16 +1,14 @@
-import { useContext } from "react";
 import { TaskPriority, TaskStatus, type Task } from "../lib/Task";
 import LocaleTime from "../lib/localeTime";
 import { cnw } from "../lib/tailwindUtil";
+import { USD } from "../lib/unifiedStaticData";
 import { crackPartPrefix, pseudoEnumName } from "../lib/util";
 import './cellStyles.css'
 import useOverflow from "./useOverflow";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
 
 // DataKey represents the key in `task` that this cell represents
 export default function Cell({ task, dataKey, listStyle = false }: { task: Task, dataKey: keyof Task, listStyle?: boolean }) {
   const { ref, overflowing, overflowingAmount } = useOverflow<HTMLTableCellElement>();
-  const unifiedStaticState = useContext(UnifiedStaticData);
 
   return (
     <td 
@@ -47,9 +45,9 @@ export default function Cell({ task, dataKey, listStyle = false }: { task: Task,
           if (dataKey === "status")        return pseudoEnumName(task[dataKey], TaskStatus);
           else if (dataKey === "priority") return pseudoEnumName(task[dataKey], TaskPriority);
           else if (dataKey === "due")      return LocaleTime(task[dataKey]);
-          else if (dataKey === "part")     return unifiedStaticState.subteamPrefixes[crackPartPrefix(task[dataKey])[0]] + "-" + crackPartPrefix(task[dataKey])[1].toString().padStart(3, "0");
-          else if (dataKey === "subteam")  return unifiedStaticState.subteamMapping[task[dataKey]] ?? "Not Configured";
-          else if (dataKey === "owner")    return unifiedStaticState.SINNCT[task[dataKey]] ?? (task[dataKey] == -1 ? "Unassigned" : "SID " + task[dataKey].toString());
+          else if (dataKey === "part")     return USD.subteamPrefixes[crackPartPrefix(task[dataKey])[0]] + "-" + crackPartPrefix(task[dataKey])[1].toString().padStart(3, "0");
+          else if (dataKey === "subteam")  return USD.subteamMapping[task[dataKey]] ?? "Not Configured";
+          else if (dataKey === "owner")    return USD.SINNCT[task[dataKey]] ?? (task[dataKey] == -1 ? "Unassigned" : "SID " + task[dataKey].toString());
           else return task[dataKey].toString()
         })()}
       </span>

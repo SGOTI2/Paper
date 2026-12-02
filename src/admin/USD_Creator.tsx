@@ -1,6 +1,6 @@
-import { useContext, useState } from "react"
+import { useState } from "react"
 import USD_Encrypter from "./USD_Encrypter2000.tsx";
-import { UnifiedStaticData } from "../lib/unifiedStaticData.tsx";
+import { USD } from "../lib/unifiedStaticData.ts";
 
 function sameElements<T>(a: Array<T>, b: Array<T>): boolean {
   return (
@@ -64,8 +64,7 @@ export function validateUSDJSON(text: string): string | undefined {
 
 
 export default function UnifiedStaticDataCreator() {
-  const unifiedStaticState = useContext(UnifiedStaticData);
-  const [text, setText] = useState(JSON.stringify(unifiedStaticState, null, 2));
+  const [text, setText] = useState(JSON.stringify(USD, null, 2));
   const [problems, setProblems] = useState<string | null>();
 
   return (

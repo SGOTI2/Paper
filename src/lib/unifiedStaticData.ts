@@ -1,4 +1,3 @@
-import { createContext, type ReactNode } from "react";
 import USDConfig from "../../USD.cfg.ts" // RTFM
 
 declare const __BUILD_TIME__: string;
@@ -16,10 +15,6 @@ type ContextType = {
     [SID: number]: string // Student Identification Number
   }
 }
-
-const providerlessContext: ContextType = {subteamMapping: {}, subteamPrefixes: [], machines: [], machineMapping: {}, SINNCT: {}}
-
-export const UnifiedStaticData = createContext(providerlessContext)
 
 const storedUSDRaw = localStorage.getItem("USDConfig");
 const storedUSDVersionRaw = localStorage.getItem("USDConfigVersion");
@@ -47,12 +42,4 @@ if (storedUSDRaw && storedUSDVersionRaw) {
 
 export const USDUsingStoredConfig = USDUsingStored;
 
-const data: ContextType = StoredData ?? USDConfig;
-
-export function UnifiedStaticDataProvider({ children }: { children: ReactNode }) {
-  return (
-    <UnifiedStaticData value={data}>
-      {children}
-    </UnifiedStaticData>
-  )
-}
+export const USD: ContextType = StoredData ?? USDConfig;

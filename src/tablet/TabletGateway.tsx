@@ -1,6 +1,5 @@
 import { useContext, useEffect } from "react";
 import { TabletContextProvider } from "./TabletContext";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
 import { AuthContext } from "../auth/AuthWrapper";
 import { Link, Outlet } from "react-router";
 import { obfuscate } from "../panel/Version";
@@ -10,9 +9,9 @@ import { FeedManager } from "../lib/feedManager";
 import { collection } from "firebase/firestore";
 import { db } from "../lib/networking/firebase";
 import "../panel/AuthAlertBackground.css";
+import { USD } from "../lib/unifiedStaticData";
 
 export function TabletGateway() {
-  const unifiedStaticState = useContext(UnifiedStaticData);
   const authContext = useContext(AuthContext);
   const feedManager = useContext(FeedManager);
 
@@ -87,7 +86,7 @@ export function TabletGateway() {
   return (
     <TabletContextProvider>
       <TabletAutoLogoutTimer />
-      {Object.entries(unifiedStaticState.SINNCT).length <= 0 && <h4 className="m-5 p-3 bg-red-500 mb-0">SINNCT is empty! You will not be able to authanticate any users</h4>}
+      {Object.entries(USD.SINNCT).length <= 0 && <h4 className="m-5 p-3 bg-red-500 mb-0">SINNCT is empty! You will not be able to authanticate any users</h4>}
       <Outlet />
     </TabletContextProvider>
   )

@@ -6,7 +6,6 @@ import NavbarWrapper from './NavbarWrapper';
 import Home from './Home';
 import PanelAggregator from './panel/PanelAggregator';
 import './font.ts';
-import { UnifiedStaticDataProvider } from './lib/unifiedStaticData.tsx';
 import { isValidated } from './lib/networking/firebase.ts';
 import { FeedManagerProvider } from './lib/feedManager.tsx';
 import TaskAdder from './TaskAdder.tsx';
@@ -44,57 +43,55 @@ const updateSW = registerSW({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {isValidated ? (
-      <UnifiedStaticDataProvider>
-        <AuthWrapper>
-          <FeedManagerProvider>
-            <SDM>
-              <HashRouter>
-                <Routes>
-                  <Route path='*' element={<NotFound />} />
-                  <Route path="/admin" element={<AdminGate />}>
-                    <Route path="" element={<Admin />}/>
-                    <Route path="Coordination">
-                      <Route path="Global">
-                        <Route path="Workload" element={<AdminWorkload />}/>
-                      </Route>
+      <AuthWrapper>
+        <FeedManagerProvider>
+          <SDM>
+            <HashRouter>
+              <Routes>
+                <Route path='*' element={<NotFound />} />
+                <Route path="/admin" element={<AdminGate />}>
+                  <Route path="" element={<Admin />}/>
+                  <Route path="Coordination">
+                    <Route path="Global">
+                      <Route path="Workload" element={<AdminWorkload />}/>
                     </Route>
-                    <Route path="SysAdmin">
+                  </Route>
+                  <Route path="SysAdmin">
+                    <Route path="" element={<Navigate to="/admin" />}/>
+                    <Route path="Users">
                       <Route path="" element={<Navigate to="/admin" />}/>
-                      <Route path="Users">
-                        <Route path="" element={<Navigate to="/admin" />}/>
-                        <Route path="Device_Auth" element={<DeviceAuth />}/>
-                      </Route>
-                      <Route path="Schema_Configuration">
-                        <Route path="" element={<Navigate to="/admin" />}/>
-                        <Route path="USD_Creator" element={<UnifiedStaticDataCreator />}/>
-                        <Route path="SINNCT_Management" element={<SINNCTManagement />}/>
-                      </Route>
+                      <Route path="Device_Auth" element={<DeviceAuth />}/>
+                    </Route>
+                    <Route path="Schema_Configuration">
+                      <Route path="" element={<Navigate to="/admin" />}/>
+                      <Route path="USD_Creator" element={<UnifiedStaticDataCreator />}/>
+                      <Route path="SINNCT_Management" element={<SINNCTManagement />}/>
                     </Route>
                   </Route>
-                  <Route element={<NavbarWrapper />}>
-                    <Route path="/addTask" element={<TaskAdder />}/>
-                    <Route path="/account" element={<Account />}/>
-                    <Route path="/update" element={<QuickUpdate />}/>
-                    <Route path="/fullUpdate" element={<FullUpdate />}/>
-                    <Route path="/USD_Patcher" element={<UnifiedStaticDataUpdater />}/>
+                </Route>
+                <Route element={<NavbarWrapper />}>
+                  <Route path="/addTask" element={<TaskAdder />}/>
+                  <Route path="/account" element={<Account />}/>
+                  <Route path="/update" element={<QuickUpdate />}/>
+                  <Route path="/fullUpdate" element={<FullUpdate />}/>
+                  <Route path="/USD_Patcher" element={<UnifiedStaticDataUpdater />}/>
+                </Route>
+                <Route path="/" element={<Home />}/>
+                <Route path="/livefeed" element={<PanelAggregator />}/>
+                <Route path="/tablet" element={<TabletGateway />}>
+                  <Route path="login" element={<TabletLogin />}/>
+                  <Route path="home" element={<TabletHome />}/>
+                  <Route path="actions">
+                    <Route path="claim" element={<TabletClaim />}/>
+                    <Route path="status" element={<TabletStatusChange />}/>
+                    <Route path="browse" element={<TabletBrowse />}/>
                   </Route>
-                  <Route path="/" element={<Home />}/>
-                  <Route path="/livefeed" element={<PanelAggregator />}/>
-                  <Route path="/tablet" element={<TabletGateway />}>
-                    <Route path="login" element={<TabletLogin />}/>
-                    <Route path="home" element={<TabletHome />}/>
-                    <Route path="actions">
-                      <Route path="claim" element={<TabletClaim />}/>
-                      <Route path="status" element={<TabletStatusChange />}/>
-                      <Route path="browse" element={<TabletBrowse />}/>
-                    </Route>
-                  </Route>
-                </Routes>
-              </HashRouter>
-            </SDM>
-          </FeedManagerProvider>
-        </AuthWrapper>
-      </UnifiedStaticDataProvider>
+                </Route>
+              </Routes>
+            </HashRouter>
+          </SDM>
+        </FeedManagerProvider>
+      </AuthWrapper>
     ) : (
       <h1 className="m-auto text-3xl p-32 leading-8">
         You need to setup firebase to use this project<br/>

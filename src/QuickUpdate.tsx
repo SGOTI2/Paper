@@ -1,7 +1,6 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { TaskStatus } from "./lib/Task";
 import { fusePartPrefix, separateByCamelCase } from "./lib/util";
-import { UnifiedStaticData } from "./lib/unifiedStaticData";
 import { produce } from "immer";
 import { FirestoreError } from "firebase/firestore";
 import { quickUpdateTask, type QuickTaskData } from "./lib/networking/updateTask";
@@ -9,6 +8,7 @@ import { Link } from "react-router";
 import { cnw } from "./lib/tailwindUtil";
 import { MdCheck } from "react-icons/md";
 import deleteTask from "./lib/networking/deleteTask";
+import { USD } from "./lib/unifiedStaticData";
 
 const statusOptions = Object.keys(TaskStatus).map((v) => separateByCamelCase(v));
 
@@ -29,8 +29,6 @@ const initialForm: FormData = {
 };
 
 export default function QuickUpdate() {
-  const unifiedStaticState = useContext(UnifiedStaticData);
-
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [loading, setLoading] = useState(false);
@@ -134,7 +132,7 @@ export default function QuickUpdate() {
                 updateField("prefix", Number(e.target.value))
               }
             >
-              {Object.entries(unifiedStaticState.subteamPrefixes).map((option) => (
+              {Object.entries(USD.subteamPrefixes).map((option) => (
                 <option key={option[0]} value={option[0]}>
                   {option[1]}
                 </option>
@@ -166,7 +164,7 @@ export default function QuickUpdate() {
           >
             <option value={""}>Select...</option>
 
-            {Object.entries(unifiedStaticState.machineMapping).map((option) => (
+            {Object.entries(USD.machineMapping).map((option) => (
               <option key={option[0]} value={option[0]}>
                 {option[1]}
               </option>

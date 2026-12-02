@@ -1,20 +1,19 @@
 import { useContext, useState } from "react";
 import BigNumpad from "./BigNumpad";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
 import { TabletContext } from "./TabletContext";
 import { useNavigate } from "react-router";
+import { USD } from "../lib/unifiedStaticData";
 
 export default function TabletLogin() {
   const navigate = useNavigate();
 
   const [problems, setProblems] = useState<string>();
-  const unifiedStaticData = useContext(UnifiedStaticData);
   const tabletState = useContext(TabletContext);
 
 
   function login(enteredSID: number) {
     if (!enteredSID) return setProblems("Enter a number please");
-    const SINNCT_Data = Object.entries(unifiedStaticData.SINNCT).find(([SID, _]) => Number(SID) == enteredSID)
+    const SINNCT_Data = Object.entries(USD.SINNCT).find(([SID, _]) => Number(SID) == enteredSID)
     if (!SINNCT_Data) return setProblems("No account found");
     tabletState.setSID(Number(SINNCT_Data[0]));
     tabletState.setUsername(SINNCT_Data[1]);

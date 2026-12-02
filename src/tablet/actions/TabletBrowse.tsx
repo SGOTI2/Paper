@@ -4,12 +4,12 @@ import { FeedManager } from "../../lib/feedManager";
 import Cell from "../../panel/Cell";
 import { TaskPriority, TaskStatus, type Task } from "../../lib/Task";
 import { MdClose, MdOpenInNew, MdWarning } from "react-icons/md";
-import { UnifiedStaticData } from "../../lib/unifiedStaticData";
 import TabletModal from "./TabletModal";
 import TabletTaskData from "./TabletTaskData";
 import { cnw } from "../../lib/tailwindUtil";
 import useIsVirtualKeyboardOpen from "./useIsKeyboardOpen";
 import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
+import { USD } from "../../lib/unifiedStaticData";
 
 function FeedError({ children }: { children: ReactNode }) {
   return (
@@ -23,7 +23,6 @@ function FeedError({ children }: { children: ReactNode }) {
 export default function TabletBrowse() {
   const { isVirtualKeyboardOpen, elementHeightLimited } = useIsVirtualKeyboardOpen();
   const feedManager = useContext(FeedManager);
-  const unifiedStaticState = useContext(UnifiedStaticData);
 
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [searchText, setSearchText] = useState<string>("");
@@ -33,12 +32,12 @@ export default function TabletBrowse() {
     if (task.name.toLowerCase().includes(searchText)) return true;
 
     let [subteamPrefix, pid] = crackPartPrefix(task.part);
-    if ((unifiedStaticState.subteamPrefixes[subteamPrefix] + pid.toString()).padStart(3, "0").includes(searchText)) return true;
+    if ((USD.subteamPrefixes[subteamPrefix] + pid.toString()).padStart(3, "0").includes(searchText)) return true;
 
-    let ownerName = unifiedStaticState.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())
+    let ownerName = USD.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())
     if (ownerName.toLowerCase().includes(searchText)) return true;
 
-    let subteam = unifiedStaticState.subteamMapping[task.subteam] ?? "Not Configured";
+    let subteam = USD.subteamMapping[task.subteam] ?? "Not Configured";
     if (subteam.toLowerCase().includes(searchText)) return true;
     
     let status = pseudoEnumName(task.status, TaskStatus);

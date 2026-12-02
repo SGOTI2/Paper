@@ -1,10 +1,8 @@
-import { useContext } from "react";
 import { MdChevronRight } from "react-icons/md";
 import { Link } from "react-router";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
+import { USD } from "../lib/unifiedStaticData";
 
 export default function Admin() {
-  const unifiedStaticData = useContext(UnifiedStaticData);
   const linkClassname = "text-gray-300 flex items-center py-3 hover:text-blue-500 text-lg ms-3 transition-all hover:translate-x-2";
   const h3Classname = "mt-6 mb-3 text-2xl font-bold";
 
@@ -30,7 +28,7 @@ export default function Admin() {
         </Link>
 
         <h3 className={h3Classname}>Subteam</h3>
-        {Object.entries(unifiedStaticData.subteamMapping).map(([k, name]) =>
+        {Object.entries(USD.subteamMapping).map(([k, name]) =>
           <Link 
             to={"/admin/Coordination/Subteam/" + k}
             className={linkClassname}

@@ -1,7 +1,6 @@
 import { useContext, useEffect } from "react";
 import Version, { obfuscate } from "./Version";
 import LivePanel from "./LivePanel";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
 import Time from "./Time";
 import PartCounter from "./PartCounter";
 import { AuthContext } from "../auth/AuthWrapper";
@@ -12,10 +11,10 @@ import './AuthAlertBackground.css'
 import { FeedManager } from "../lib/feedManager";
 import { collection } from "firebase/firestore";
 import { db } from "../lib/networking/firebase";
+import { USD } from "../lib/unifiedStaticData";
 
 export default function PanelAggregator() {
   const authContext = useContext(AuthContext);
-  const unifiedStaticState = useContext(UnifiedStaticData);
   const feedManager = useContext(FeedManager);
 
   useEffect(() => {
@@ -102,10 +101,10 @@ export default function PanelAggregator() {
         </div>
       </div>
       <div className="flex-1 py-5 gap-5 px-5 grid xl:grid-cols-2 grid-cols-1 overflow-scroll h-full">
-        {unifiedStaticState.machines.map((machine, i) => // TODO: Make it so ya can organzize this
+        {USD.machines.map((machine, i) => // TODO: Make it so ya can organzize this
           <LivePanel feedSettings={{
             feedID: "machine"+machine,
-            name: unifiedStaticState.machineMapping[machine],
+            name: USD.machineMapping[machine],
             hookFeed: true,
             hookFeedId: "allParts",
             hookCondition: (task) => {

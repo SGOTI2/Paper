@@ -1,12 +1,12 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { TaskPriority, TaskStatus } from "./lib/Task";
 import { fusePartPrefix, separateByCamelCase } from "./lib/util";
-import { UnifiedStaticData } from "./lib/unifiedStaticData";
 import { produce } from "immer";
 import type { TaskData } from "./lib/networking/sendTask";
 import sendTask from "./lib/networking/sendTask";
 import { FirestoreError, Timestamp } from "firebase/firestore";
 import { fullUpdateTask } from "./lib/networking/updateTask";
+import { USD } from "./lib/unifiedStaticData";
 
 const statusOptions = Object.keys(TaskStatus).map((v) => separateByCamelCase(v));
 const priorityOptions = Object.keys(TaskPriority).map((v) => separateByCamelCase(v));
@@ -38,8 +38,6 @@ const initialForm: FormData = {
 };
 
 export default function TaskAdder() {
-  const unifiedStaticState = useContext(UnifiedStaticData);
-
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [loading, setLoading] = useState(false);
@@ -185,7 +183,7 @@ export default function TaskAdder() {
                 updateField("prefix", Number(e.target.value))
               }
             >
-              {Object.entries(unifiedStaticState.subteamPrefixes).map((option) => (
+              {Object.entries(USD.subteamPrefixes).map((option) => (
                 <option key={option[0]} value={option[0]}>
                   {option[1]}
                 </option>
@@ -232,7 +230,7 @@ export default function TaskAdder() {
           >
             <option value={""}>Select...</option>
 
-            {Object.entries(unifiedStaticState.machineMapping).map((option) => (
+            {Object.entries(USD.machineMapping).map((option) => (
               <option key={option[0]} value={option[0]}>
                 {option[1]}
               </option>
@@ -254,7 +252,7 @@ export default function TaskAdder() {
           >
             <option value={-1}>Select...</option>
 
-            {Object.entries(unifiedStaticState.subteamMapping).map((option) => (
+            {Object.entries(USD.subteamMapping).map((option) => (
               <option key={option[0]} value={option[0]}>
                 {option[1]}
               </option>

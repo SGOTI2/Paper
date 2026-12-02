@@ -1,8 +1,8 @@
-import { useContext, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { MdArrowForward, MdBackspace } from "react-icons/md";
 import { cnw } from "../lib/tailwindUtil";
-import { UnifiedStaticData } from "../lib/unifiedStaticData";
 import { fusePartPrefix } from "../lib/util";
+import { USD } from "../lib/unifiedStaticData";
 
 function NumpadButton({ children, onClick, className = "" }: { children: ReactNode, onClick: () => void, className?: string }) {
   return <button onClick={onClick} className={cnw("w-full aspect-square text-6xl rounded border border-gray-700 bg-gray-800 flex items-center justify-center", className)}>
@@ -11,7 +11,6 @@ function NumpadButton({ children, onClick, className = "" }: { children: ReactNo
 }
 
 export default function BigNumpad({defaultNumber, onSubmit, usePartPrefix = false}: { defaultNumber: number, onSubmit: (num: number) => void, usePartPrefix?: boolean }) {
-  const unifiedStaticData = useContext(UnifiedStaticData);
   const [subteam, setSubteam] = useState<number>(0);
   const [num, setNumber] = useState<number>(defaultNumber);
 
@@ -28,13 +27,13 @@ export default function BigNumpad({defaultNumber, onSubmit, usePartPrefix = fals
     style={{ fontFamily: "JetBrains Mono" }}>
     <input 
       className={cnw("w-full text-8xl my-6 mt-2 text-center", "text-9xl", !usePartPrefix)}
-      value={usePartPrefix ? unifiedStaticData.subteamPrefixes[subteam] + "-" + num.toString().padStart(3, "0") : num.toString()}
+      value={usePartPrefix ? USD.subteamPrefixes[subteam] + "-" + num.toString().padStart(3, "0") : num.toString()}
       onChange={(e) => {
         let value = parseInt(e.target.value.toLowerCase().match(/\d+/g)?.join('') ?? "")
         if (value) {
           value = Math.min(value, 4095);
           setNumber(value)
-          e.target.value = usePartPrefix ? unifiedStaticData.subteamPrefixes[subteam] + "-" + value.toString().padStart(3, "0") : value.toString()
+          e.target.value = usePartPrefix ? USD.subteamPrefixes[subteam] + "-" + value.toString().padStart(3, "0") : value.toString()
         } else {
           setNumber(0)
         }
@@ -49,7 +48,7 @@ export default function BigNumpad({defaultNumber, onSubmit, usePartPrefix = fals
       "grid-cols-4", usePartPrefix
     )}>
       {usePartPrefix && <div className="row-span-4 grid grid-rows-subgrid">
-        {unifiedStaticData.subteamPrefixes.map((prefix, index) =>
+        {USD.subteamPrefixes.map((prefix, index) =>
           <NumpadButton 
             onClick={() => setSubteam(index)} 
             className={cnw(

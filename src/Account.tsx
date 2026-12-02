@@ -9,11 +9,10 @@ import { fingerprint } from "./auth/Fingerprinting";
 import { obfuscate } from "./panel/Version";
 import { Link } from "react-router";
 import DeviceQR from "./auth/DeviceQR";
-import { UnifiedStaticData, USDUsingStoredConfig } from "./lib/unifiedStaticData";
+import { USD, USDUsingStoredConfig } from "./lib/unifiedStaticData";
 
 export default function Account() {
   const authContext = useContext(AuthContext);
-  const unifiedStaticState = useContext(UnifiedStaticData);
 
   return (
     <div className="flex-1 p-5">
@@ -39,7 +38,7 @@ export default function Account() {
             FA{authContext.claims?.feedAllow ? 1 : 0}&nbsp;
             DA{authContext.isAllowedThisDevice ? 1 : 0}&nbsp;
             SC{USDUsingStoredConfig ? 1 : 0}<br/>
-            SINNCT#{Object.keys(unifiedStaticState.SINNCT).length}
+            SINNCT#{Object.keys(USD.SINNCT).length}
           </p>
         </div>
       </div>
