@@ -21,7 +21,7 @@ export const TabletContext = createContext(providerlessContext);
 
 export function TabletContextProvider({ children }: { children: ReactNode }) {
   const feedManager = useContext(FeedManager);
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [SID, setSID] = useState<number>();
@@ -37,7 +37,7 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    if (authContext.user && authContext.claims?.feedAllow && authContext.claims?.verified && authContext.isAllowedThisDevice) {
+    if (auth.user && auth.claims?.feedAllow && auth.claims?.verified && auth.isAllowedThisDevice) {
       (async () => {
         feedManager.acquireFeed({
           feedID: "allParts",
@@ -47,7 +47,7 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
         })
       })();
     }
-  }, [authContext])
+  }, [auth])
 
   return (
     <TabletContext value={{

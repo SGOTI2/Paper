@@ -6,7 +6,7 @@ import CryptoJS from "crypto-js";
 import AESPassword from './aesPassword';
 
 export default function DeviceQR() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
   return (
     <>
       <p className='text-black pb-2'>{AESPassword.slice(-6, -3) + " " + AESPassword.slice(-3)}</p>
@@ -18,7 +18,7 @@ export default function DeviceQR() {
 
           bwipjs.toCanvas(canvas, {
             bcid:        'pdf417',
-            text:        CryptoJS.AES.encrypt(`${authContext.user?.uid}&&${fingerprint}&&${authContext.user?.displayName}`, AESPassword).toString(),
+            text:        CryptoJS.AES.encrypt(`${auth.user?.uid}&&${fingerprint}&&${auth.user?.displayName}`, AESPassword).toString(),
             scale:       3,
             height:      20,
             includetext: true,

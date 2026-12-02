@@ -3,10 +3,10 @@ import { AuthContext } from "../auth/AuthWrapper";
 import { Link, Outlet, useLocation } from "react-router";
 
 export default function AdminGate() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
   const location = useLocation();  
 
-  return authContext.claims?.admin ? (
+  return auth.claims?.admin ? (
     <div className="bg-gray-950 h-full">
       <nav className="w-full bg-black border-b border-red-500 py-4 px-6 flex gap-3">
         <Link className="text-2xl font-bold inline-flex justify-start items-center gap-3" to="/"><img src="/favicon.svg" className="h-5"/>PAPER</Link>

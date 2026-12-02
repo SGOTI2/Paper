@@ -12,11 +12,11 @@ import "../panel/AuthAlertBackground.css";
 import { USD } from "../lib/unifiedStaticData";
 
 export function TabletGateway() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
   const feedManager = useContext(FeedManager);
 
-  const _401 = !authContext.user;
-  const _403 = authContext.user && (!authContext.claims?.tabletAllowed || !authContext.claims?.verified || !authContext.isAllowedThisDevice);
+  const _401 = !auth.user;
+  const _403 = auth.user && (!auth.claims?.tabletAllowed || !auth.claims?.verified || !auth.isAllowedThisDevice);
 
   if (_401 || _403) {
     return (
@@ -30,20 +30,20 @@ export function TabletGateway() {
             <Link to={"/"} className="text-blue-400">Return Home</Link>
           </div>
         </div>
-        {_403 && !authContext.claims?.isAllowedThisDevice && !!authContext.claims?.tabletAllowed && <p className="pt-3">This <u className="decoration-wavy decoration-1 underline-offset-4 decoration-red-500">device</u> is not allowed to be a tablet, please authroize this device.</p>}
+        {_403 && !auth.claims?.isAllowedThisDevice && !!auth.claims?.tabletAllowed && <p className="pt-3">This <u className="decoration-wavy decoration-1 underline-offset-4 decoration-red-500">device</u> is not allowed to be a tablet, please authroize this device.</p>}
         <p className="flex flex-col text-xs text-gray-500 mt-3">
           Authority:
-          <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
+          <small className="text-xs text-gray-500">{auth.user?.uid ?? "Not logged in"}</small>
           <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
         </p>
-        {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+        {(!auth.authenticationChecked || !auth.userDataValid || !auth.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
           Authentication is in progress<br/>
-          <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
+          <small className="text-xs">{!auth.authenticationChecked ? "Awaiting auth response" : (!auth.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
         </p>}
       </div>
     </div>
     )
-  } else if (!authContext.cachePersistenceAccessible) {
+  } else if (!auth.cachePersistenceAccessible) {
     return (
       <div className="flex-1 h-full flex items-center justify-center">
         <div className="max-w-96">
@@ -58,12 +58,12 @@ export function TabletGateway() {
           <p className="pt-3"><b className="tracking-wide pb-2">Your device's persistent IDB storage is likely mutexed by another tab at this time.</b><br/><br/>To prevent cache and network overuse issues, you are not allowed to view the live panels while another, staler, Paper tab is open. If this is not the case, your browser still not allowing the use of IDB and this page will not function, please attempt to repair it.</p>
           <p className="flex flex-col text-xs text-gray-500 mt-3">
             Authority:
-            <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
+            <small className="text-xs text-gray-500">{auth.user?.uid ?? "Not logged in"}</small>
             <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
           </p>
-          {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+          {(!auth.authenticationChecked || !auth.userDataValid || !auth.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
             Authentication is in progress<br/>
-            <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
+            <small className="text-xs">{!auth.authenticationChecked ? "Awaiting auth response" : (!auth.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
           </p>}
         </div>
       </div>
@@ -71,7 +71,7 @@ export function TabletGateway() {
   }
 
   useEffect(() => {
-    if (authContext.user && authContext.claims?.feedAllow && authContext.claims?.verified && authContext.isAllowedThisDevice) {
+    if (auth.user && auth.claims?.feedAllow && auth.claims?.verified && auth.isAllowedThisDevice) {
       (async () => {
         feedManager.acquireFeed({
           feedID: "allParts",
@@ -81,7 +81,7 @@ export function TabletGateway() {
         })
       })();
     }
-  }, [authContext])
+  }, [auth])
 
   return (
     <TabletContextProvider>

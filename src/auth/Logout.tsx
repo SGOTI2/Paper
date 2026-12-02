@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import { Auth, AuthContext } from "./AuthWrapper";
 
 export default function Logout() {
-  const authContext = useContext(AuthContext)
+  const auth = useContext(AuthContext)
   const [working, setWorking] = useState(false);
 
   return (
@@ -12,7 +12,7 @@ export default function Logout() {
         onClick={() => {
           setWorking(true);
           Auth?.signOut().then(() => {
-            authContext.setUser(undefined);
+            auth.setUser(undefined);
           }).finally(() => {
             setWorking(false);
           })

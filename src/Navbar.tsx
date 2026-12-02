@@ -5,7 +5,7 @@ import { useContext } from "react";
 import { AuthContext } from "./auth/AuthWrapper";
 
 export default function Navbar({ className }: { className?: string }) {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
 
   return (
     <nav className={cnw("flex items-center gap-4 border border-gray-700 rounded-full py-2 px-4", className ?? "")}>
@@ -21,7 +21,7 @@ export default function Navbar({ className }: { className?: string }) {
       <Link to={"/update"}   className="inline-flex justify-end items-center gap-1 h-6"><MdUpdate size={24}/>Update</Link>
       <Link to={"/account"}  className="inline-flex justify-end items-center gap-1 h-6">
         <MdOutlineAccountCircle size={24}/>
-        {authContext.user ? (authContext.user.displayName) : "Account"}
+        {auth.user ? (auth.user.displayName) : "Account"}
         </Link>
     </nav>
   )

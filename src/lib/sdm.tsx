@@ -41,7 +41,7 @@ export function SDM({ children }: { children: ReactNode }) {
 }
 
 function SDM_() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
   const feedManager = useContext(FeedManager);
 
   return <p className="absolute top-1 right-1 p-2 bg-black/70 text-white font-mono text-xs overflow-y-scroll h-full z-10000">
@@ -52,14 +52,14 @@ function SDM_() {
       | MODIFIED: +{__MODIFIED__}<br/>
     </>}
     BUILD TIME: {__BUILD_TIME__}<br/>
-    UID: {authContext.user?.uid}<br/>
+    UID: {auth.user?.uid}<br/>
     FINGERPRINT: {fingerprint}<br/>
     --- AUTH ---<br/>
-    CLAIMS VALID: {authContext.claims ? "True" : "False"}<br/>
-    | VERFIED: {authContext.claims?.verified ? "True" : "False"}<br/>
-    | FEED ALLOW: {authContext.claims?.feedAllow ? "True" : "False"}<br/>
-    | TABLET ALLOW: {authContext.claims?.tabletAllowed ? "True" : "False"}<br/>
-    DEVICE ALLOW: {authContext.isAllowedThisDevice ? "True" : "False"}<br/>
+    CLAIMS VALID: {auth.claims ? "True" : "False"}<br/>
+    | VERFIED: {auth.claims?.verified ? "True" : "False"}<br/>
+    | FEED ALLOW: {auth.claims?.feedAllow ? "True" : "False"}<br/>
+    | TABLET ALLOW: {auth.claims?.tabletAllowed ? "True" : "False"}<br/>
+    DEVICE ALLOW: {auth.isAllowedThisDevice ? "True" : "False"}<br/>
     --- USD ---<br/>
     USD MODIFED (STORED) CONFIG: {USDUsingStoredConfig ? "True" : "False"}<br/>
     USD MACHINE LENGTH: {USD.machines.length}<br/>

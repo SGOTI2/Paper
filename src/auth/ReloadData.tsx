@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import { AuthContext } from "./AuthWrapper";
 
 export default function ReloadData() {
-  const authContext = useContext(AuthContext)
+  const auth = useContext(AuthContext)
   const [working, setWorking] = useState(false);
 
   return (
@@ -11,10 +11,10 @@ export default function ReloadData() {
       <Button 
         onClick={async () => {
           setWorking(true);
-          await authContext.forceDataReload();
-          if (authContext.user) {
-            const token = await authContext.user!.getIdTokenResult(true)
-            authContext.setClaims(token.claims);
+          await auth.forceDataReload();
+          if (auth.user) {
+            const token = await auth.user!.getIdTokenResult(true)
+            auth.setClaims(token.claims);
           }
           await new Promise((r) => setTimeout(r, 3000)) // Anti-spam
           setWorking(false);

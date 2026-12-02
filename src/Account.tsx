@@ -12,7 +12,7 @@ import DeviceQR from "./auth/DeviceQR";
 import { USD, USDUsingStoredConfig } from "./lib/unifiedStaticData";
 
 export default function Account() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
 
   return (
     <div className="flex-1 p-5">
@@ -21,22 +21,22 @@ export default function Account() {
           <h2 className="text-3xl font-bold tracking-wide">
             Account Management
           </h2>
-          {authContext.user &&
+          {auth.user &&
             <h4 className={cnw(
               "text-red-500 inline-flex gap-1 items-center mt-1 text-lg",
-              "text-green-500!", !!authContext.claims?.verified
-            )}>{!!authContext.claims?.verified ?
+              "text-green-500!", !!auth.claims?.verified
+            )}>{!!auth.claims?.verified ?
               <>Verified <MdCheckCircle /></> :
               <>Unverified <MdClose /></>}
             </h4>}
         </div>
         <div>
           <p className="text-xs text-gray-500 md:text-end">
-            {authContext.user?.uid ?? "Not logged in"}<br/>
+            {auth.user?.uid ?? "Not logged in"}<br/>
             {obfuscate(fingerprint)}<br/>
-            VR{authContext.claims?.verified ? 1 : 0}&nbsp;
-            FA{authContext.claims?.feedAllow ? 1 : 0}&nbsp;
-            DA{authContext.isAllowedThisDevice ? 1 : 0}&nbsp;
+            VR{auth.claims?.verified ? 1 : 0}&nbsp;
+            FA{auth.claims?.feedAllow ? 1 : 0}&nbsp;
+            DA{auth.isAllowedThisDevice ? 1 : 0}&nbsp;
             SC{USDUsingStoredConfig ? 1 : 0}<br/>
             SINNCT#{Object.keys(USD.SINNCT).length}
           </p>
@@ -50,12 +50,12 @@ export default function Account() {
         <div className="inline-flex">
           <Link to="/USD_Patcher" className="text-black p-2 px-3 rounded bg-white">USD Patcher</Link>
         </div>
-        {!!authContext.claims?.admin && (
+        {!!auth.claims?.admin && (
           <div className="inline-flex">
             <Link to="/admin" className="text-white p-2 px-3 rounded bg-red-500">To Admin</Link>
           </div>
         )}
-        {authContext.user && (
+        {auth.user && (
           <div className="inline-flex">
             <div className="bg-white p-5 pt-3 rounded origin-bottom-left rotate-90 -translate-y-full md:translate-y-0 md:rotate-0">
               <DeviceQR />

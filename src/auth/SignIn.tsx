@@ -3,13 +3,13 @@ import { useContext } from "react";
 import { AuthContext } from "./AuthWrapper";
 
 export default function SignIn() {
-  const authContext = useContext(AuthContext)
+  const auth = useContext(AuthContext)
 
   return (
     <div className="inline-flex">
       <GitHubSignInButton onSignIn={(user) => {
         console.log("er")
-        authContext.setUser(user.user)
+        auth.setUser(user.user)
       }} themed />
     </div>
   )

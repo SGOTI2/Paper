@@ -12,11 +12,11 @@ export const obfuscate = (text: string) => {
 }
 
 export default function Version() {
-  const authContext = useContext(AuthContext);
+  const auth = useContext(AuthContext);
 
   return (
     <>
-      Ver. {__VERSION__} @ {__GIT_HASH__} {__MODIFIED__ != "0" && <span className="bg-blue-500 p-1 rounded text-white">+ {__MODIFIED__} @ {__BUILD_TIME__}</span>}<br/>{authContext.user?.uid}<br/>{obfuscate(fingerprint).replaceAll("*", "")}
+      Ver. {__VERSION__} @ {__GIT_HASH__} {__MODIFIED__ != "0" && <span className="bg-blue-500 p-1 rounded text-white">+ {__MODIFIED__} @ {__BUILD_TIME__}</span>}<br/>{auth.user?.uid}<br/>{obfuscate(fingerprint).replaceAll("*", "")}
     </>
   )
 }
