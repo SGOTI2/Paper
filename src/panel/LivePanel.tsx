@@ -44,7 +44,7 @@ export default function LivePanel({ feedSettings }: { feedSettings: VisualFeed }
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-32 lg:w-auto">Name</th>
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-32 lg:w-auto">Subteam</th>
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-24">Priority</th>
-                  <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-14">Part</th>
+                  <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-20">Part</th>
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-12">QTY</th>
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-32 lg:w-auto">Due</th>
                   <th className="border border-gray-700 bg-gray-800 py-1 ps-2 w-32 lg:w-auto">Owner</th>

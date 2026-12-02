@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { TaskStatus } from "./lib/Task";
-import { separateByCamelCase } from "./lib/util";
+import { fusePartPrefix, separateByCamelCase } from "./lib/util";
 import { UnifiedStaticData } from "./lib/unifiedStaticData";
 import { produce } from "immer";
 import { FirestoreError } from "firebase/firestore";
@@ -14,7 +14,8 @@ const statusOptions = Object.keys(TaskStatus).map((v) => separateByCamelCase(v))
 
 type FormData = {
   status: number;
-  part: string;
+  prefix: number;
+  pid: string;
   machine: number;
 };
 
@@ -22,7 +23,8 @@ type ValidationErrors = Partial<Record<keyof FormData, string>>;
 
 const initialForm: FormData = {
   status: 0,
-  part: "",
+  prefix: 0,
+  pid: "",
   machine: 0
 };
 
@@ -53,10 +55,13 @@ export default function QuickUpdate() {
     if (values.machine < 0)
       issues.machine = "Please select a machine.";
 
-    if (!values.part.trim())
-      issues.part = "Field cannot be empty.";
-    else if (Number(values.part) <= 0 || isNaN(Number(values.part)))
-      issues.part = "Must be a positive number.";
+    if (values.prefix < 0)
+      issues.prefix = "Please select a subteam.";
+
+    if (!values.pid.trim())
+      issues.pid = "Field cannot be empty.";
+    else if (Number(values.pid) <= 0 || isNaN(Number(values.pid)))
+      issues.pid = "Must be a positive number.";
 
     return issues;
   }
@@ -74,7 +79,7 @@ export default function QuickUpdate() {
 
     const data: QuickTaskData = {
       status: form.status,
-      pid: Number(form.part),
+      pid: fusePartPrefix(form.prefix, Number(form.pid)),
     };
 
     setLoading(true);
@@ -121,15 +126,31 @@ export default function QuickUpdate() {
           <label className={labelStyle}>
             Part
           </label>
-          <input
-            type="number"
-            className={inputStyle}
-            value={form.part}
-            onChange={(e) =>
-              updateField("part", e.target.value)
-            }
-          />
-          {errorText("part")}
+          <div className="flex gap-3">
+            <select
+              className={inputStyle + " w-min!"}
+              value={form.prefix}
+              onChange={(e) =>
+                updateField("prefix", Number(e.target.value))
+              }
+            >
+              {Object.entries(unifiedStaticState.subteamPrefixes).map((option) => (
+                <option key={option[0]} value={option[0]}>
+                  {option[1]}
+                </option>
+              ))}
+            </select>
+            <input
+              type="number"
+              className={inputStyle}
+              value={form.pid}
+              onChange={(e) =>
+                updateField("pid", e.target.value)
+              }
+              />
+          </div>
+          {errorText("prefix")}
+          {errorText("pid")}
         </div>
 
         <div>
@@ -189,12 +210,11 @@ export default function QuickUpdate() {
             id="deleteMe"
             type="checkbox"
             className={cnw(inputStyle, "hidden")}
-            value={form.part}
+            value={form.pid}
             onChange={(e) =>
               setWillDelete(e.target.checked)
             }
           />
-          {errorText("part")}
         </div>
 
         <div className="md:col-span-2">

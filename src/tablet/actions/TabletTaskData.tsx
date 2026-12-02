@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { pseudoEnumName } from "../../lib/util";
+import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
 import { TaskPriority, TaskStatus, type Task } from "../../lib/Task";
 import LocaleTime from "../../lib/localeTime";
 import { UnifiedStaticData } from "../../lib/unifiedStaticData";
@@ -9,7 +9,14 @@ export default function TabletTaskData({ task, isConfirm = true }: { task: Task,
   const unifiedStaticState = useContext(UnifiedStaticData);
 
   return <div>
-    <h1 className="text-7xl font-bold mb-3">{isConfirm ? "Comfirm " : "Part "}<span style={{ fontFamily: "JetBrains Mono" }}>P{task.part.toString().padStart(3, "0")}</span></h1>
+    <h1 className="text-7xl font-bold mb-3">
+      {isConfirm ? "Comfirm " : "Part "}
+      <span style={{ fontFamily: "JetBrains Mono" }}>
+        {unifiedStaticState.subteamPrefixes[crackPartPrefix(task.part)[0]]}
+        -
+        {crackPartPrefix(task.part)[1].toString().padStart(3, "0")}
+      </span>
+    </h1>
     {isConfirm && <p className="text-3xl text-gray-500 mb-3">Make sure that the data below is correct</p>}
     <table className="w-full lg:w-lg border border-gray-700 overflow-hidden text-2xl">
       <tbody>

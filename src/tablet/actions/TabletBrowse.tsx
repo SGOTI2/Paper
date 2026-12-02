@@ -9,7 +9,7 @@ import TabletModal from "./TabletModal";
 import TabletTaskData from "./TabletTaskData";
 import { cnw } from "../../lib/tailwindUtil";
 import useIsVirtualKeyboardOpen from "./useIsKeyboardOpen";
-import { pseudoEnumName } from "../../lib/util";
+import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
 
 function FeedError({ children }: { children: ReactNode }) {
   return (
@@ -31,7 +31,9 @@ export default function TabletBrowse() {
   function searchFilter(task: Task) {
     if (searchText === "") return true;
     if (task.name.toLowerCase().includes(searchText)) return true;
-    if (("p" + task.part.toString().padStart(3, "0")).includes(searchText)) return true;
+
+    let [subteamPrefix, pid] = crackPartPrefix(task.part);
+    if ((unifiedStaticState.subteamPrefixes[subteamPrefix] + pid.toString()).padStart(3, "0").includes(searchText)) return true;
 
     let ownerName = unifiedStaticState.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())
     if (ownerName.toLowerCase().includes(searchText)) return true;
@@ -77,8 +79,8 @@ export default function TabletBrowse() {
       </div>
     </div>
     <div>
-      {Object.entries(feedManager.feeds).filter((feed) => feed[1].isDependent).map((([feedId, feed]) => ((feed.data.length === 0 && searchText === "") || ((feed?.data ?? []) as Task[]).filter(searchFilter).length !== 0) && <>
-        <h4 className="text-3xl lg:text-3xl font-bold mb-3">{feedId}</h4>
+      {Object.entries(feedManager.feeds).filter((feed) => !feed[1].isDependent).map((([feedId, feed]) => ((feed.data.length === 0 && searchText === "") || ((feed?.data ?? []) as Task[]).filter(searchFilter).length !== 0) && <>
+        <h4 className="text-3xl lg:text-3xl font-bold mb-3">{feed.name}</h4>
         <div className="flex-1 relative overflow-hidden mb-12">
           {(!feed           && (<FeedError>Feed {feedId} does not have a feed in feedManager</FeedError>)) ||
           (feed.isAcquiring && (<FeedError>Acquiring Live Feed</FeedError>)) ||
@@ -90,7 +92,7 @@ export default function TabletBrowse() {
                     <th className="py-4 ps-5 w-42">Status</th>
                     <th className="py-4 ps-5 w-42 lg:w-auto">Name</th>
                     <th className="py-4 ps-5 w-36">Priority</th>
-                    <th className="py-4 ps-5 w-24">Part</th>
+                    <th className="py-4 ps-5 w-26">Part</th>
                     <th className="py-4 ps-5 w-42 lg:w-auto">Owner</th>
                     <th className="py-4 px-5 w-18"></th>
                   </tr>

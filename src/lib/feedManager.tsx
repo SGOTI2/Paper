@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode } from "react";
+import { createContext, useMemo, useState, type ReactNode } from "react";
 import type { Feed, VisualFeed } from "./networking/types";
 import { produce } from "immer";
 import GetFullFeed from "./networking/getFullFeed";
@@ -9,10 +9,24 @@ type ContextType = {
   feeds: {
     [fid: string]: Feed
   },
-  acquireFeed: (visual: VisualFeed) => Promise<void>
+  acquireFeed: (visual: VisualFeed) => Promise<void>,
+  getOrDefault: (feedId: string) => Feed
 }
 
-const providerlessContext: ContextType = {feeds: {}, acquireFeed: async () => {}};
+const emptyFeed: Feed = {
+  name: "INVALID",
+  data: [],
+  latestUpdate: new Date(),
+  available: false,
+  isAcquiring: false,
+  unsubscribe: () => {},
+  isDependent: true,
+  hookFeedId: "",
+  hookCondition: () => false,
+  hookLinked: false
+}
+
+const providerlessContext: ContextType = {feeds: {}, acquireFeed: async () => {}, getOrDefault: () => emptyFeed};
 
 export const FeedManager = createContext(providerlessContext);
 
@@ -30,6 +44,10 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
     }));
   }
 
+  const getOrDefault = useMemo(() => (feedId: string) => {
+    return Object.keys(feeds_).includes(feedId) ? feeds_[feedId] : emptyFeed;
+  }, [feeds_]); // I don't want to fuck with stale states bro
+
   async function acquireFeed(visual: VisualFeed) {
     const feedId = visual.feedID;
     if (!feedId) return;
@@ -37,6 +55,7 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
     // Dependent Feeds
     if (visual.hookFeed) {
       let feedProto: Feed = {
+        name: visual.name,
         data: [],
         latestUpdate: new Date(),
         available: false,
@@ -79,6 +98,7 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
       setFeed(feedId, {isAcquiring: true});
     } else {
       setFeed(feedId, {
+        name: visual.name,
         data: [],
         latestUpdate: new Date(),
         available: false,
@@ -156,7 +176,8 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
   return (
     <FeedManager value={{
       feeds: feeds_,
-      acquireFeed: acquireFeed
+      acquireFeed: acquireFeed,
+      getOrDefault: getOrDefault
     }}>
       {children}
     </FeedManager>

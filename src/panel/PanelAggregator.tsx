@@ -52,8 +52,8 @@ export default function PanelAggregator() {
           <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
           <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
         </p>
-        {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-center text-shadow-lg text-shadow-black authAlert">
-          Authentication is in progress
+        {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+          Authentication is in progress<br/>
           <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
         </p>}
       </div>
@@ -77,7 +77,10 @@ export default function PanelAggregator() {
             <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
             <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
           </p>
-          {(!authContext.userDataValid || !authContext.authenticationChecked || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-center text-shadow-lg text-shadow-black authAlert">Authentication is in progress</p>}
+          {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+            Authentication is in progress<br/>
+            <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
+          </p>}
         </div>
       </div>
     )
@@ -106,6 +109,7 @@ export default function PanelAggregator() {
             hookFeed: true,
             hookFeedId: "allParts",
             hookCondition: (task) => {
+              console.log(task, machine)
               return task.machine === machine;
             },
           }} key={i}/>

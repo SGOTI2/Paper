@@ -4,6 +4,7 @@ import type { CollectionReference } from "firebase/firestore";
 // An object that updates based on a snapshot listener in firestore
 export type Feed = {
   data: Task[]
+  name: string
   latestUpdate: Date
   available: boolean
   isAcquiring: boolean

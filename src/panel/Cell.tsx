@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { TaskPriority, TaskStatus, type Task } from "../lib/Task";
 import LocaleTime from "../lib/localeTime";
 import { cnw } from "../lib/tailwindUtil";
-import { pseudoEnumName } from "../lib/util";
+import { crackPartPrefix, pseudoEnumName } from "../lib/util";
 import './cellStyles.css'
 import useOverflow from "./useOverflow";
 import { UnifiedStaticData } from "../lib/unifiedStaticData";
@@ -44,12 +44,12 @@ export default function Cell({ task, dataKey, listStyle = false }: { task: Task,
         } as React.CSSProperties}
       >
         {(() => {
-          if (dataKey == "status")        return pseudoEnumName(task[dataKey], TaskStatus);
-          else if (dataKey == "priority") return pseudoEnumName(task[dataKey], TaskPriority);
-          else if (dataKey == "due")      return LocaleTime(task[dataKey]);
-          else if (dataKey == "part")     return `P${task[dataKey].toString().padStart(3, "0")}`;
-          else if (dataKey == "subteam")  return unifiedStaticState.subteamMapping[task[dataKey]] ?? "Not Configured";
-          else if (dataKey == "owner")    return unifiedStaticState.SINNCT[task[dataKey]] ?? (task[dataKey] == -1 ? "Unassigned" : "SID " + task[dataKey].toString());
+          if (dataKey === "status")        return pseudoEnumName(task[dataKey], TaskStatus);
+          else if (dataKey === "priority") return pseudoEnumName(task[dataKey], TaskPriority);
+          else if (dataKey === "due")      return LocaleTime(task[dataKey]);
+          else if (dataKey === "part")     return unifiedStaticState.subteamPrefixes[crackPartPrefix(task[dataKey])[0]] + "-" + crackPartPrefix(task[dataKey])[1].toString().padStart(3, "0");
+          else if (dataKey === "subteam")  return unifiedStaticState.subteamMapping[task[dataKey]] ?? "Not Configured";
+          else if (dataKey === "owner")    return unifiedStaticState.SINNCT[task[dataKey]] ?? (task[dataKey] == -1 ? "Unassigned" : "SID " + task[dataKey].toString());
           else return task[dataKey].toString()
         })()}
       </span>

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { TabletContextProvider } from "./TabletContext";
 import { UnifiedStaticData } from "../lib/unifiedStaticData";
 import { AuthContext } from "../auth/AuthWrapper";
@@ -6,10 +6,15 @@ import { Link, Outlet } from "react-router";
 import { obfuscate } from "../panel/Version";
 import { fingerprint } from "../auth/Fingerprinting";
 import TabletAutoLogoutTimer from "./TabletAutoLogoutTimer";
+import { FeedManager } from "../lib/feedManager";
+import { collection } from "firebase/firestore";
+import { db } from "../lib/networking/firebase";
+import "../panel/AuthAlertBackground.css";
 
 export function TabletGateway() {
   const unifiedStaticState = useContext(UnifiedStaticData);
   const authContext = useContext(AuthContext);
+  const feedManager = useContext(FeedManager);
 
   const _401 = !authContext.user;
   const _403 = authContext.user && (!authContext.claims?.tabletAllowed || !authContext.claims?.verified || !authContext.isAllowedThisDevice);
@@ -32,8 +37,8 @@ export function TabletGateway() {
           <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
           <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
         </p>
-        {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-center text-shadow-lg text-shadow-black authAlert">
-          Authentication is in progress
+        {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+          Authentication is in progress<br/>
           <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
         </p>}
       </div>
@@ -57,11 +62,27 @@ export function TabletGateway() {
             <small className="text-xs text-gray-500">{authContext.user?.uid ?? "Not logged in"}</small>
             <small className="text-xs text-gray-500">{obfuscate(fingerprint)}</small>
           </p>
-          {(!authContext.userDataValid || !authContext.authenticationChecked || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-center text-shadow-lg text-shadow-black authAlert">Authentication is in progress</p>}
+          {(!authContext.authenticationChecked || !authContext.userDataValid || !authContext.jwtDataValid) && <p className="bg-red-500 p-2 mt-4 w-full text-left text-shadow-lg text-shadow-black authAlert">
+            Authentication is in progress<br/>
+            <small className="text-xs">{!authContext.authenticationChecked ? "Awaiting auth response" : (!authContext.jwtDataValid ? "Awiting JWT" : "Awaiting user data response")}</small>
+          </p>}
         </div>
       </div>
     )
   }
+
+  useEffect(() => {
+    if (authContext.user && authContext.claims?.feedAllow && authContext.claims?.verified && authContext.isAllowedThisDevice) {
+      (async () => {
+        feedManager.acquireFeed({
+          feedID: "allParts",
+          name: "All Parts",
+          hookFeed: false,
+          collectionRef: collection(db!, "/parts")
+        })
+      })();
+    }
+  }, [authContext])
 
   return (
     <TabletContextProvider>

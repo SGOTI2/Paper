@@ -1,18 +1,17 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import BigNumpad from "../BigNumpad";
-import GetFullFeed from "../../lib/networking/getFullFeed";
 import type { Task } from "../../lib/Task";
 import { Link } from "react-router";
-import { collection } from "firebase/firestore";
-import { db } from "../../lib/networking/firebase";
+import { FeedManager } from "../../lib/feedManager";
 
 export default function useTabletGetTask(title: string, desc: string) {
+  const feedManager = useContext(FeedManager);
   const [task, setTask] = useState<Task>();
   const [problems, setProblems] = useState<string>();
 
-  async function findPart(partNumber: number) {
+  function findPart(partNumber: number) {
     if (!partNumber) return setProblems("Enter a number please");
-    const tasks = (await GetFullFeed(collection(db!, "parts"), true).then((tasks) => tasks.filter((t) => t && t.part === partNumber))).filter((v) => v != undefined);
+    const tasks = feedManager.getOrDefault("allParts").data.filter((t) => t && t.part === partNumber);
     if (tasks.length !== 0)
       return setTask(tasks[0]);
     

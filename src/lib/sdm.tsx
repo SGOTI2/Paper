@@ -68,6 +68,10 @@ function SDM_() {
     {Object.entries(unifiedStaticData.machineMapping).map(([machine, name]) => <>
       | MACHINE {machine} -&gt; {name}<br/>
     </>)}
+    USD SUBTEAM PREFIX LENGTH: {Object.keys(unifiedStaticData.subteamPrefixes).length}<br/>
+    {unifiedStaticData.subteamPrefixes.map((prefix, i) => <>
+      | PREFIX 0b{i.toString(2).padStart(4,"0")} -&gt; {prefix}<br/>
+    </>)}
     USD SINNCT LENGTH: {Object.keys(unifiedStaticData.SINNCT).length}<br/>
     {Object.entries(unifiedStaticData.SINNCT).map(([studentId, student]) => <>
       | STUDENT ID {studentId} -&gt; {student}<br/>
@@ -91,6 +95,9 @@ function SDM_() {
       FEED {index+1} IS ACQUIRING: {feed.isAcquiring ? "True" : "False"} <br/>
       FEED {index+1} LAST UPDATE: {feed.latestUpdate.toISOString()} <br/>
       FEED {index+1} DATA LENGTH: {feed.data.length} <br/>
+      | FEED {index+1} DATA PREVIEW: {feed.data.slice(0,5).map((task, i) => {
+        return (i !== 0 ? ", " : "") + task.name;
+      })} <br/>
     </>)}
   </p>
 }

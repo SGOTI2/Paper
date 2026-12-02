@@ -9,7 +9,8 @@ export type TaskData = {
   pid: number,
   quantity: number,
   due: Timestamp,
-  owner: number
+  owner: number,
+  machine: number
 }
 
 export default async function sendTask(data: TaskData) {

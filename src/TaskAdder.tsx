@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { TaskPriority, TaskStatus } from "./lib/Task";
-import { separateByCamelCase } from "./lib/util";
+import { fusePartPrefix, separateByCamelCase } from "./lib/util";
 import { UnifiedStaticData } from "./lib/unifiedStaticData";
 import { produce } from "immer";
 import type { TaskData } from "./lib/networking/sendTask";
@@ -15,7 +15,8 @@ type FormData = {
   name: string;
   subteam: number;
   priority: number;
-  part: string;
+  prefix: number;
+  pid: string;
   qty: string;
   due: string;
   machine: number;
@@ -24,11 +25,12 @@ type FormData = {
 type ValidationErrors = Partial<Record<keyof FormData, string>>;
 
 const initialForm: FormData = {
-  status: -1,
+  status: 0,
   name: "",
   subteam: -1,
   priority: 0,
-  part: "",
+  prefix: 0,
+  pid: "",
   qty: "",
   due: "",
   machine: 0
@@ -68,10 +70,15 @@ export default function TaskAdder() {
     if (values.priority < 0)
       issues.priority = "Please select a priority.";
 
-    if (!values.part.trim())
-      issues.part = "Field cannot be empty.";
-    else if (Number(values.part) <= 0 || isNaN(Number(values.part)))
-      issues.part = "Must be a positive number.";
+    if (values.prefix < 0)
+      issues.prefix = "Please select a subteam prefix.";
+
+    if (!values.pid.trim())
+      issues.pid = "Field cannot be empty.";
+    else if (Number(values.pid) <= 0 || isNaN(Number(values.pid)))
+      issues.pid = "Must be a positive number.";
+    else if (Number(values.pid) > 4095)
+      issues.pid = "Max value is 4095"
 
     if (!values.qty.trim())
       issues.qty = "Field cannot be empty.";
@@ -99,9 +106,10 @@ export default function TaskAdder() {
       name: form.name.trim(),
       subteam: form.subteam,
       priority: form.priority,
-      pid: Number(form.part),
+      pid: fusePartPrefix(form.prefix, Number(form.pid)),
       quantity: Number(form.qty),
       due: Timestamp.fromDate(new Date(form.due)),
+      machine: form.machine,
       owner: -1
     };
 
@@ -151,15 +159,31 @@ export default function TaskAdder() {
           <label className={labelStyle}>
             Part
           </label>
-          <input
-            type="number"
-            className={inputStyle}
-            value={form.part}
-            onChange={(e) =>
-              updateField("part", e.target.value)
-            }
-          />
-          {errorText("part")}
+          <div className="flex gap-3">
+            <select
+              className={inputStyle + " w-min!"}
+              value={form.prefix}
+              onChange={(e) =>
+                updateField("prefix", Number(e.target.value))
+              }
+            >
+              {Object.entries(unifiedStaticState.subteamPrefixes).map((option) => (
+                <option key={option[0]} value={option[0]}>
+                  {option[1]}
+                </option>
+              ))}
+            </select>
+            <input
+              type="number"
+              className={inputStyle}
+              value={form.pid}
+              onChange={(e) =>
+                updateField("pid", e.target.value)
+              }
+              />
+          </div>
+          {errorText("prefix")}
+          {errorText("pid")}
         </div>
 
         <div>

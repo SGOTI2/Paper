@@ -7,6 +7,7 @@ type ContextType = {
   subteamMapping: {
     [k: number]: string
   }
+  subteamPrefixes: string[] // Up to 15 allowed
   machines: number[]
   machineMapping: {
     [machineId: number]: string
@@ -16,7 +17,7 @@ type ContextType = {
   }
 }
 
-const providerlessContext: ContextType = {subteamMapping: {}, machines: [], machineMapping: {}, SINNCT: {}}
+const providerlessContext: ContextType = {subteamMapping: {}, subteamPrefixes: [], machines: [], machineMapping: {}, SINNCT: {}}
 
 export const UnifiedStaticData = createContext(providerlessContext)
 
