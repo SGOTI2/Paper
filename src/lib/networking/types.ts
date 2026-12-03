@@ -53,7 +53,7 @@ export const TaskPriority = {
 export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus];
 export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority];
 
-export type Task = {
+export type UnresolvedTask = {
   status: TaskStatus,
   name: string
   subteam: number,
@@ -63,5 +63,19 @@ export type Task = {
   due: Date,
   owner: number,
   machine: number,
+  id: string
+};
+
+export type Task = {
+  raw: UnresolvedTask, // Raw data without conversion
+  status: string,
+  name: string
+  subteam: string,
+  priority: string,
+  pid: string,
+  qty: number,
+  due: Date,
+  owner: string,
+  machine: string,
   id: string
 };

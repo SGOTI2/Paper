@@ -1,7 +1,9 @@
 import type { DocumentData } from "firebase/firestore";
-import type { Task, TaskPriority, TaskStatus } from "../../lib/networking/types";
+import { TaskPriority, type UnresolvedTask, TaskStatus, type Task } from "../../lib/networking/types";
+import { crackPartPrefix, pseudoEnumName } from "../util";
+import { USD } from "../unifiedStaticData";
 
-export function convertFromDoc(doc: DocumentData, id: string): Task {
+export function convertFromDoc(doc: DocumentData, id: string): UnresolvedTask {
   return {
     status: doc["status"] as TaskStatus,
     name: doc["name"] as string,
@@ -13,5 +15,21 @@ export function convertFromDoc(doc: DocumentData, id: string): Task {
     machine: doc["machine"] as number,
     id: id,
     owner: doc["owner"] as number ?? -1
+  };
+}
+
+export function resolveTask(task: UnresolvedTask): Task {
+  return {
+    raw: task,
+    status: pseudoEnumName(task.status, TaskStatus) ?? "Unknown",
+    name: task.name ?? "null",
+    subteam: USD.subteamMapping[task.subteam] ?? "Not Configured",
+    priority: pseudoEnumName(task.priority, TaskPriority) ?? "Unknown",
+    pid: (USD.subteamPrefixes[crackPartPrefix(task.part)[0]] ?? "XX") + "-" + crackPartPrefix(task.part)[1].toString().padStart(3, "0"),
+    qty: task.qty ?? -1,
+    due: task.due,
+    machine: USD.machineMapping[task.machine] ?? "Not Configured",
+    id: task.id,
+    owner: USD.SINNCT[task.owner] ?? (task.owner === -1 ? "Unassigned" : "SID " + task.owner.toString())
   };
 }

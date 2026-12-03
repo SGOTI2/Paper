@@ -4,7 +4,7 @@ function uuidv4() {
   );
 }
 let fingerprint_ = localStorage.getItem("fingerprint")
-if (fingerprint_ == undefined) {
+if (!fingerprint_) {
   fingerprint_ = uuidv4()
   localStorage.setItem("fingerprint", fingerprint_);
 }

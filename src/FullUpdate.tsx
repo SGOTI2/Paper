@@ -51,7 +51,7 @@ export default function TaskAdder() {
     setForm(produce((draft) => {
       draft[key] = value;
     }));
-    if (key == "pid" || key == "prefix") {
+    if (key === "pid" || key === "prefix") {
       setEligibleForAdd(false);
     }
   }
@@ -127,7 +127,7 @@ export default function TaskAdder() {
         setForm(initialForm);
       }
     } catch (e: any) {
-      if ((e as FirestoreError).code == "not-found") {
+      if ((e as FirestoreError).code === "not-found") {
         setErr("That part number does not exist")
         setEligibleForAdd(true);
       } else {

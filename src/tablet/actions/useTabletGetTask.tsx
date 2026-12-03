@@ -11,7 +11,7 @@ export default function useTabletGetTask(title: string, desc: string) {
 
   function findPart(partNumber: number) {
     if (!partNumber) return setProblems("Enter a number please");
-    const tasks = feedManager.getOrDefault("allParts").data.filter((t) => t && t.part === partNumber);
+    const tasks = feedManager.getOrDefault("allParts").data.filter((t) => t && t.raw.part === partNumber);
     if (tasks.length !== 0)
       return setTask(tasks[0]);
     

@@ -108,7 +108,7 @@ export default function PanelAggregator() {
             hookFeed: true,
             hookFeedId: "allParts",
             hookCondition: (task) => {
-              return task.machine === machine;
+              return task.raw.machine === machine;
             },
           }} key={i}/>
         )}

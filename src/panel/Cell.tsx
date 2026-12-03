@@ -1,8 +1,6 @@
 import { TaskPriority, TaskStatus, type Task } from "../lib/networking/types";
 import LocaleTime from "../lib/localeTime";
 import { cnw } from "../lib/tailwindUtil";
-import { USD } from "../lib/unifiedStaticData";
-import { crackPartPrefix, pseudoEnumName } from "../lib/util";
 import './cellStyles.css'
 import useOverflow from "./useOverflow";
 
@@ -16,17 +14,17 @@ export default function Cell({ task, dataKey, listStyle = false }: { task: Task,
         "relative overflow-hidden whitespace-nowrap",
         "border border-gray-700 py-1.5 ps-2", !listStyle,
         "py-4 ps-5", listStyle,
-        "bg-red-500/40",   dataKey == "priority" && task.priority == TaskPriority.High,
-        "bg-yellow-500/40",dataKey == "priority" && task.priority == TaskPriority.Medium,
-        "bg-blue-500/40",  dataKey == "priority" && task.priority == TaskPriority.Low,
-        "bg-red-500/40",   dataKey == "status" && task.status == TaskStatus.NotStarted,
-        "bg-green-500/40", dataKey == "status" && task.status == TaskStatus.InProgress,
-        "bg-blue-500/40",  dataKey == "status" && task.status == TaskStatus.Done,
-        "bg-yellow-500/40",dataKey == "status" && task.status == TaskStatus.Hold,
-        "bg-gray-500/40",  dataKey == "status" && task.status == TaskStatus.Outdated,
-        "line-through", task.status == TaskStatus.Outdated,
-        "opacity-20", ([TaskStatus.Outdated, TaskStatus.Done, TaskStatus.Hold] as number[]).includes(task.status),
-        "seeMe", !listStyle && (task.priority == TaskPriority.Urgent || (task.due < new Date() && ([TaskStatus.InProgress, TaskStatus.NotStarted] as number[]).includes(task.status))),
+        "bg-red-500/40",   dataKey === "priority" && task.raw.priority === TaskPriority.High,
+        "bg-yellow-500/40",dataKey === "priority" && task.raw.priority === TaskPriority.Medium,
+        "bg-blue-500/40",  dataKey === "priority" && task.raw.priority === TaskPriority.Low,
+        "bg-red-500/40",   dataKey === "status" && task.raw.status === TaskStatus.NotStarted,
+        "bg-green-500/40", dataKey === "status" && task.raw.status === TaskStatus.InProgress,
+        "bg-blue-500/40",  dataKey === "status" && task.raw.status === TaskStatus.Done,
+        "bg-yellow-500/40",dataKey === "status" && task.raw.status === TaskStatus.Hold,
+        "bg-gray-500/40",  dataKey === "status" && task.raw.status === TaskStatus.Outdated,
+        "line-through", task.raw.status === TaskStatus.Outdated,
+        "opacity-20", ([TaskStatus.Outdated, TaskStatus.Done, TaskStatus.Hold] as number[]).includes(task.raw.status),
+        "seeMe", !listStyle && (task.raw.priority === TaskPriority.Urgent || (task.due < new Date() && ([TaskStatus.InProgress, TaskStatus.NotStarted] as number[]).includes(task.raw.status))),
       )} 
       ref={ref}
     >
@@ -42,12 +40,9 @@ export default function Cell({ task, dataKey, listStyle = false }: { task: Task,
         } as React.CSSProperties}
       >
         {(() => {
-          if (dataKey === "status")        return pseudoEnumName(task[dataKey], TaskStatus);
-          else if (dataKey === "priority") return pseudoEnumName(task[dataKey], TaskPriority);
-          else if (dataKey === "due")      return LocaleTime(task[dataKey]);
-          else if (dataKey === "part")     return USD.subteamPrefixes[crackPartPrefix(task[dataKey])[0]] + "-" + crackPartPrefix(task[dataKey])[1].toString().padStart(3, "0");
-          else if (dataKey === "subteam")  return USD.subteamMapping[task[dataKey]] ?? "Not Configured";
-          else if (dataKey === "owner")    return USD.SINNCT[task[dataKey]] ?? (task[dataKey] == -1 ? "Unassigned" : "SID " + task[dataKey].toString());
+          console.log(task[dataKey])
+          if (dataKey === "due") return LocaleTime(task[dataKey]);
+          else if (typeof task[dataKey] === "string") return task[dataKey];
           else return task[dataKey].toString()
         })()}
       </span>

@@ -13,7 +13,7 @@ export default function TabletLogin() {
 
   function login(enteredSID: number) {
     if (!enteredSID) return setProblems("Enter a number please");
-    const SINNCT_Data = Object.entries(USD.SINNCT).find(([SID, _]) => Number(SID) == enteredSID)
+    const SINNCT_Data = Object.entries(USD.SINNCT).find(([SID, _]) => Number(SID) === enteredSID)
     if (!SINNCT_Data) return setProblems("No account found");
     tabletState.setSID(Number(SINNCT_Data[0]));
     tabletState.setUsername(SINNCT_Data[1]);

@@ -1,5 +1,5 @@
 import { createContext, useMemo, useState, type ReactNode } from "react";
-import type { Feed, Task, VisualFeed } from "./networking/types";
+import type { Feed, VisualFeed } from "./networking/types";
 import { produce } from "immer";
 import GetFullFeed from "./networking/getFullFeed";
 import subscribe from "./networking/subscribe";
@@ -145,12 +145,12 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
       draft[feedId].unsubscribe = subscribe(visual.collectionRef!, (newTask, del) => {
         setFeeds_(produce((draft) => {
           function dealWithTask(draftFeedId: string) {
-            const index = draft[draftFeedId].data.findIndex((task: Task) => task.id == newTask.id);
+            const index = draft[draftFeedId].data.findIndex((task) => task.id === newTask.id);
             if (del) {
               draft[draftFeedId].data.splice(index, 1)
               return;
             }
-            if (index == -1) {
+            if (index === -1) {
               draft[draftFeedId].data.push(newTask)
             } else { // Aksually this is a update not a new task
               draft[draftFeedId].data[index] = newTask

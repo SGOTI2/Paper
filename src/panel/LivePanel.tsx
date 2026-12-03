@@ -34,7 +34,7 @@ export default function LivePanel({ feedSettings }: { feedSettings: VisualFeed }
         {(!feed                  && (<LivePanelError>Feed "{feedSettings.name}"({feedSettings.feedID}) doesn't exist in feedManager yet</LivePanelError>)) ||
         (  feed.isAcquiring      && (<LivePanelError>Acquiring Live Feed</LivePanelError>)) ||
         ( !feed.available        && (<LivePanelError>Feed Unavilable - Not attempting to connect</LivePanelError>)) ||
-        (  feed.data.length == 0 && (<h6 className="h-full flex items-center justify-center text-gray-500">No Parts</h6>)) ||
+        (  feed.data.length === 0 && (<h6 className="h-full flex items-center justify-center text-gray-500">No Parts</h6>)) ||
           <div className="border border-gray-700 overflow-y-scroll h-full">
             <table className="w-full text-left table-fixed border-separate border-spacing-0">
               <thead className="table-header-group h-8 sticky top-0 z-10">
@@ -52,7 +52,7 @@ export default function LivePanel({ feedSettings }: { feedSettings: VisualFeed }
               <tbody>
                 {((feed?.data ?? []) as Task[]).map((task, taskIndex) => (
                   <tr className="leading-none overflow-hidden h-4" key={taskIndex}>
-                    {(Object.keys(task) as Array<keyof Task>).filter((k) => k !== "id" && k !== "machine").map((dataKey) => 
+                    {(Object.keys(task) as Array<keyof Task>).filter((k) => k !== "id" && k !== "machine" && k !== "raw").map((dataKey) => 
                       <Cell task={task} dataKey={dataKey} key={taskIndex+dataKey} />
                     )}
                   </tr>

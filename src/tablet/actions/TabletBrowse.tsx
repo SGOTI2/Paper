@@ -2,14 +2,12 @@ import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { FeedManager } from "../../lib/feedManager";
 import Cell from "../../panel/Cell";
-import { TaskPriority, TaskStatus, type Task } from "../../lib/networking/types";
+import { type Task } from "../../lib/networking/types";
 import { MdClose, MdOpenInNew, MdWarning } from "react-icons/md";
 import TabletModal from "./TabletModal";
 import TabletTaskData from "./TabletTaskData";
 import { cnw } from "../../lib/tailwindUtil";
 import useIsVirtualKeyboardOpen from "./useIsKeyboardOpen";
-import { crackPartPrefix, pseudoEnumName } from "../../lib/util";
-import { USD } from "../../lib/unifiedStaticData";
 
 function FeedError({ children }: { children: ReactNode }) {
   return (
@@ -30,24 +28,12 @@ export default function TabletBrowse() {
   function searchFilter(task: Task) {
     if (searchText === "") return true;
     if (task.name.toLowerCase().includes(searchText)) return true;
-
-    let [subteamPrefix, pid] = crackPartPrefix(task.part);
-    if ((USD.subteamPrefixes[subteamPrefix] + pid.toString()).padStart(3, "0").includes(searchText)) return true;
-
-    let ownerName = USD.SINNCT[task.owner] ?? (task.owner == -1 ? "Unassigned" : "SID " + task.owner.toString())
-    if (ownerName.toLowerCase().includes(searchText)) return true;
-
-    let subteam = USD.subteamMapping[task.subteam] ?? "Not Configured";
-    if (subteam.toLowerCase().includes(searchText)) return true;
-    
-    let status = pseudoEnumName(task.status, TaskStatus);
-    if (status.toLowerCase().includes(searchText)) return true;
-
-    let priority = pseudoEnumName(task.priority, TaskPriority);
-    if (priority.toLowerCase().includes(searchText)) return true;
-
+    if (task.pid.toLowerCase().includes(searchText)) return true;
+    if (task.owner.toLowerCase().includes(searchText)) return true;
+    if (task.subteam.toLowerCase().includes(searchText)) return true;
+    if (task.status.toLowerCase().includes(searchText)) return true;
+    if (task.priority.toLowerCase().includes(searchText)) return true;
     if (task.id.toLowerCase().includes(searchText)) return true;
-
     return false;
   }
 
@@ -104,7 +90,7 @@ export default function TabletBrowse() {
                     <tr className="leading-none overflow-hidden h-4 bg-gray-800/30" key={taskIndex} onClick={() => {
                       setSelectedTask(task);
                     }}>
-                      {(["status", "name", "priority", "part", "owner"] as Array<keyof Task>).map((dataKey) => 
+                      {(["status", "name", "priority", "pid", "owner"] as Array<keyof Task>).map((dataKey) => 
                         <Cell task={task} dataKey={dataKey} key={taskIndex+dataKey} listStyle/>
                       )}
                       <td className="relative overflow-hidden whitespace-nowrap py-4 ps-5"><MdOpenInNew/></td>

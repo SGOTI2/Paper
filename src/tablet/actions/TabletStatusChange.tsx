@@ -28,12 +28,12 @@ export default function TabletStatusChange() {
     setLoading(true);
     try {
       await quickUpdateTask({
-        pid: task.part,
+        pid: task.raw.part,
         owner: tabletContext.SID,
         status: status
       })
     } catch (e: any) {
-      if ((e as FirestoreError).code == "not-found") {
+      if ((e as FirestoreError).code === "not-found") {
         setProblems("That part number does not exist for the selected manufacturer")
       } else {
         setProblems((e as FirestoreError).code);
@@ -63,11 +63,11 @@ export default function TabletStatusChange() {
             className={cnw(
               "p-3 bg-blue-500 rounded-xl text-2xl font-bold px-6 cursor-pointer", 
               "opacity-45", status !== index,
-              "bg-red-500",    index == TaskStatus.NotStarted,
-              "bg-green-500",  index == TaskStatus.InProgress,
-              "bg-blue-500",   index == TaskStatus.Done,
-              "bg-yellow-500", index == TaskStatus.Hold,
-              "bg-gray-500",   index == TaskStatus.Outdated,
+              "bg-red-500",    index === TaskStatus.NotStarted,
+              "bg-green-500",  index === TaskStatus.InProgress,
+              "bg-blue-500",   index === TaskStatus.Done,
+              "bg-yellow-500", index === TaskStatus.Hold,
+              "bg-gray-500",   index === TaskStatus.Outdated,
             )} 
             onClick={() => setStatus(index)}
           >

@@ -25,12 +25,12 @@ export default function TabletClaim() {
     setLoading(true);
     try {
       await quickUpdateTask({
-        pid: task.part,
+        pid: task.raw.part,
         owner: tabletContext.SID,
-        status: startingNow ? TaskStatus.InProgress : task.status
+        status: startingNow ? TaskStatus.InProgress : task.raw.status
       })
     } catch (e: any) {
-      if ((e as FirestoreError).code == "not-found") {
+      if ((e as FirestoreError).code === "not-found") {
         setProblems("That part number does not exist for the selected manufacturer")
       } else {
         setProblems((e as FirestoreError).code);

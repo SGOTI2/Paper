@@ -17,7 +17,7 @@ export async function getUserData(userId: string, forceRefresh: boolean = false)
       let userData = await getDocFromCache(userDocQuery);
       if (userData.exists()) return {...userData.data() as UserData, cachePersistenceAccessible: true};
     } catch (e: any) {
-      if ((e as FirestoreError).code == "failed-precondition" || (e as FirestoreError).code == "unavailable") {
+      if ((e as FirestoreError).code === "failed-precondition" || (e as FirestoreError).code === "unavailable") {
         cachePersistenceAccessible = false;
         console.log("=== CACHE TO MISS ===")
       }

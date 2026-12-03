@@ -1,5 +1,5 @@
 import { CollectionReference, getDocs, getDocsFromCache, query } from "firebase/firestore";
-import { convertFromDoc } from "./convertDoc";
+import { convertFromDoc, resolveTask } from "./convertDoc";
 
 export default async function GetFullFeed(collection: CollectionReference, usingCache: boolean = false) {
   console.log(`Full Feed ${usingCache ? "local" : "remote"} request for collection: ${collection.path}`)
@@ -16,6 +16,6 @@ export default async function GetFullFeed(collection: CollectionReference, using
       console.log("A doc didn't exist? When doing a full feed refresh");
       return;
     }
-    return convertFromDoc(doc.data(), doc.id);
+    return resolveTask(convertFromDoc(doc.data(), doc.id));
   })
 }
