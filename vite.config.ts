@@ -1,12 +1,12 @@
-import { defineConfig } from 'vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import tailwindcss from '@tailwindcss/vite'
-import { execSync } from 'node:child_process';
+import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { viteSingleFile } from "vite-plugin-singlefile";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { viteSingleFile } from "vite-plugin-singlefile";
 import packageConfig from "./package.json";
 
 const configFile = existsSync(resolve("config.local.ts"))
@@ -16,19 +16,24 @@ const configFile = existsSync(resolve("config.local.ts"))
 let __MODIFIED__ = "";
 
 try {
-  __MODIFIED__ = process.platform === "win32" 
-    ? execSync('git status --porcelain --untracked-files=yes | find /c /v ""').toString()
-    : execSync("git status --porcelain --untracked-files=yes | wc -l").toString()
+  __MODIFIED__ =
+    process.platform === "win32"
+      ? execSync(
+          'git status --porcelain --untracked-files=yes | find /c /v ""',
+        ).toString()
+      : execSync(
+          "git status --porcelain --untracked-files=yes | wc -l",
+        ).toString();
 } catch {
-  console.error("Modified execSync failed")
-} 
+  console.error("Modified execSync failed");
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   resolve: {
     alias: {
-      "@staticConfig": configFile
-    }
+      "@staticConfig": configFile,
+    },
   },
   plugins: [
     react(),
@@ -38,52 +43,50 @@ export default defineConfig({
     VitePWA({
       workbox: {
         globPatterns: ["**/*"],
-        maximumFileSizeToCacheInBytes: 2**32
+        maximumFileSizeToCacheInBytes: 2 ** 32,
       },
-      includeAssets: [
-        "**/*",
-      ],
+      includeAssets: ["**/*"],
       manifest: {
-        "theme_color": "#00FFFF",
-        "background_color": "#000000",
-        "display": "standalone",
-        "orientation": "landscape",
-        "scope": "/",
-        "start_url": "/",
-        "short_name": "Paper",
-        "description": "Parts And Production Electronic Resource",
-        "name": "Paper",
-        "icons": [
+        theme_color: "#00FFFF",
+        background_color: "#000000",
+        display: "standalone",
+        orientation: "landscape",
+        scope: "/",
+        start_url: "/",
+        short_name: "Paper",
+        description: "Parts And Production Electronic Resource",
+        name: "Paper",
+        icons: [
           {
-            "src": "/favicon.svg",
-            "sizes": "192x192",
-            "type": "image/svg"
+            src: "/favicon.svg",
+            sizes: "192x192",
+            type: "image/svg",
           },
           {
-            "src": "/favicon.svg",
-            "sizes": "256x256",
-            "type": "image/svg"
+            src: "/favicon.svg",
+            sizes: "256x256",
+            type: "image/svg",
           },
           {
-            "src": "/favicon.svg",
-            "sizes": "384x384",
-            "type": "image/svg"
+            src: "/favicon.svg",
+            sizes: "384x384",
+            type: "image/svg",
           },
           {
-            "src": "/favicon.svg",
-            "sizes": "512x512",
-            "type": "image/svg"
-          }
+            src: "/favicon.svg",
+            sizes: "512x512",
+            type: "image/svg",
+          },
         ],
       },
-    })
+    }),
   ],
   define: {
-    __BUILD_TIME__: JSON.stringify(new Date().getTime()),
+    __BUILD_TIME__: JSON.stringify(Date.now()),
     __GIT_HASH__: JSON.stringify(
-      execSync("git rev-parse --short HEAD").toString().trim()
+      execSync("git rev-parse --short HEAD").toString().trim(),
     ),
     __MODIFIED__: JSON.stringify(__MODIFIED__.trim()),
-    __VERSION__: JSON.stringify(packageConfig.version)
+    __VERSION__: JSON.stringify(packageConfig.version),
   },
-})
+});

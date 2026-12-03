@@ -1,20 +1,25 @@
 import type { DocumentData } from "firebase/firestore";
-import { TaskPriority, type UnresolvedTask, TaskStatus, type Task } from "../../lib/networking/types";
-import { crackPartPrefix, pseudoEnumName } from "../util";
+import {
+  type Task,
+  TaskPriority,
+  TaskStatus,
+  type UnresolvedTask,
+} from "../../lib/networking/types";
 import { USD } from "../unifiedStaticData";
+import { crackPartPrefix, pseudoEnumName } from "../util";
 
 export function convertFromDoc(doc: DocumentData, id: string): UnresolvedTask {
   return {
-    status: doc["status"] as TaskStatus,
-    name: doc["name"] as string,
-    subteam: doc["subteam"] as number,
-    priority: doc["priority"] as TaskPriority,
-    part: doc["pid"] as number,
-    qty: doc["quantity"] as number,
-    due: doc["due"].toDate() as Date,
-    machine: doc["machine"] as number,
+    status: doc.status as TaskStatus,
+    name: doc.name as string,
+    subteam: doc.subteam as number,
+    priority: doc.priority as TaskPriority,
+    part: doc.pid as number,
+    qty: doc.quantity as number,
+    due: doc.due.toDate() as Date,
+    machine: doc.machine as number,
     id: id,
-    owner: doc["owner"] as number ?? -1
+    owner: (doc.owner as number) ?? -1,
   };
 }
 
@@ -25,11 +30,16 @@ export function resolveTask(task: UnresolvedTask): Task {
     name: task.name ?? "null",
     subteam: USD.subteamMapping[task.subteam] ?? "Not Configured",
     priority: pseudoEnumName(task.priority, TaskPriority) ?? "Unknown",
-    pid: (USD.subteamPrefixes[crackPartPrefix(task.part)[0]] ?? "XX") + "-" + crackPartPrefix(task.part)[1].toString().padStart(3, "0"),
+    pid:
+      (USD.subteamPrefixes[crackPartPrefix(task.part)[0]] ?? "XX") +
+      "-" +
+      crackPartPrefix(task.part)[1].toString().padStart(3, "0"),
     qty: task.qty ?? -1,
     due: task.due,
     machine: USD.machineMapping[task.machine] ?? "Not Configured",
     id: task.id,
-    owner: USD.SINNCT[task.owner] ?? (task.owner === -1 ? "Unassigned" : "SID " + task.owner.toString())
+    owner:
+      USD.SINNCT[task.owner] ??
+      (task.owner === -1 ? "Unassigned" : `SID ${task.owner.toString()}`),
   };
 }

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
 import { FeedManager } from "./feedManager";
@@ -22,7 +22,7 @@ export function SDM({ children }: { children: ReactNode }) {
       buffer.current += e.key.toLowerCase();
       buffer.current = buffer.current.slice(-targetWord.length);
       if (buffer.current === targetWord) {
-        setDisplaySDM((displaying) => !displaying)
+        setDisplaySDM((displaying) => !displaying);
         buffer.current = "";
       }
     };
@@ -35,68 +35,115 @@ export function SDM({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      {displaySDM && <SDM_/>}
+      {displaySDM && <SDM_ />}
     </>
-  )
+  );
 }
 
 function SDM_() {
   const auth = useContext(AuthContext);
   const feedManager = useContext(FeedManager);
 
-  return <p className="absolute top-1 right-1 p-2 bg-black/70 text-white font-mono text-xs overflow-y-scroll h-full z-10000">
-    SDM: V1.0<br/>
-    VERSION: {__VERSION__}<br/>
-    GIT HASH: {__GIT_HASH__}<br/>
-    {__MODIFIED__ != "0" && <>
-      | MODIFIED: +{__MODIFIED__}<br/>
-    </>}
-    BUILD TIME: {__BUILD_TIME__}<br/>
-    UID: {auth.user?.uid}<br/>
-    FINGERPRINT: {fingerprint}<br/>
-    --- AUTH ---<br/>
-    CLAIMS VALID: {auth.claims ? "True" : "False"}<br/>
-    | VERFIED: {auth.claims?.verified ? "True" : "False"}<br/>
-    | FEED ALLOW: {auth.claims?.feedAllow ? "True" : "False"}<br/>
-    | TABLET ALLOW: {auth.claims?.tabletAllowed ? "True" : "False"}<br/>
-    DEVICE ALLOW: {auth.isAllowedThisDevice ? "True" : "False"}<br/>
-    --- USD ---<br/>
-    USD MODIFED (STORED) CONFIG: {USDUsingStoredConfig ? "True" : "False"}<br/>
-    USD MACHINE LENGTH: {USD.machines.length}<br/>
-    USD MACHINE MAPPING LENGTH: {Object.keys(USD.machineMapping).length}<br/>
-    {Object.entries(USD.machineMapping).map(([machine, name]) => <>
-      | MACHINE {machine} -&gt; {name}<br/>
-    </>)}
-    USD SUBTEAM PREFIX LENGTH: {Object.keys(USD.subteamPrefixes).length}<br/>
-    {USD.subteamPrefixes.map((prefix, i) => <>
-      | PREFIX 0b{i.toString(2).padStart(4,"0")} -&gt; {prefix}<br/>
-    </>)}
-    USD SINNCT LENGTH: {Object.keys(USD.SINNCT).length}<br/>
-    {Object.entries(USD.SINNCT).map(([studentId, student]) => <>
-      | STUDENT ID {studentId} -&gt; {student}<br/>
-    </>)}
-    USD SUBTEAM MAPPING LENGTH: {Object.keys(USD.subteamMapping).length}<br/>
-    {Object.entries(USD.subteamMapping).map(([subteamId, subteam]) => <>
-      | SUBTEAM ID {subteamId} -&gt; {subteam}<br/>
-    </>)}
-    --- FEEDS ---<br/>
-    FEEDS: {Object.keys(feedManager.feeds).length}<br/>
-    {Object.entries(feedManager.feeds).map(([feedId, feed], index) => <>
-      - FEED {index+1} - <br/>
-      FEED {index+1} ID: {feedId} <br/>
-      FEED {index+1} DEPENDENT: {feed.isDependent ? "True" : "False"} <br/>
-      {feed.isDependent ? <>
-        | PARENT FEED: {feed.hookFeedId}<br/>
-      </> : <>
-        | DEPENDENT FEEDS: {feed.hooks.join(", ")}<br/>
-      </>}
-      FEED {index+1} AVAILABLE: {feed.available ? "True" : "False"} <br/>
-      FEED {index+1} IS ACQUIRING: {feed.isAcquiring ? "True" : "False"} <br/>
-      FEED {index+1} LAST UPDATE: {feed.latestUpdate.toISOString()} <br/>
-      FEED {index+1} DATA LENGTH: {feed.data.length} <br/>
-      | FEED {index+1} DATA PREVIEW: {feed.data.slice(0,5).map((task, i) => {
-        return (i !== 0 ? ", " : "") + task.name;
-      })} <br/>
-    </>)}
-  </p>
+  return (
+    <p className="absolute top-1 right-1 p-2 bg-black/70 text-white font-mono text-xs overflow-y-scroll h-full z-10000">
+      SDM: V1.0
+      <br />
+      VERSION: {__VERSION__}
+      <br />
+      GIT HASH: {__GIT_HASH__}
+      <br />
+      {__MODIFIED__ !== "0" && (
+        <>
+          | MODIFIED: +{__MODIFIED__}
+          <br />
+        </>
+      )}
+      BUILD TIME: {__BUILD_TIME__}
+      <br />
+      UID: {auth.user?.uid}
+      <br />
+      FINGERPRINT: {fingerprint}
+      <br />
+      --- AUTH ---
+      <br />
+      CLAIMS VALID: {auth.claims ? "True" : "False"}
+      <br />| VERFIED: {auth.claims?.verified ? "True" : "False"}
+      <br />| FEED ALLOW: {auth.claims?.feedAllow ? "True" : "False"}
+      <br />| TABLET ALLOW: {auth.claims?.tabletAllowed ? "True" : "False"}
+      <br />
+      DEVICE ALLOW: {auth.isAllowedThisDevice ? "True" : "False"}
+      <br />
+      --- USD ---
+      <br />
+      USD MODIFED (STORED) CONFIG: {USDUsingStoredConfig ? "True" : "False"}
+      <br />
+      USD MACHINE LENGTH: {USD.machines.length}
+      <br />
+      USD MACHINE MAPPING LENGTH: {Object.keys(USD.machineMapping).length}
+      <br />
+      {Object.entries(USD.machineMapping).map(([machine, name]) => (
+        <>
+          | MACHINE {machine} -&gt; {name}
+          <br />
+        </>
+      ))}
+      USD SUBTEAM PREFIX LENGTH: {Object.keys(USD.subteamPrefixes).length}
+      <br />
+      {USD.subteamPrefixes.map((prefix, i) => (
+        <>
+          | PREFIX 0b{i.toString(2).padStart(4, "0")} -&gt; {prefix}
+          <br />
+        </>
+      ))}
+      USD SINNCT LENGTH: {Object.keys(USD.SINNCT).length}
+      <br />
+      {Object.entries(USD.SINNCT).map(([studentId, student]) => (
+        <>
+          | STUDENT ID {studentId} -&gt; {student}
+          <br />
+        </>
+      ))}
+      USD SUBTEAM MAPPING LENGTH: {Object.keys(USD.subteamMapping).length}
+      <br />
+      {Object.entries(USD.subteamMapping).map(([subteamId, subteam]) => (
+        <>
+          | SUBTEAM ID {subteamId} -&gt; {subteam}
+          <br />
+        </>
+      ))}
+      --- FEEDS ---
+      <br />
+      FEEDS: {Object.keys(feedManager.feeds).length}
+      <br />
+      {Object.entries(feedManager.feeds).map(([feedId, feed], index) => (
+        <>
+          - FEED {index + 1} - <br />
+          FEED {index + 1} ID: {feedId} <br />
+          FEED {index + 1} DEPENDENT: {feed.isDependent ? "True" : "False"}{" "}
+          <br />
+          {feed.isDependent ? (
+            <>
+              | PARENT FEED: {feed.hookFeedId}
+              <br />
+            </>
+          ) : (
+            <>
+              | DEPENDENT FEEDS: {feed.hooks.join(", ")}
+              <br />
+            </>
+          )}
+          FEED {index + 1} AVAILABLE: {feed.available ? "True" : "False"} <br />
+          FEED {index + 1} IS ACQUIRING: {feed.isAcquiring ? "True" : "False"}{" "}
+          <br />
+          FEED {index + 1} LAST UPDATE: {feed.latestUpdate.toISOString()} <br />
+          FEED {index + 1} DATA LENGTH: {feed.data.length} <br />| FEED{" "}
+          {index + 1} DATA PREVIEW:{" "}
+          {feed.data.slice(0, 5).map((task, i) => {
+            return (i !== 0 ? ", " : "") + task.name;
+          })}{" "}
+          <br />
+        </>
+      ))}
+    </p>
+  );
 }

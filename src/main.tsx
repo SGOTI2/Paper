@@ -1,35 +1,35 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { Routes, Route, HashRouter, Navigate } from "react-router";
-import './index.css'
-import NavbarWrapper from './NavbarWrapper';
-import Home from './Home';
-import PanelAggregator from './panel/PanelAggregator';
-import './font.ts';
-import { isValidated } from './lib/networking/firebase.ts';
-import { FeedManagerProvider } from './lib/feedManager.tsx';
-import TaskAdder from './TaskAdder.tsx';
-import NotFound from './NotFound.tsx';
-import AuthWrapper from './auth/AuthWrapper.tsx';
-import Account from './Account.tsx';
-import AdminGate from './admin/AdminGate.tsx';
-import DeviceAuth from './admin/DeviceAuth.tsx';
-import Admin from './admin/Admin.tsx';
-import QuickUpdate from './QuickUpdate.tsx';
-import UnifiedStaticDataUpdater from './USD_Updater.tsx';
-import UnifiedStaticDataCreator from './admin/USD_Creator.tsx';
-import SINNCTManagement from './admin/SINNCT_management.tsx';
-import FullUpdate from './FullUpdate.tsx';
-import { TabletGateway } from './tablet/TabletGateway.tsx';
-import TabletLogin from './tablet/TabletLogin.tsx';
-import TabletHome from './tablet/TabletHome.tsx';
-import TabletClaim from './tablet/actions/TabletClaim.tsx';
-import TabletStatusChange from './tablet/actions/TabletStatusChange.tsx';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { HashRouter, Navigate, Route, Routes } from "react-router";
+import "./index.css";
+import Home from "./Home";
+import NavbarWrapper from "./NavbarWrapper";
+import PanelAggregator from "./panel/PanelAggregator";
+import "./font.ts";
 
 import { registerSW } from "virtual:pwa-register";
-import TabletBrowse from './tablet/actions/TabletBrowse.tsx';
-import { SDM } from './lib/sdm.tsx';
-import AdminWorkload from './admin/Workload.tsx';
+import Account from "./Account.tsx";
+import Admin from "./admin/Admin.tsx";
+import AdminGate from "./admin/AdminGate.tsx";
+import DeviceAuth from "./admin/DeviceAuth.tsx";
+import SINNCTManagement from "./admin/SINNCT_management.tsx";
+import UnifiedStaticDataCreator from "./admin/USD_Creator.tsx";
+import AdminWorkload from "./admin/Workload.tsx";
+import AuthWrapper from "./auth/AuthWrapper.tsx";
+import FullUpdate from "./FullUpdate.tsx";
+import { FeedManagerProvider } from "./lib/feedManager.tsx";
+import { isValidated } from "./lib/networking/firebase.ts";
+import { SDM } from "./lib/sdm.tsx";
+import NotFound from "./NotFound.tsx";
+import QuickUpdate from "./QuickUpdate.tsx";
+import TaskAdder from "./TaskAdder.tsx";
+import TabletBrowse from "./tablet/actions/TabletBrowse.tsx";
+import TabletClaim from "./tablet/actions/TabletClaim.tsx";
+import TabletStatusChange from "./tablet/actions/TabletStatusChange.tsx";
+import { TabletGateway } from "./tablet/TabletGateway.tsx";
+import TabletHome from "./tablet/TabletHome.tsx";
+import TabletLogin from "./tablet/TabletLogin.tsx";
+import UnifiedStaticDataUpdater from "./USD_Updater.tsx";
 
 // add this to prompt for a refresh
 const updateSW = registerSW({
@@ -40,7 +40,7 @@ const updateSW = registerSW({
   },
 });
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {isValidated ? (
       <AuthWrapper>
@@ -48,43 +48,52 @@ createRoot(document.getElementById('root')!).render(
           <SDM>
             <HashRouter>
               <Routes>
-                <Route path='*' element={<NotFound />} />
+                <Route path="*" element={<NotFound />} />
                 <Route path="/admin" element={<AdminGate />}>
-                  <Route path="" element={<Admin />}/>
+                  <Route path="" element={<Admin />} />
                   <Route path="Coordination">
                     <Route path="Global">
-                      <Route path="Workload" element={<AdminWorkload />}/>
+                      <Route path="Workload" element={<AdminWorkload />} />
                     </Route>
                   </Route>
                   <Route path="SysAdmin">
-                    <Route path="" element={<Navigate to="/admin" />}/>
+                    <Route path="" element={<Navigate to="/admin" />} />
                     <Route path="Users">
-                      <Route path="" element={<Navigate to="/admin" />}/>
-                      <Route path="Device_Auth" element={<DeviceAuth />}/>
+                      <Route path="" element={<Navigate to="/admin" />} />
+                      <Route path="Device_Auth" element={<DeviceAuth />} />
                     </Route>
                     <Route path="Schema_Configuration">
-                      <Route path="" element={<Navigate to="/admin" />}/>
-                      <Route path="USD_Creator" element={<UnifiedStaticDataCreator />}/>
-                      <Route path="SINNCT_Management" element={<SINNCTManagement />}/>
+                      <Route path="" element={<Navigate to="/admin" />} />
+                      <Route
+                        path="USD_Creator"
+                        element={<UnifiedStaticDataCreator />}
+                      />
+                      <Route
+                        path="SINNCT_Management"
+                        element={<SINNCTManagement />}
+                      />
                     </Route>
                   </Route>
                 </Route>
                 <Route element={<NavbarWrapper />}>
-                  <Route path="/addTask" element={<TaskAdder />}/>
-                  <Route path="/account" element={<Account />}/>
-                  <Route path="/update" element={<QuickUpdate />}/>
-                  <Route path="/fullUpdate" element={<FullUpdate />}/>
-                  <Route path="/USD_Patcher" element={<UnifiedStaticDataUpdater />}/>
+                  <Route path="/addTask" element={<TaskAdder />} />
+                  <Route path="/account" element={<Account />} />
+                  <Route path="/update" element={<QuickUpdate />} />
+                  <Route path="/fullUpdate" element={<FullUpdate />} />
+                  <Route
+                    path="/USD_Patcher"
+                    element={<UnifiedStaticDataUpdater />}
+                  />
                 </Route>
-                <Route path="/" element={<Home />}/>
-                <Route path="/livefeed" element={<PanelAggregator />}/>
+                <Route path="/" element={<Home />} />
+                <Route path="/livefeed" element={<PanelAggregator />} />
                 <Route path="/tablet" element={<TabletGateway />}>
-                  <Route path="login" element={<TabletLogin />}/>
-                  <Route path="home" element={<TabletHome />}/>
+                  <Route path="login" element={<TabletLogin />} />
+                  <Route path="home" element={<TabletHome />} />
                   <Route path="actions">
-                    <Route path="claim" element={<TabletClaim />}/>
-                    <Route path="status" element={<TabletStatusChange />}/>
-                    <Route path="browse" element={<TabletBrowse />}/>
+                    <Route path="claim" element={<TabletClaim />} />
+                    <Route path="status" element={<TabletStatusChange />} />
+                    <Route path="browse" element={<TabletBrowse />} />
                   </Route>
                 </Route>
               </Routes>
@@ -94,10 +103,18 @@ createRoot(document.getElementById('root')!).render(
       </AuthWrapper>
     ) : (
       <h1 className="m-auto text-3xl p-32 leading-8">
-        You need to setup firebase to use this project<br/>
-        Contact SGOTI2 on 1511 for more details<br/>
-        <small className="text-base">Sorry, I don't want everybody using up my free quota :(</small><br/>
-        <small className="text-xs text-gray-600">Remember to reload the vite server if you fixed it</small></h1>
+        You need to setup firebase to use this project
+        <br />
+        Contact SGOTI2 on 1511 for more details
+        <br />
+        <small className="text-base">
+          Sorry, I don't want everybody using up my free quota :(
+        </small>
+        <br />
+        <small className="text-xs text-gray-600">
+          Remember to reload the vite server if you fixed it
+        </small>
+      </h1>
     )}
-  </StrictMode>
-)
+  </StrictMode>,
+);

@@ -1,15 +1,15 @@
 import { useContext } from "react";
+import { MdCheckCircle, MdClose } from "react-icons/md";
+import { Link } from "react-router";
+import { AuthContext } from "./auth/AuthWrapper";
+import DeviceQR from "./auth/DeviceQR";
+import { fingerprint } from "./auth/Fingerprinting";
 import Logout from "./auth/Logout";
 import ReloadData from "./auth/ReloadData";
 import SignIn from "./auth/SignIn";
-import { AuthContext } from "./auth/AuthWrapper";
-import { MdCheckCircle, MdClose } from "react-icons/md";
 import { cnw } from "./lib/tailwindUtil";
-import { fingerprint } from "./auth/Fingerprinting";
-import { obfuscate } from "./panel/Version";
-import { Link } from "react-router";
-import DeviceQR from "./auth/DeviceQR";
 import { USD, USDUsingStoredConfig } from "./lib/unifiedStaticData";
+import { obfuscate } from "./panel/Version";
 
 export default function Account() {
   const auth = useContext(AuthContext);
@@ -21,38 +21,65 @@ export default function Account() {
           <h2 className="text-3xl font-bold tracking-wide">
             Account Management
           </h2>
-          {auth.user &&
-            <h4 className={cnw(
-              "text-red-500 inline-flex gap-1 items-center mt-1 text-lg",
-              "text-green-500!", !!auth.claims?.verified
-            )}>{!!auth.claims?.verified ?
-              <>Verified <MdCheckCircle /></> :
-              <>Unverified <MdClose /></>}
-            </h4>}
+          {auth.user && (
+            <h4
+              className={cnw(
+                "text-red-500 inline-flex gap-1 items-center mt-1 text-lg",
+                "text-green-500!",
+                !!auth.claims?.verified,
+              )}
+            >
+              {auth.claims?.verified ? (
+                <>
+                  Verified <MdCheckCircle />
+                </>
+              ) : (
+                <>
+                  Unverified <MdClose />
+                </>
+              )}
+            </h4>
+          )}
         </div>
         <div>
           <p className="text-xs text-gray-500 md:text-end">
-            {auth.user?.uid ?? "Not logged in"}<br/>
-            {obfuscate(fingerprint)}<br/>
-            VR{auth.claims?.verified ? 1 : 0}&nbsp;
-            FA{auth.claims?.feedAllow ? 1 : 0}&nbsp;
-            DA{auth.isAllowedThisDevice ? 1 : 0}&nbsp;
-            SC{USDUsingStoredConfig ? 1 : 0}<br/>
+            {auth.user?.uid ?? "Not logged in"}
+            <br />
+            {obfuscate(fingerprint)}
+            <br />
+            VR{auth.claims?.verified ? 1 : 0}&nbsp; FA
+            {auth.claims?.feedAllow ? 1 : 0}&nbsp; DA
+            {auth.isAllowedThisDevice ? 1 : 0}&nbsp; SC
+            {USDUsingStoredConfig ? 1 : 0}
+            <br />
             SINNCT#{Object.keys(USD.SINNCT).length}
           </p>
         </div>
       </div>
       <div className="mt-6 flex flex-col gap-3">
-        <p>I can't be bothered to make 3 different pages for a proper login flow, you figure it out</p>
+        <p>
+          I can't be bothered to make 3 different pages for a proper login flow,
+          you figure it out
+        </p>
         <SignIn />
         <Logout />
         <ReloadData />
         <div className="inline-flex">
-          <Link to="/USD_Patcher" className="text-black p-2 px-3 rounded bg-white">USD Patcher</Link>
+          <Link
+            to="/USD_Patcher"
+            className="text-black p-2 px-3 rounded bg-white"
+          >
+            USD Patcher
+          </Link>
         </div>
         {!!auth.claims?.admin && (
           <div className="inline-flex">
-            <Link to="/admin" className="text-white p-2 px-3 rounded bg-red-500">To Admin</Link>
+            <Link
+              to="/admin"
+              className="text-white p-2 px-3 rounded bg-red-500"
+            >
+              To Admin
+            </Link>
           </div>
         )}
         {auth.user && (
@@ -64,5 +91,5 @@ export default function Account() {
         )}
       </div>
     </div>
-  )
+  );
 }

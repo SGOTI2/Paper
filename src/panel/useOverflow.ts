@@ -18,7 +18,7 @@ export default function useOverflow<T extends HTMLElement>() {
     ro.observe(ref.current);
 
     return () => ro.disconnect();
-  }, [ref.current?.textContent]);
+  }, []);
 
   return { ref, overflowing: overflowingAmount > 0, overflowingAmount };
 }

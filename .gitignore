@@ -26,6 +26,7 @@ dist-ssr
 *.local*
 
 *.json
+!biome.json
 *.enc
 *.pem
 USD.cfg.ts

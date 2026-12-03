@@ -1,16 +1,16 @@
-import { createContext, useMemo, useState, type ReactNode } from "react";
-import type { Feed, VisualFeed } from "./networking/types";
 import { produce } from "immer";
+import { createContext, type ReactNode, useMemo, useState } from "react";
 import GetFullFeed from "./networking/getFullFeed";
 import subscribe from "./networking/subscribe";
+import type { Feed, VisualFeed } from "./networking/types";
 
 type ContextType = {
   feeds: {
-    [fid: string]: Feed
-  },
-  acquireFeed: (visual: VisualFeed) => Promise<void>,
-  getOrDefault: (feedId: string) => Feed
-}
+    [fid: string]: Feed;
+  };
+  acquireFeed: (visual: VisualFeed) => Promise<void>;
+  getOrDefault: (feedId: string) => Feed;
+};
 
 const emptyFeed: Feed = {
   name: "INVALID",
@@ -22,10 +22,14 @@ const emptyFeed: Feed = {
   isDependent: true,
   hookFeedId: "",
   hookCondition: () => false,
-  hookLinked: false
-}
+  hookLinked: false,
+};
 
-const providerlessContext: ContextType = {feeds: {}, acquireFeed: async () => {}, getOrDefault: () => emptyFeed};
+const providerlessContext: ContextType = {
+  feeds: {},
+  acquireFeed: async () => {},
+  getOrDefault: () => emptyFeed,
+};
 
 export const FeedManager = createContext(providerlessContext);
 
@@ -33,19 +37,22 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
   const [feeds_, setFeeds_] = useState<typeof providerlessContext.feeds>({});
 
   function setFeed(fid: string, feed: Partial<Feed>) {
-    //@ts-ignore
+    //@ts-expect-error
     setFeeds_((draft) => ({
       ...draft,
       [fid]: {
         ...(draft[fid] ?? {}),
-        ...feed
-      }
+        ...feed,
+      },
     }));
   }
 
-  const getOrDefault = useMemo(() => (feedId: string) => {
-    return Object.keys(feeds_).includes(feedId) ? feeds_[feedId] : emptyFeed;
-  }, [feeds_]); // I don't want to fuck with stale states bro
+  const getOrDefault = useMemo(
+    () => (feedId: string) => {
+      return Object.keys(feeds_).includes(feedId) ? feeds_[feedId] : emptyFeed;
+    },
+    [feeds_],
+  ); // I don't want to fuck with stale states bro
 
   async function acquireFeed(visual: VisualFeed) {
     const feedId = visual.feedID;
@@ -53,7 +60,7 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
 
     // Dependent Feeds
     if (visual.hookFeed) {
-      let feedProto: Feed = {
+      const feedProto: Feed = {
         name: visual.name,
         data: [],
         latestUpdate: new Date(),
@@ -63,7 +70,7 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
         isDependent: true,
         hookFeedId: visual.hookFeedId,
         hookCondition: visual.hookCondition,
-        hookLinked: false
+        hookLinked: false,
       };
 
       if (Object.keys(feeds_).includes(feedId)) {
@@ -73,28 +80,36 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
         // Hook not linked at this point
       }
 
-      setFeeds_(produce((draft) => {
-        if (Object.keys(draft).includes(feedProto.hookFeedId)) {
-          if (draft[feedProto.hookFeedId].isDependent) return;
-          //@ts-ignore
-          draft[feedProto.hookFeedId].hooks = [...draft[feedProto.hookFeedId].hooks, feedId];
-          draft[feedId] = {
-            ...feedProto,
-            data: draft[feedProto.hookFeedId].data.filter(feedProto.hookCondition),
-            available: draft[feedProto.hookFeedId].available,
-            isAcquiring: draft[feedProto.hookFeedId].isAcquiring,
-            hookLinked: true
+      setFeeds_(
+        produce((draft) => {
+          if (Object.keys(draft).includes(feedProto.hookFeedId)) {
+            if (draft[feedProto.hookFeedId].isDependent) return;
+            //@ts-expect-error
+            draft[feedProto.hookFeedId].hooks = [
+              //@ts-expect-error
+              ...draft[feedProto.hookFeedId].hooks,
+              feedId,
+            ];
+            draft[feedId] = {
+              ...feedProto,
+              data: draft[feedProto.hookFeedId].data.filter(
+                feedProto.hookCondition,
+              ),
+              available: draft[feedProto.hookFeedId].available,
+              isAcquiring: draft[feedProto.hookFeedId].isAcquiring,
+              hookLinked: true,
+            };
+            return;
           }
-          return;
-        }
-        draft[feedId] = {...feedProto};
-      }));
+          draft[feedId] = { ...feedProto };
+        }),
+      );
       return;
     }
 
     if (Object.keys(feeds_).includes(feedId)) {
       if (feeds_[feedId].isAcquiring || feeds_[feedId].available) return;
-      setFeed(feedId, {isAcquiring: true});
+      setFeed(feedId, { isAcquiring: true });
     } else {
       setFeed(feedId, {
         name: visual.name,
@@ -105,80 +120,97 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
         collectionRef: visual.collectionRef,
         isDependent: false,
         hooks: [],
-        unsubscribe: () => {}
+        unsubscribe: () => {},
       } as Feed);
     }
 
     const data = (await GetFullFeed(visual.collectionRef)).filter((v) => !!v);
 
-    setFeeds_(produce((draft) => {
-      draft[feedId].data = data;
-      draft[feedId].available = true;
-      draft[feedId].isAcquiring = false;
+    setFeeds_(
+      produce((draft) => {
+        draft[feedId].data = data;
+        draft[feedId].available = true;
+        draft[feedId].isAcquiring = false;
 
-      const feedCopy = draft[feedId];
-      if (!feedCopy.isDependent) {
-        // Check for feeds that link to this one but haven't been registered yet
-        Object.entries(draft).forEach(([hookId, feed]) => {
-          if (feed.isDependent) {
-            if (!feed.hookLinked && feed.hookFeedId === hookId 
-             && !draft[feedId].isDependent && draft[hookId].isDependent) { // These last two terms are just for type checking, they should already be true
-              draft[feedId].hooks = [...draft[feedId].hooks, hookId]
-              draft[hookId] = {
-                ...draft[hookId],
-                data: draft[hookId].data.filter(draft[hookId].hookCondition),
-                available: draft[hookId].available,
-                isAcquiring: draft[hookId].isAcquiring,
-                hookLinked: true
+        const feedCopy = draft[feedId];
+        if (!feedCopy.isDependent) {
+          // Check for feeds that link to this one but haven't been registered yet
+          Object.entries(draft).forEach(([hookId, feed]) => {
+            if (feed.isDependent) {
+              if (
+                !feed.hookLinked &&
+                feed.hookFeedId === hookId &&
+                !draft[feedId].isDependent &&
+                draft[hookId].isDependent
+              ) {
+                // These last two terms are just for type checking, they should already be true
+                draft[feedId].hooks = [...draft[feedId].hooks, hookId];
+                draft[hookId] = {
+                  ...draft[hookId],
+                  data: draft[hookId].data.filter(draft[hookId].hookCondition),
+                  available: draft[hookId].available,
+                  isAcquiring: draft[hookId].isAcquiring,
+                  hookLinked: true,
+                };
               }
             }
-          }
-        })
+          });
 
-        feedCopy.hooks.forEach(hookId => {
-          if (!draft[hookId].isDependent) return;
-          draft[hookId].data = data.filter(draft[hookId].hookCondition);
-          draft[hookId].available = true;
-          draft[hookId].isAcquiring = false;
-        })
-      }
-      draft[feedId].unsubscribe = subscribe(visual.collectionRef!, (newTask, del) => {
-        setFeeds_(produce((draft) => {
-          function dealWithTask(draftFeedId: string) {
-            const index = draft[draftFeedId].data.findIndex((task) => task.id === newTask.id);
-            if (del) {
-              draft[draftFeedId].data.splice(index, 1)
-              return;
-            }
-            if (index === -1) {
-              draft[draftFeedId].data.push(newTask)
-            } else { // Aksually this is a update not a new task
-              draft[draftFeedId].data[index] = newTask
-            }
-          }
-          dealWithTask(feedId);
+          feedCopy.hooks.forEach((hookId) => {
+            if (!draft[hookId].isDependent) return;
+            draft[hookId].data = data.filter(draft[hookId].hookCondition);
+            draft[hookId].available = true;
+            draft[hookId].isAcquiring = false;
+          });
+        }
+        draft[feedId].unsubscribe = subscribe(
+          visual.collectionRef!,
+          (newTask, del) => {
+            setFeeds_(
+              produce((draft) => {
+                function dealWithTask(draftFeedId: string) {
+                  const index = draft[draftFeedId].data.findIndex(
+                    (task) => task.id === newTask.id,
+                  );
+                  if (del) {
+                    draft[draftFeedId].data.splice(index, 1);
+                    return;
+                  }
+                  if (index === -1) {
+                    draft[draftFeedId].data.push(newTask);
+                  } else {
+                    // Aksually this is a update not a new task
+                    draft[draftFeedId].data[index] = newTask;
+                  }
+                }
+                dealWithTask(feedId);
 
-          const feedCopy = draft[feedId];
-          if (!feedCopy.isDependent) {
-            feedCopy.hooks.forEach(hookId => {
-              if (!draft[hookId].isDependent) return;
-              if (draft[hookId].hookCondition(newTask)) {
-                dealWithTask(hookId);
-              }
-            })
-          }
-        }))
-      })
-    }));
+                const feedCopy = draft[feedId];
+                if (!feedCopy.isDependent) {
+                  feedCopy.hooks.forEach((hookId) => {
+                    if (!draft[hookId].isDependent) return;
+                    if (draft[hookId].hookCondition(newTask)) {
+                      dealWithTask(hookId);
+                    }
+                  });
+                }
+              }),
+            );
+          },
+        );
+      }),
+    );
   }
 
   return (
-    <FeedManager value={{
-      feeds: feeds_,
-      acquireFeed: acquireFeed,
-      getOrDefault: getOrDefault
-    }}>
+    <FeedManager
+      value={{
+        feeds: feeds_,
+        acquireFeed: acquireFeed,
+        getOrDefault: getOrDefault,
+      }}
+    >
       {children}
     </FeedManager>
-  )
+  );
 }

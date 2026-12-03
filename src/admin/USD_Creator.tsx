@@ -1,6 +1,6 @@
-import { useState } from "react"
-import USD_Encrypter from "./USD_Encrypter2000.tsx";
+import { useState } from "react";
 import { USD } from "../lib/unifiedStaticData.ts";
+import USD_Encrypter from "./USD_Encrypter2000.tsx";
 
 function sameElements<T>(a: Array<T>, b: Array<T>): boolean {
   return (
@@ -9,29 +9,32 @@ function sameElements<T>(a: Array<T>, b: Array<T>): boolean {
   );
 }
 
-function objectConformsTo(value: unknown, keyIsInt: boolean): value is Record<number | string, string> {
+function objectConformsTo(
+  value: unknown,
+  keyIsInt: boolean,
+): value is Record<number | string, string> {
   if (typeof value !== "object" || value === null) {
     return false;
   }
 
-  return Object.entries(value).every(([key, val]) =>
-    (keyIsInt ? Number.isInteger(Number((key))) : typeof key === "string") && typeof val === "string"
+  return Object.entries(value).every(
+    ([key, val]) =>
+      (keyIsInt ? Number.isInteger(Number(key)) : typeof key === "string") &&
+      typeof val === "string",
   );
 }
 
 function arrayConformsTo(value: unknown): value is Array<number> {
-  if (!(value instanceof Array) || value === null) {
+  if (!Array.isArray(value) || value === null) {
     return false;
   }
 
-  return value.every((value) =>
-    typeof value === "number"
-  );
+  return value.every((value) => typeof value === "number");
 }
 
 function matchesKeys(
   expectedKeys: readonly number[],
-  obj: Record<number, string>
+  obj: Record<number, string>,
 ): boolean {
   const objKeys = Object.keys(obj);
 
@@ -39,29 +42,40 @@ function matchesKeys(
     return false;
   }
 
-  return expectedKeys.every(key => Object.hasOwn(obj, key));
+  return expectedKeys.every((key) => Object.hasOwn(obj, key));
 }
-
 
 export function validateUSDJSON(text: string): string | undefined {
-  let json: {[e: string]: any} | null = null;
+  let json: { [e: string]: any } | null = null;
   try {
-    json = JSON.parse(text)
+    json = JSON.parse(text);
   } catch (e: any) {
     if (e instanceof SyntaxError) {
-      return `Bad JSON! ${e.message}`
+      return `Bad JSON! ${e.message}`;
     }
-    return `Error! ${e}`
+    return `Error! ${e}`;
   }
   if (!json) return "Something's wrong here";
-  if (!sameElements(Object.keys(json), ["subteamMapping", "machines", "machineMapping", "SINNCT"])) return "You have something wrong with your keys, only 'subteamMapping', 'machines', 'machineMapping' and 'SINNCT' are allowed";
-  if (!objectConformsTo(json["subteamMapping"], true)) return "subteamMapping is supposed to be an object of type [key: int]: string (int wrapped in quotes b/c json is stupid)";
-  if (!arrayConformsTo(json["machines"])) return "machines is supposed to be an array of numbers";
-  if (!objectConformsTo(json["machineMapping"], true)) return "machineMapping is supposed to be an object of type [key: string]: string";
-  if (!matchesKeys(json["machines"], json["machineMapping"])) return "Each machine must have exactly one machineMapping entry and vice versa";
-  if (!objectConformsTo(json["SINNCT"], true)) return "SINNCT is supposed to be an object of type [key: int]: string (int wrapped in quotes b/c json is stupid)";
+  if (
+    !sameElements(Object.keys(json), [
+      "subteamMapping",
+      "machines",
+      "machineMapping",
+      "SINNCT",
+    ])
+  )
+    return "You have something wrong with your keys, only 'subteamMapping', 'machines', 'machineMapping' and 'SINNCT' are allowed";
+  if (!objectConformsTo(json.subteamMapping, true))
+    return "subteamMapping is supposed to be an object of type [key: int]: string (int wrapped in quotes b/c json is stupid)";
+  if (!arrayConformsTo(json.machines))
+    return "machines is supposed to be an array of numbers";
+  if (!objectConformsTo(json.machineMapping, true))
+    return "machineMapping is supposed to be an object of type [key: string]: string";
+  if (!matchesKeys(json.machines, json.machineMapping))
+    return "Each machine must have exactly one machineMapping entry and vice versa";
+  if (!objectConformsTo(json.SINNCT, true))
+    return "SINNCT is supposed to be an object of type [key: int]: string (int wrapped in quotes b/c json is stupid)";
 }
-
 
 export default function UnifiedStaticDataCreator() {
   const [text, setText] = useState(JSON.stringify(USD, null, 2));
@@ -70,19 +84,30 @@ export default function UnifiedStaticDataCreator() {
   return (
     <div className="p-5">
       <h1 className="text-3xl font-bold">USD Creator</h1>
-      <p className="text-gray-500 mb-2">Create a temporary Unified Static Data config file for data synchronization</p>
-      <textarea 
-        className="resize bg-gray-800 p-3 border border-gray-500 rounded max-w-full w-full h-96" 
+      <p className="text-gray-500 mb-2">
+        Create a temporary Unified Static Data config file for data
+        synchronization
+      </p>
+      <textarea
+        className="resize bg-gray-800 p-3 border border-gray-500 rounded max-w-full w-full h-96"
         onChange={(e) => {
           const text = e.target.value;
-          setText(text)
-          setProblems(validateUSDJSON(text) ?? null)
+          setText(text);
+          setProblems(validateUSDJSON(text) ?? null);
         }}
         value={text}
       />
       {problems && <p className="text-red-500 font-bold">{problems}</p>}
-      <p className="text-gray-500 my-2">Machines is a list of numbers that correspond to the keys of the Machine Mappings so they can be converted to words. Subteam Mappings are essentially just a list of subteams that are present on your team and are available to chose from in dropdowns and will appear with that name on the live panel; numbers do not necessarily need to be sequential. Do not modify SINNCT, use the dedicated manager for more information and to update it.</p>
+      <p className="text-gray-500 my-2">
+        Machines is a list of numbers that correspond to the keys of the Machine
+        Mappings so they can be converted to words. Subteam Mappings are
+        essentially just a list of subteams that are present on your team and
+        are available to chose from in dropdowns and will appear with that name
+        on the live panel; numbers do not necessarily need to be sequential. Do
+        not modify SINNCT, use the dedicated manager for more information and to
+        update it.
+      </p>
       <USD_Encrypter text={text} />
     </div>
-  )
+  );
 }

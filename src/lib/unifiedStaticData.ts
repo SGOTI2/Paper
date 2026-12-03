@@ -1,20 +1,21 @@
-import USDConfig from "../../USD.cfg.ts" // RTFM
+import USDConfig from "../../USD.cfg.ts"; // RTFM
 
 declare const __BUILD_TIME__: string;
 
 type ContextType = {
   subteamMapping: {
-    [k: number]: string
-  }
-  subteamPrefixes: string[] // Up to 15 allowed
-  machines: number[]
+    [k: number]: string;
+  };
+  subteamPrefixes: string[]; // Up to 15 allowed
+  machines: number[];
   machineMapping: {
-    [machineId: number]: string
-  }
-  SINNCT: { // Student Identification Number Name Conversion Table
-    [SID: number]: string // Student Identification Number
-  }
-}
+    [machineId: number]: string;
+  };
+  SINNCT: {
+    // Student Identification Number Name Conversion Table
+    [SID: number]: string; // Student Identification Number
+  };
+};
 
 const storedUSDRaw = localStorage.getItem("USDConfig");
 const storedUSDVersionRaw = localStorage.getItem("USDConfigVersion");
@@ -23,15 +24,15 @@ let USDUsingStored = false;
 let StoredData: ContextType | null = null;
 
 if (storedUSDRaw && storedUSDVersionRaw) {
-  const storedVersion = parseInt(storedUSDVersionRaw);
-  const bakedVersion = parseInt(__BUILD_TIME__);
+  const storedVersion = parseInt(storedUSDVersionRaw, 10);
+  const bakedVersion = parseInt(__BUILD_TIME__, 10);
 
   if (storedVersion < bakedVersion) {
     localStorage.removeItem("USDConfig");
     localStorage.removeItem("USDConfigVersion");
   } else {
     try {
-      StoredData = JSON.parse(storedUSDRaw)
+      StoredData = JSON.parse(storedUSDRaw);
       USDUsingStored = true;
     } catch {
       localStorage.removeItem("USDConfig");

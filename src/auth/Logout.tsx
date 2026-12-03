@@ -3,24 +3,27 @@ import { useContext, useState } from "react";
 import { Auth, AuthContext } from "./AuthWrapper";
 
 export default function Logout() {
-  const auth = useContext(AuthContext)
+  const auth = useContext(AuthContext);
   const [working, setWorking] = useState(false);
 
   return (
     <div className="inline-flex">
-      <Button 
+      <Button
         onClick={() => {
           setWorking(true);
-          Auth?.signOut().then(() => {
-            auth.setUser(undefined);
-          }).finally(() => {
-            setWorking(false);
-          })
+          Auth?.signOut()
+            .then(() => {
+              auth.setUser(undefined);
+            })
+            .finally(() => {
+              setWorking(false);
+            });
         }}
-          className="w-fit"
-          disabled={working}>
-          {working ? "Working" : "Logout"}
-        </Button>
+        className="w-fit"
+        disabled={working}
+      >
+        {working ? "Working" : "Logout"}
+      </Button>
     </div>
-  )
+  );
 }

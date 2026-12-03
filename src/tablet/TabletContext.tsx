@@ -1,21 +1,32 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
-import { FeedManager } from "../lib/feedManager";
-import { AuthContext } from "../auth/AuthWrapper";
 import { collection } from "firebase/firestore";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { useNavigate } from "react-router";
+import { AuthContext } from "../auth/AuthWrapper";
+import { FeedManager } from "../lib/feedManager";
 import { db } from "../lib/networking/firebase";
 
 type ContextType = {
-  SID?: number
-  setSID: (SID?: number) => void
-  username?: string
-  setUsername: (username?: string) => void
-  lastInteraction?: Date
-  setLastInteraction: (lastInteraction?: Date) => void
-  logout: () => void
-}
+  SID?: number;
+  setSID: (SID?: number) => void;
+  username?: string;
+  setUsername: (username?: string) => void;
+  lastInteraction?: Date;
+  setLastInteraction: (lastInteraction?: Date) => void;
+  logout: () => void;
+};
 
-const providerlessContext: ContextType = {setSID: () => {}, setUsername: () => {}, setLastInteraction: () => {}, logout: () => {}};
+const providerlessContext: ContextType = {
+  setSID: () => {},
+  setUsername: () => {},
+  setLastInteraction: () => {},
+  logout: () => {},
+};
 
 export const TabletContext = createContext(providerlessContext);
 
@@ -37,29 +48,36 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    if (auth.user && auth.claims?.feedAllow && auth.claims?.verified && auth.isAllowedThisDevice) {
+    if (
+      auth.user &&
+      auth.claims?.feedAllow &&
+      auth.claims?.verified &&
+      auth.isAllowedThisDevice
+    ) {
       (async () => {
         feedManager.acquireFeed({
           feedID: "allParts",
           name: "All Parts",
           hookFeed: false,
-          collectionRef: collection(db!, "/parts")
-        })
+          collectionRef: collection(db!, "/parts"),
+        });
       })();
     }
-  }, [auth])
+  }, [auth, feedManager.acquireFeed]);
 
   return (
-    <TabletContext value={{
-      SID: SID,
-      setSID: setSID,
-      username: username,
-      setUsername: setUsername,
-      lastInteraction: lastInteraction,
-      setLastInteraction: setLastInteraction,
-      logout: logout
-    }}>
+    <TabletContext
+      value={{
+        SID: SID,
+        setSID: setSID,
+        username: username,
+        setUsername: setUsername,
+        lastInteraction: lastInteraction,
+        setLastInteraction: setLastInteraction,
+        logout: logout,
+      }}
+    >
       {children}
     </TabletContext>
-  )
+  );
 }

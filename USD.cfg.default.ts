@@ -13,7 +13,7 @@ export default {
   machineMapping: {
     0: "CNC",
     1: "Laser",
-    2: "Shop"
+    2: "Shop",
   },
-  SINNCT: {}
-}
+  SINNCT: {},
+};

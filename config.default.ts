@@ -5,5 +5,5 @@ export default {
   storageBucket: "unconfigured",
   messagingSenderId: "unconfigured",
   appId: "unconfigured",
-  enableNetworking: true
-}
+  enableNetworking: true,
+};
