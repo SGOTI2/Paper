@@ -87,6 +87,6 @@ export default defineConfig({
       execSync("git rev-parse --short HEAD").toString().trim(),
     ),
     __MODIFIED__: JSON.stringify(__MODIFIED__.trim()),
-    __VERSION__: `ALPHA${JSON.stringify(packageConfig.version)}`,
+    __VERSION__: JSON.stringify(packageConfig.version),
   },
 });
