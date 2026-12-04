@@ -117,9 +117,10 @@ export default function SINNCTManagement() {
         </thead>
         <tbody>
           {fileContent.map((row, rowIndex) => (
-            <tr key={rowIndex}>
+            <tr key={row[0]}>
               {row.map((cell, colIndex) => (
                 <td
+                  // biome-ignore lint/suspicious/noArrayIndexKey: The content of `cell` can change and cannot be used as a key. Additionally, the order of the array does not change and is best to use as a key.
                   key={colIndex}
                   className="border-b border-r border-gray-700 p-1"
                 >

@@ -114,6 +114,7 @@ export default function BigNumpad({
         )}
         {Array.apply(null, Array(9)).map((_, index) => (
           <NumpadButton
+            // biome-ignore lint/suspicious/noArrayIndexKey: Index represents the content of the cell and should be used as the key
             key={index}
             onClick={() => smartSetNumber((val) => val * 10 + index + 1)}
           >

@@ -128,7 +128,7 @@ function SDM_() {
             </>
           ) : (
             <>
-              | DEPENDENT FEEDS: {feed.hooks.join(", ")}
+              | DEPENDENT FEEDS({feed.hooks.length}): {feed.hooks.join(", ")}
               <br />
             </>
           )}

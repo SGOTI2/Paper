@@ -1,16 +1,19 @@
 {
   "name": "Paper",
   "private": true,
-  "version": "ALPHA 0.3.3",
+  "version": "0.3.9",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "check": "tsc -b",
     "buildNoCheck": "vite build",
-    "lint": "biome check --write --unsafe",
+    "lint": "biome check --fix --unsafe",
     "preview": "vite preview",
-    "generate-keys": "tsx scripts/generateEd25519Keys.ts"
+    "generate-keys": "tsx scripts/generateEd25519Keys.ts",
+    "preversion": "npm run lint && npm run check",
+    "version": "npm run build && git add -A",
+    "postversion": "git push && git push --tags"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

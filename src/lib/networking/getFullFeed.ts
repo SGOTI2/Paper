@@ -26,7 +26,7 @@ export default async function GetFullFeed(
   return docs.docs.map((doc) => {
     if (!doc.exists()) {
       console.log("A doc didn't exist? When doing a full feed refresh");
-      return;
+      return null;
     }
     return resolveTask(convertFromDoc(doc.data(), doc.id));
   });

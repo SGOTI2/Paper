@@ -7,7 +7,7 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { viteSingleFile } from "vite-plugin-singlefile";
-import packageConfig from "./package.json";
+import packageConfig from "./package.json" with { type: "json" };
 
 const configFile = existsSync(resolve("config.local.ts"))
   ? resolve("config.local.ts")
@@ -87,6 +87,6 @@ export default defineConfig({
       execSync("git rev-parse --short HEAD").toString().trim(),
     ),
     __MODIFIED__: JSON.stringify(__MODIFIED__.trim()),
-    __VERSION__: JSON.stringify(packageConfig.version),
+    __VERSION__: `ALPHA${JSON.stringify(packageConfig.version)}`,
   },
 });

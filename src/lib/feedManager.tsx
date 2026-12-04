@@ -1,5 +1,5 @@
 import { produce } from "immer";
-import { createContext, type ReactNode, useMemo, useState } from "react";
+import { createContext, type ReactNode, useCallback, useState } from "react";
 import GetFullFeed from "./networking/getFullFeed";
 import subscribe from "./networking/subscribe";
 import type { Feed, VisualFeed } from "./networking/types";
@@ -47,8 +47,8 @@ export function FeedManagerProvider({ children }: { children: ReactNode }) {
     }));
   }
 
-  const getOrDefault = useMemo(
-    () => (feedId: string) => {
+  const getOrDefault = useCallback(
+    (feedId: string) => {
       return Object.keys(feeds_).includes(feedId) ? feeds_[feedId] : emptyFeed;
     },
     [feeds_],

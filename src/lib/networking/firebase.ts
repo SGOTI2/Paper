@@ -1,3 +1,4 @@
+//@ts-expect-error
 import config from "@staticConfig";
 import { initializeApp } from "firebase/app";
 import {
