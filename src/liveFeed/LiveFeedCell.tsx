@@ -1,7 +1,7 @@
 import LocaleTime from "../lib/localeTime";
 import { type Task, TaskPriority, TaskStatus } from "../lib/networking/types";
 import { cnw } from "../lib/tailwindUtil";
-import "./cellStyles.css";
+import "./LiveFeedCell.css";
 import useOverflow from "./useOverflow";
 
 // DataKey represents the key in `task` that this cell represents

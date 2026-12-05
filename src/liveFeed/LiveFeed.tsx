@@ -2,9 +2,9 @@ import { type ReactNode, useContext, useEffect } from "react";
 import { MdWarning } from "react-icons/md";
 import { FeedManager } from "../lib/feedManager";
 import type { Task, VisualFeed } from "../lib/networking/types";
-import Cell from "./Cell";
+import Cell from "./LiveFeedCell";
 
-function LivePanelError({ children }: { children: ReactNode }) {
+function LiveFeedError({ children }: { children: ReactNode }) {
   return (
     <h6 className="h-full flex items-center justify-center text-red-500">
       <MdWarning className="size-12 me-2" />
@@ -13,7 +13,7 @@ function LivePanelError({ children }: { children: ReactNode }) {
   );
 }
 
-export default function LivePanel({
+export default function LiveFeed({
   feedSettings,
 }: {
   feedSettings: VisualFeed;
@@ -30,24 +30,24 @@ export default function LivePanel({
 
   return (
     <div
-      className="rounded border border-gray-700 bg-gray-800 py-5 px-4 lg:min-w-xl w-full min-h-64 shadow-[8px_8px_0px] shadow-gray-950/40 inline-flex flex-col overflow-hidden"
+      className="rounded border border-gray-700 bg-gray-800 py-5 px-4 shadow-[8px_8px_0px] shadow-gray-950/40 inline-flex flex-col overflow-hidden w-full h-full"
       style={{ fontFamily: "JetBrains Mono" }}
     >
       <h4 className="text-lg lg:text-3xl font-bold">{feedSettings.name}</h4>
       <div className="flex-1 relative overflow-hidden mt-3">
         {(!feed && (
-          <LivePanelError>
+          <LiveFeedError>
             Feed "{feedSettings.name}"({feedSettings.feedID}) doesn't exist in
             feedManager yet
-          </LivePanelError>
+          </LiveFeedError>
         )) ||
           (feed.isAcquiring && (
-            <LivePanelError>Acquiring Live Feed</LivePanelError>
+            <LiveFeedError>Acquiring Live Feed</LiveFeedError>
           )) ||
           (!feed.available && (
-            <LivePanelError>
+            <LiveFeedError>
               Feed Unavilable - Not attempting to connect
-            </LivePanelError>
+            </LiveFeedError>
           )) ||
           (feed.data.length === 0 && (
             <h6 className="h-full flex items-center justify-center text-gray-500">

@@ -16,7 +16,7 @@
     "postversion": "git push && git push --tags"
   },
   "dependencies": {
-    "@base-ui/react": "^1.6.0",
+    "@base-ui/react": "^1.9.0",
     "@bwip-js/browser": "^4.11.2",
     "@firebase-oss/ui-react": "^7.0.2-beta",
     "@fontsource/jetbrains-mono": "^5.2.8",
@@ -30,6 +30,7 @@
     "immer": "^11.1.11",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-grid-layout": "^2.4.0",
     "react-icons": "^5.7.0",
     "react-router": "^8.2.0",
     "react-router-dom": "^7.18.1",

@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import "./index.css";
 import Home from "./Home";
+import LiveFeedGate from "./liveFeed/LiveFeedGate.tsx";
 import NavbarWrapper from "./NavbarWrapper";
-import PanelAggregator from "./panel/PanelAggregator";
 import "./font.ts";
 
 import { registerSW } from "virtual:pwa-register";
@@ -86,7 +86,7 @@ createRoot(document.getElementById("root")!).render(
                   />
                 </Route>
                 <Route path="/" element={<Home />} />
-                <Route path="/livefeed" element={<PanelAggregator />} />
+                <Route path="/livefeed" element={<LiveFeedGate />} />
                 <Route path="/tablet" element={<TabletGateway />}>
                   <Route path="login" element={<TabletLogin />} />
                   <Route path="home" element={<TabletHome />} />
