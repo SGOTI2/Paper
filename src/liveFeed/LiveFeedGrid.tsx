@@ -1,9 +1,10 @@
 import type { VisualFeed } from "../lib/networking/types";
 import { USD } from "../lib/unifiedStaticData";
-import LiveFeed from "./LiveFeed";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 import { Responsive, useContainerWidth } from "react-grid-layout";
+import LiveFeed from "./LiveFeed";
+import type { LiveFeed as LiveFeedType } from "./liveFeedSettings/liveFeedConfig";
 
 const visualFeeds: VisualFeed[] = USD.machines.map((machine, i) => {
   return {
@@ -21,7 +22,7 @@ const visualFeeds: VisualFeed[] = USD.machines.map((machine, i) => {
 export default function LiveFeedGrid({
   gridConfig,
 }: {
-  gridConfig: LiveFeed.Grid.Config;
+  gridConfig: LiveFeedType.Grid.Config;
 }) {
   const { width, containerRef, mounted } = useContainerWidth();
 

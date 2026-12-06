@@ -60,6 +60,7 @@ export function TabletContextProvider({ children }: { children: ReactNode }) {
           name: "All Parts",
           hookFeed: false,
           collectionRef: collection(db!, "/parts"),
+          position: {},
         });
       })();
     }

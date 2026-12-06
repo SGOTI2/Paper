@@ -30,10 +30,7 @@ export function resolveTask(task: UnresolvedTask): Task {
     name: task.name ?? "null",
     subteam: USD.subteamMapping[task.subteam] ?? "Not Configured",
     priority: pseudoEnumName(task.priority, TaskPriority) ?? "Unknown",
-    pid:
-      (USD.subteamPrefixes[crackPartPrefix(task.part)[0]] ?? "XX") +
-      "-" +
-      crackPartPrefix(task.part)[1].toString().padStart(3, "0"),
+    pid: `${USD.subteamPrefixes[crackPartPrefix(task.part)[0]] ?? "XX"}-${crackPartPrefix(task.part)[1].toString().padStart(3, "0")}`,
     qty: task.qty ?? -1,
     due: task.due,
     machine: USD.machineMapping[task.machine] ?? "Not Configured",

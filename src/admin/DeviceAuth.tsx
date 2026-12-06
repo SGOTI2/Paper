@@ -71,9 +71,7 @@ export default function DeviceAuth() {
               />
             </div>
           </div>
-          <p className="text-center text-xl mt-5">
-            {`${AESPassword.slice(-6, -3)} ${AESPassword.slice(-3)}`}
-          </p>
+          <p className="text-center text-xl mt-5">{`${AESPassword.slice(-6, -3)} ${AESPassword.slice(-3)}`}</p>
         </div>
         {device && (
           <div>

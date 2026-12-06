@@ -4,6 +4,7 @@ import LiveFeedGrid from "./LiveFeedGrid";
 import PartCounter from "./LiveFeedPartCounter";
 import LiveFeedSettings from "./liveFeedSettings/LiveFeedSettings";
 import LiveFeedSettingsButton from "./liveFeedSettings/LiveFeedSettingsButton";
+import type { LiveFeed } from "./liveFeedSettings/liveFeedConfig";
 import Version from "./Version";
 
 export default function LiveFeedMain() {
@@ -21,6 +22,10 @@ export default function LiveFeedMain() {
       },
       time: {
         enabled: true,
+        hourFormat: "2-digit",
+        minuteFormat: "2-digit",
+        secondFormat: "2-digit",
+        hour12: true,
       },
     },
     grid: {

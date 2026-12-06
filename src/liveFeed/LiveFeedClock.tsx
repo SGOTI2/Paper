@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { cnw } from "../lib/tailwindUtil";
+import type { LiveFeed } from "./liveFeedSettings/liveFeedConfig";
 
 export default function LiveFeedClock({
   config,
@@ -14,7 +15,12 @@ export default function LiveFeedClock({
       const now = new Date();
 
       if (timeRef.current)
-        timeRef.current.textContent = now.toLocaleTimeString(undefined, {});
+        timeRef.current.textContent = now.toLocaleTimeString(undefined, {
+          hour: config.time.hourFormat,
+          minute: config.time.minuteFormat,
+          second: config.time.secondFormat,
+          hour12: config.time.hour12,
+        });
       if (dateRef.current)
         dateRef.current.textContent = now.toLocaleDateString(undefined, {
           weekday: config.date.weekdayFormat,
@@ -29,7 +35,7 @@ export default function LiveFeedClock({
     const intervalId = setInterval(setTime, 1000);
 
     return () => clearInterval(intervalId);
-  }, [config.date]);
+  }, [config]);
 
   if (!config.enabled) return null;
 

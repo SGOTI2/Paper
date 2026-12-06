@@ -9,9 +9,7 @@ export default function DeviceQR() {
   const auth = useContext(AuthContext);
   return (
     <>
-      <p className="text-black pb-2">
-        {`${AESPassword.slice(-6, -3)} ${AESPassword.slice(-3)}`}
-      </p>
+      <p className="text-black pb-2">{`${AESPassword.slice(-6, -3)} ${AESPassword.slice(-3)}`}</p>
       <canvas
         ref={(canvas) => {
           if (!canvas) {

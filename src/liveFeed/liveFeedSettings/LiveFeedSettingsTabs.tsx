@@ -7,7 +7,9 @@ const panelClassName = "ms-3 h-full text-sm text-white [[hidden]]:hidden";
 
 export default function LiveFeedSettingsTabs({
   tabs,
+  rootClassName,
 }: {
+  rootClassName?: string;
   tabs: {
     name: string;
     content: React.ReactNode;
@@ -15,7 +17,7 @@ export default function LiveFeedSettingsTabs({
 }) {
   return (
     <Tabs.Root
-      className="w-full h-full flex"
+      className={`w-full h-full flex ${rootClassName ?? ""}`}
       defaultValue="overview"
       orientation="vertical"
     >
@@ -25,9 +27,9 @@ export default function LiveFeedSettingsTabs({
             {tab.name}
           </Tabs.Tab>
         ))}
-        <Tabs.Indicator className="absolute top-0 left-0 -z-1 w-full h-(--active-tab-height) translate-y-(--active-tab-top) border-y border-s rounded-l-md transition-[translate,height] duration-150 ease-in-out border-gray-500 bg-gray-900" />
+        <Tabs.Indicator className="absolute top-0 left-0 -z-1 w-full h-(--active-tab-height) translate-y-(--active-tab-top) border-y border-s rounded-l-md transition-[translate,height] duration-150 ease-in-out border-gray-800 bg-gray-900" />
       </Tabs.List>
-      <div className="grid w-full min-h-32 grid-cols-1 border-l border-gray-500 rounded-r-md overflow-scroll">
+      <div className="grid w-full min-h-32 grid-cols-1 border-l border-gray-800 rounded-r-md overflow-scroll">
         {tabs.map((tab) => (
           <Tabs.Panel
             key={tab.name}
