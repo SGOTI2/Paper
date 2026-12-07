@@ -9,9 +9,17 @@ import Version from "./Version";
 
 export default function LiveFeedMain() {
   const [liveFeedConfig, setLiveFeedConfig] = useState<LiveFeed.Config>({
+    version: {
+      enabled: true,
+      prefix: "v",
+      hash: " @ ",
+      userId: "Full",
+      fingerprint: "Prefix & Stars",
+    },
     clock: {
       enabled: true,
       timezone: undefined,
+      locale: undefined,
       date: {
         enabled: true,
         eraFormat: "short",
@@ -25,6 +33,7 @@ export default function LiveFeedMain() {
         hourFormat: "2-digit",
         minuteFormat: "2-digit",
         secondFormat: "2-digit",
+        timezoneFormat: undefined,
         hour12: true,
       },
     },
@@ -53,7 +62,7 @@ export default function LiveFeedMain() {
           <LiveFeedClock config={liveFeedConfig.clock} />
         </div>
         <small className="flex-1 text-center text-gray-500 pt-1 hidden lg:block">
-          PAPER <Version />
+          PAPER <Version config={liveFeedConfig.version} />
         </small>
         <div className="flex-1 text-right pt-5">
           <h3 className="text-base md:text-xl">Parts</h3>
@@ -66,7 +75,7 @@ export default function LiveFeedMain() {
         liveFeedConfig={liveFeedConfig}
         setLiveFeedConfig={setLiveFeedConfig}
         openModal={settingsOpen}
-        closeModal={() => setSettingsOpen(false)}
+        setOpenModal={setSettingsOpen}
       />
     </div>
   );

@@ -11,10 +11,12 @@ export default function LiveFeedSettingsFormToggleGroup<
   options,
   title,
   currentValue,
+  useRaw,
   ...props
 }: {
   options: readonly Value[];
   currentValue: Value | undefined;
+  useRaw?: boolean;
   title: string;
 } & ToggleGroup.Props<Value> &
   React.RefAttributes<HTMLDivElement>) {
@@ -32,7 +34,7 @@ export default function LiveFeedSettingsFormToggleGroup<
         {options.map((option) => (
           <Toggle
             key={option}
-            value={option.toLowerCase()}
+            value={useRaw ? option : option.toLowerCase()}
             className={toggleClassName}
           >
             {option}

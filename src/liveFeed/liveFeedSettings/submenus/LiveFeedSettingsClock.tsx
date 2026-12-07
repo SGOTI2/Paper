@@ -3,20 +3,22 @@ import { produce } from "immer";
 import { useState } from "react";
 import { toTitleCase } from "../../../lib/util.ts";
 import LiveFeedClock from "../../LiveFeedClock";
+import LiveFeedSettingsFormCombobox from "../formBuilder/LiveFeedSettingsFormCombobox.tsx";
+import LiveFeedSettingsFormSelect from "../formBuilder/LiveFeedSettingsFormSelect.tsx";
 import LiveFeedSettingsFormSwitch from "../formBuilder/LiveFeedSettingsFormSwitch.tsx";
 import LiveFeedSettingsFormToggleGroup from "../formBuilder/LiveFeedSettingsFormToggleGroup";
 import LiveFeedSettingsTabs from "../LiveFeedSettingsTabs";
 import { LiveFeed } from "../liveFeedConfig.ts";
 
 export default function LiveFeedSettingsClock({
-  currentClockConfig,
+  currentConfig,
   setNewConfig,
 }: {
-  currentClockConfig: LiveFeed.Clock.Config;
+  currentConfig: LiveFeed.Clock.Config;
   setNewConfig: (newConfig: LiveFeed.Clock.Config) => void;
 }) {
-  const [tempClockConfig, setTempClockConfig] =
-    useState<LiveFeed.Clock.Config>(currentClockConfig);
+  const [tempConfig, setTempConfig] =
+    useState<LiveFeed.Clock.Config>(currentConfig);
 
   return (
     <div className="flex gap-3 overflow-hidden">
@@ -31,11 +33,61 @@ export default function LiveFeedSettingsClock({
 
                 <LiveFeedSettingsFormSwitch
                   title={"Enabled"}
-                  currentValue={tempClockConfig.enabled}
+                  currentValue={tempConfig.enabled}
                   onCheckedChange={(checked) =>
-                    setTempClockConfig(
+                    setTempConfig(
                       produce((draft) => {
                         draft.enabled = checked;
+                      }),
+                    )
+                  }
+                />
+                <LiveFeedSettingsFormCombobox
+                  options={LiveFeed.Clock.Timezones}
+                  title={"Timezone"}
+                  defaultValue={tempConfig.timezone ?? "Device Default"}
+                  convertToKey={(option) => option}
+                  renderOption={(option) => (
+                    <p>{option ? option : "Unknown"}</p>
+                  )}
+                  onValueChange={(selectionArray) =>
+                    setTempConfig(
+                      produce((draft) => {
+                        if (
+                          selectionArray === "Device Default" ||
+                          !selectionArray
+                        ) {
+                          draft.timezone = undefined;
+                          return;
+                        }
+                        draft.timezone = selectionArray ?? undefined;
+                      }),
+                    )
+                  }
+                />
+                <LiveFeedSettingsFormSelect
+                  options={LiveFeed.Clock.Locales}
+                  title={"Locale"}
+                  defaultValue={
+                    LiveFeed.Clock.Locales.find(
+                      (locale) => locale.value === tempConfig.locale,
+                    ) ??
+                    LiveFeed.Clock.Locales.find(
+                      (locale) => locale.value === "default",
+                    )
+                  }
+                  convertToKey={(option) => option.value}
+                  renderOption={(option) => (
+                    <p>{option ? option.name : "Unknown"}</p>
+                  )}
+                  onValueChange={(selectionArray) =>
+                    setTempConfig(
+                      produce((draft) => {
+                        if (selectionArray?.value === "default") {
+                          draft.locale = undefined;
+                          return;
+                        }
+                        draft.locale = selectionArray?.value;
                       }),
                     )
                   }
@@ -43,7 +95,7 @@ export default function LiveFeedSettingsClock({
                 <button
                   type="button"
                   className="flex px-3 py-1.5 bg-blue-500 w-fit rounded"
-                  onClick={() => setNewConfig(tempClockConfig)}
+                  onClick={() => setNewConfig(tempConfig)}
                 >
                   Save Clock Settings
                 </button>
@@ -58,9 +110,9 @@ export default function LiveFeedSettingsClock({
 
                 <LiveFeedSettingsFormSwitch
                   title={"Enabled"}
-                  currentValue={tempClockConfig.date.enabled}
+                  currentValue={tempConfig.date.enabled}
                   onCheckedChange={(checked) =>
-                    setTempClockConfig(
+                    setTempConfig(
                       produce((draft) => {
                         draft.date.enabled = checked;
                       }),
@@ -70,13 +122,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.EraFormats.map(toTitleCase)}
                   title={"Era Format"}
-                  currentValue={tempClockConfig.date.eraFormat}
+                  currentValue={tempConfig.date.eraFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.EraFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.date.eraFormat = newFormat;
                           }),
@@ -87,13 +139,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.YearFormats.map(toTitleCase)}
                   title={"Year Format"}
-                  currentValue={tempClockConfig.date.yearFormat}
+                  currentValue={tempConfig.date.yearFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.YearFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.date.yearFormat = newFormat;
                           }),
@@ -104,13 +156,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.MonthFormats.map(toTitleCase)}
                   title={"Month Format"}
-                  currentValue={tempClockConfig.date.monthFormat}
+                  currentValue={tempConfig.date.monthFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.MonthFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.date.monthFormat = newFormat;
                           }),
@@ -121,13 +173,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.WeekdayFormats.map(toTitleCase)}
                   title={"Weekday Format"}
-                  currentValue={tempClockConfig.date.weekdayFormat}
+                  currentValue={tempConfig.date.weekdayFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.WeekdayFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.date.weekdayFormat = newFormat;
                           }),
@@ -138,13 +190,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.DayFormats.map(toTitleCase)}
                   title={"Day Format"}
-                  currentValue={tempClockConfig.date.dayFormat}
+                  currentValue={tempConfig.date.dayFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.DayFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.date.dayFormat = newFormat;
                           }),
@@ -163,9 +215,9 @@ export default function LiveFeedSettingsClock({
 
                 <LiveFeedSettingsFormSwitch
                   title={"Enabled"}
-                  currentValue={tempClockConfig.time.enabled}
+                  currentValue={tempConfig.time.enabled}
                   onCheckedChange={(checked) =>
-                    setTempClockConfig(
+                    setTempConfig(
                       produce((draft) => {
                         draft.time.enabled = checked;
                       }),
@@ -175,13 +227,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.HourFormats.map(toTitleCase)}
                   title={"Hour Format"}
-                  currentValue={tempClockConfig.time.hourFormat}
+                  currentValue={tempConfig.time.hourFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.HourFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.time.hourFormat = newFormat;
                           }),
@@ -192,13 +244,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.MinuteFormats.map(toTitleCase)}
                   title={"Minute Format"}
-                  currentValue={tempClockConfig.time.minuteFormat}
+                  currentValue={tempConfig.time.minuteFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.MinuteFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.time.minuteFormat = newFormat;
                           }),
@@ -209,13 +261,13 @@ export default function LiveFeedSettingsClock({
                 <LiveFeedSettingsFormToggleGroup
                   options={LiveFeed.Clock.SecondFormats.map(toTitleCase)}
                   title={"Second Format"}
-                  currentValue={tempClockConfig.time.secondFormat}
+                  currentValue={tempConfig.time.secondFormat}
                   onValueChange={(selectionArray) =>
                     LiveFeed.toggleGroupSet(
                       selectionArray,
                       LiveFeed.Clock.SecondFormats,
                       (newFormat) =>
-                        setTempClockConfig(
+                        setTempConfig(
                           produce((draft) => {
                             draft.time.secondFormat = newFormat;
                           }),
@@ -223,11 +275,28 @@ export default function LiveFeedSettingsClock({
                     )
                   }
                 />
+                <LiveFeedSettingsFormToggleGroup
+                  options={LiveFeed.Clock.TimezoneFormats.map(toTitleCase)}
+                  title={"Timezone Format"}
+                  currentValue={tempConfig.time.timezoneFormat}
+                  onValueChange={(selectionArray) =>
+                    LiveFeed.toggleGroupSet(
+                      selectionArray,
+                      LiveFeed.Clock.TimezoneFormats,
+                      (newFormat) =>
+                        setTempConfig(
+                          produce((draft) => {
+                            draft.time.timezoneFormat = newFormat;
+                          }),
+                        ),
+                    )
+                  }
+                />
                 <LiveFeedSettingsFormSwitch
                   title={"12 Hour Time"}
-                  currentValue={tempClockConfig.time.hour12}
+                  currentValue={tempConfig.time.hour12}
                   onCheckedChange={(checked) =>
-                    setTempClockConfig(
+                    setTempConfig(
                       produce((draft) => {
                         draft.time.hour12 = checked;
                       }),
@@ -243,7 +312,7 @@ export default function LiveFeedSettingsClock({
       <div className="text-nowrap w-full overflow-x-scroll overflow-y-hidden flex flex-col justify-between my-3">
         <small className="text-gray-500 italic -mt-0.5">Preview</small>
         <div>
-          <LiveFeedClock config={tempClockConfig} />
+          <LiveFeedClock config={tempConfig} />
         </div>
       </div>
     </div>

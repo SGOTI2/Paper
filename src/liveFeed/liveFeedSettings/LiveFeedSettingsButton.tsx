@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MdSettings } from "react-icons/md";
 
 export default function LiveFeedSettingsButton({
@@ -6,16 +6,16 @@ export default function LiveFeedSettingsButton({
 }: {
   openModal: () => void;
 }) {
-  const [lastMouseMove, setLastMouseMove] = useState<number>(0); // UNIX timestamp (ms)
+  const lastMouseMove = useRef<number>(0); // UNIX timestamp (ms)
   const [settingsVisable, setSettingsVisable] = useState<boolean>(false);
 
   useEffect(() => {
     function showSettingsMenu(_e: MouseEvent) {
-      setLastMouseMove(Date.now());
+      lastMouseMove.current = Date.now();
     }
 
     const pingInterval = setInterval(
-      () => setSettingsVisable(Date.now() - lastMouseMove < 5000),
+      () => setSettingsVisable(Date.now() - lastMouseMove.current < 2000),
       200,
     );
 
@@ -24,7 +24,7 @@ export default function LiveFeedSettingsButton({
       document.removeEventListener("mousemove", showSettingsMenu);
       clearInterval(pingInterval);
     };
-  }, [lastMouseMove]);
+  }, []);
 
   return (
     <>

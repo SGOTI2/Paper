@@ -15,14 +15,17 @@ export default function LiveFeedClock({
       const now = new Date();
 
       if (timeRef.current)
-        timeRef.current.textContent = now.toLocaleTimeString(undefined, {
+        timeRef.current.textContent = now.toLocaleTimeString(config.locale, {
+          timeZone: config.timezone,
           hour: config.time.hourFormat,
           minute: config.time.minuteFormat,
           second: config.time.secondFormat,
+          timeZoneName: config.time.timezoneFormat,
           hour12: config.time.hour12,
         });
       if (dateRef.current)
-        dateRef.current.textContent = now.toLocaleDateString(undefined, {
+        dateRef.current.textContent = now.toLocaleDateString(config.locale, {
+          timeZone: config.timezone,
           weekday: config.date.weekdayFormat,
           day: config.date.dayFormat,
           month: config.date.monthFormat,
