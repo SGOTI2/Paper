@@ -3,7 +3,7 @@ import CryptoJS from "crypto-js";
 import { useState } from "react";
 import AESPassword from "../auth/aesPassword";
 import { addDeviceAuth } from "../lib/networking/addDeviceAuth";
-import { obfuscate } from "../liveFeed/Version";
+import { obfuscate } from "../liveFeed/LiveFeedVersion";
 
 type DeviceQRData = {
   uid: string;

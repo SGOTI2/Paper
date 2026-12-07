@@ -1,10 +1,11 @@
 import { Separator } from "@base-ui/react/separator";
 import { produce } from "immer";
 import { useState } from "react";
-import Version from "../../Version.tsx";
+import LiveFeedVersion from "../../LiveFeedVersion.tsx";
 import LiveFeedSettingsFormSwitch from "../formBuilder/LiveFeedSettingsFormSwitch.tsx";
 import LiveFeedSettingsFormToggleGroup from "../formBuilder/LiveFeedSettingsFormToggleGroup.tsx";
 import { LiveFeed } from "../liveFeedConfig.ts";
+import LiveFeedSettingsFormSectionSeperator from "../formBuilder/LiveFeedSettingsFormSectionSeperator.tsx";
 
 export default function LiveFeedSettingsVersion({
   currentConfig,
@@ -18,8 +19,8 @@ export default function LiveFeedSettingsVersion({
 
   return (
     <div className="flex gap-3 overflow-hidden">
-      <div className="min-w-lg">
-        <div className="flex flex-col gap-3 overflow-y-scroll">
+      <div className="min-w-lg overflow-y-scroll">
+        <div className="flex flex-col gap-3">
           <h4 className="text-2xl font-bold">Version General</h4>
 
           <LiveFeedSettingsFormSwitch
@@ -29,6 +30,20 @@ export default function LiveFeedSettingsVersion({
               setTempConfig(
                 produce((draft) => {
                   draft.enabled = checked;
+                }),
+              )
+            }
+          />
+
+          <LiveFeedSettingsFormSectionSeperator title={"Version"} />
+
+          <LiveFeedSettingsFormSwitch
+            title={"Show PAPER"}
+            currentValue={tempConfig.showPAPER}
+            onCheckedChange={(checked) =>
+              setTempConfig(
+                produce((draft) => {
+                  draft.showPAPER = checked;
                 }),
               )
             }
@@ -51,6 +66,20 @@ export default function LiveFeedSettingsVersion({
               )
             }
           />
+          <LiveFeedSettingsFormSwitch
+            title={"Show Version"}
+            currentValue={tempConfig.showVersion}
+            onCheckedChange={(checked) =>
+              setTempConfig(
+                produce((draft) => {
+                  draft.showVersion = checked;
+                }),
+              )
+            }
+          />
+
+          <LiveFeedSettingsFormSectionSeperator title={"Hash"} />
+
           <LiveFeedSettingsFormToggleGroup
             options={LiveFeed.Version.Hash}
             title={"Hash Prefix"}
@@ -66,9 +95,34 @@ export default function LiveFeedSettingsVersion({
                       draft.hash = newFormat;
                     }),
                   ),
+                )
+              }
+          />
+          <LiveFeedSettingsFormSwitch
+            title={"Show Hash"}
+            currentValue={tempConfig.showHash}
+            onCheckedChange={(checked) =>
+              setTempConfig(
+                produce((draft) => {
+                  draft.showHash = checked;
+                }),
               )
             }
           />
+          <LiveFeedSettingsFormSwitch
+            title={"Show Modifications"}
+            currentValue={tempConfig.showModified}
+            onCheckedChange={(checked) =>
+              setTempConfig(
+                produce((draft) => {
+                  draft.showModified = checked;
+                }),
+              )
+            }
+          />
+
+          <LiveFeedSettingsFormSectionSeperator title={"IDs"} />
+
           <LiveFeedSettingsFormToggleGroup
             options={LiveFeed.Version.UserId}
             title={"User ID"}
@@ -89,7 +143,7 @@ export default function LiveFeedSettingsVersion({
           />
           <LiveFeedSettingsFormToggleGroup
             options={LiveFeed.Version.Fingerprint}
-            title={"UDID"}
+            title={"Unique Device ID"}
             currentValue={tempConfig.fingerprint}
             useRaw={true}
             onValueChange={(selectionArray) =>
@@ -118,7 +172,7 @@ export default function LiveFeedSettingsVersion({
       <div className="text-nowrap w-full overflow-x-scroll overflow-y-hidden flex flex-col justify-between my-3">
         <small className="text-gray-500 italic -mt-0.5">Preview</small>
         <div>
-          <Version config={tempConfig} />
+          <LiveFeedVersion config={tempConfig} />
         </div>
       </div>
     </div>

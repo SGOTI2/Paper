@@ -5,16 +5,20 @@ import PartCounter from "./LiveFeedPartCounter";
 import LiveFeedSettings from "./liveFeedSettings/LiveFeedSettings";
 import LiveFeedSettingsButton from "./liveFeedSettings/LiveFeedSettingsButton";
 import type { LiveFeed } from "./liveFeedSettings/liveFeedConfig";
-import Version from "./Version";
+import LiveFeedVersion from "./LiveFeedVersion";
 
 export default function LiveFeedMain() {
   const [liveFeedConfig, setLiveFeedConfig] = useState<LiveFeed.Config>({
     version: {
       enabled: true,
+      showPAPER: true,
       prefix: "v",
       hash: " @ ",
       userId: "Full",
-      fingerprint: "Prefix & Stars",
+      fingerprint: "Minimal",
+      showVersion: true,
+      showHash: true,
+      showModified: true
     },
     clock: {
       enabled: true,
@@ -62,7 +66,7 @@ export default function LiveFeedMain() {
           <LiveFeedClock config={liveFeedConfig.clock} />
         </div>
         <small className="flex-1 text-center text-gray-500 pt-1 hidden lg:block">
-          PAPER <Version config={liveFeedConfig.version} />
+          <LiveFeedVersion config={liveFeedConfig.version} />
         </small>
         <div className="flex-1 text-right pt-5">
           <h3 className="text-base md:text-xl">Parts</h3>

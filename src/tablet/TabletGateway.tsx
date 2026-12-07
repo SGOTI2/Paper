@@ -5,7 +5,7 @@ import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
 import { FeedManager } from "../lib/feedManager";
 import { db } from "../lib/networking/firebase";
-import { obfuscate } from "../liveFeed/Version";
+import { obfuscate } from "../liveFeed/LiveFeedVersion";
 import TabletAutoLogoutTimer from "./TabletAutoLogoutTimer";
 import { TabletContextProvider } from "./TabletContext";
 import "../liveFeed/AuthAlertBackground.css";

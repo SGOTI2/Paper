@@ -13,7 +13,7 @@ const configFile = existsSync(resolve("config.local.ts"))
   ? resolve("config.local.ts")
   : resolve("config.default.ts");
 
-let __MODIFIED__ = "";
+let __MODIFIED__ = "0";
 
 try {
   __MODIFIED__ =

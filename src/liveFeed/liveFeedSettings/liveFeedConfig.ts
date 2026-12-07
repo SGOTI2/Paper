@@ -3,10 +3,14 @@ export namespace LiveFeed {
     export const Prefix = ["Ver. ", "v", "V"] as const;
     export const Hash = ["#", " @ ", "."] as const;
     export const UserId = ["Full", "Prefix", "Postfix"] as const;
-    export const Fingerprint = ["Prefix Only", "Prefix & Stars"] as const;
+    export const Fingerprint = ["Minimal", "Prefix w/ Stars", "Prefix Unhyphenated"] as const;
 
     export type Config = {
       enabled: boolean;
+      showPAPER: boolean;
+      showVersion: boolean;
+      showHash: boolean;
+      showModified: boolean;
       prefix?: (typeof Prefix)[number];
       hash?: (typeof Hash)[number];
       userId?: (typeof UserId)[number];

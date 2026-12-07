@@ -9,7 +9,7 @@ import ReloadData from "./auth/ReloadData";
 import SignIn from "./auth/SignIn";
 import { cnw } from "./lib/tailwindUtil";
 import { USD, USDUsingStoredConfig } from "./lib/unifiedStaticData";
-import { obfuscate } from "./liveFeed/Version";
+import { obfuscate } from "./liveFeed/LiveFeedVersion";
 
 export default function Account() {
   const auth = useContext(AuthContext);

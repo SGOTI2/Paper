@@ -15,7 +15,7 @@ export const obfuscate = (text: string) => {
     .join("-");
 };
 
-export default function Version({
+export default function LiveFeedVersion({
   config,
 }: {
   config: LiveFeed.Version.Config;
@@ -23,25 +23,43 @@ export default function Version({
   const auth = useContext(AuthContext);
 
   const userIdText = useMemo(() => {
-    if (config.userId === "Postfix")
-      return auth.user?.uid.slice(auth.user?.uid.length - 10);
-    else if (config.userId === "Prefix") return auth.user?.uid.slice(0, 10);
-    return auth.user?.uid;
+    switch (config.userId) {
+      case "Postfix":
+        return auth.user?.uid.slice(auth.user?.uid.length - 10);
+
+      case "Prefix":
+        return auth.user?.uid.slice(0, 10);
+
+      default:
+        return auth.user?.uid;
+    }
   }, [config.userId, auth.user?.uid]);
+
+  const fignerprintText = useMemo(() => {
+    switch (config.fingerprint) {
+      case "Minimal":
+        return obfuscate(fingerprint).replaceAll("*", "");
+      
+      case "Prefix Unhyphenated":
+        return obfuscate(fingerprint).replaceAll("*", "").replaceAll("-", "");
+
+      default:
+        return obfuscate(fingerprint);
+    }
+  }, [config.fingerprint]);
 
   if (!config.enabled) return null;
 
   return (
     <>
-      {config.prefix}
-      {__VERSION__}
-      {config.hash}
-      {__GIT_HASH__}{" "}
-      {__MODIFIED__ !== "0" && (
+      {config.showPAPER && "PAPER"} {config.showVersion && (config.prefix ?? "") + __VERSION__}
+      {config.showHash && (config.hash ?? "") + __GIT_HASH__}
+      {__MODIFIED__ !== "0" && config.showModified && (<>
+        {" "}
         <span className="bg-blue-500 p-1 rounded text-white">
           + {__MODIFIED__} @ {__BUILD_TIME__}
         </span>
-      )}
+      </>)}
       <br />
       {config.userId && (
         <>
@@ -49,7 +67,7 @@ export default function Version({
           <br />
         </>
       )}
-      {obfuscate(fingerprint).replaceAll("*", "")}
+      {config.fingerprint && fignerprintText}
     </>
   );
 }

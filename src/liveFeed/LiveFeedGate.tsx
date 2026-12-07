@@ -2,7 +2,7 @@ import { useContext, useEffect } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
-import { obfuscate } from "./Version";
+import { obfuscate } from "./LiveFeedVersion";
 
 import "./AuthAlertBackground.css";
 import { collection } from "firebase/firestore";

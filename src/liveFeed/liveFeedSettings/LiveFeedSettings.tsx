@@ -67,7 +67,7 @@ export default function LiveFeedSettings({
     <Dialog.Root open={openModal} onOpenChange={setOpenModal}>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:opacity-50 supports-[-webkit-touch-callout:none]:absolute" />
-        <Dialog.Popup className="text-white bg-gray-900 p-6 border border-gray-700 rounded absolute top-1/2 left-1/2 -translate-1/2 w-5xl z-2">
+        <Dialog.Popup className="text-white bg-gray-900 p-6 border border-gray-700 rounded absolute top-1/2 left-1/2 -translate-1/2 w-5xl max-w-[80dvw] max-h-[80dvh] z-2 flex flex-col">
           <div className="flex items-center justify-between gap-6 mb-6">
             <Dialog.Title className="text-3xl font-bold">
               Live Feed Settings
