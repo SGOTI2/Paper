@@ -5,10 +5,10 @@ import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
 import { FeedManager } from "../lib/feedManager";
 import { db } from "../lib/networking/firebase";
-import { obfuscate } from "../panel/Version";
+import { obfuscate } from "../liveFeed/LiveFeedVersion";
 import TabletAutoLogoutTimer from "./TabletAutoLogoutTimer";
 import { TabletContextProvider } from "./TabletContext";
-import "../panel/AuthAlertBackground.css";
+import "../liveFeed/AuthAlertBackground.css";
 import { USD } from "../lib/unifiedStaticData";
 
 export function TabletGateway() {
@@ -32,6 +32,7 @@ export function TabletGateway() {
           name: "All Parts",
           hookFeed: false,
           collectionRef: collection(db!, "/parts"),
+          position: {},
         });
       })();
     }

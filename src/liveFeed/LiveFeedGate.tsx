@@ -2,18 +2,15 @@ import { useContext, useEffect } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../auth/AuthWrapper";
 import { fingerprint } from "../auth/Fingerprinting";
-import LivePanel from "./LivePanel";
-import PartCounter from "./PartCounter";
-import Time from "./Time";
-import Version, { obfuscate } from "./Version";
+import { obfuscate } from "./LiveFeedVersion";
 
 import "./AuthAlertBackground.css";
 import { collection } from "firebase/firestore";
 import { FeedManager } from "../lib/feedManager";
 import { db } from "../lib/networking/firebase";
-import { USD } from "../lib/unifiedStaticData";
+import LiveFeedMain from "./LiveFeedMain";
 
-export default function PanelAggregator() {
+export default function LiveFeedGate() {
   const auth = useContext(AuthContext);
   const feedManager = useContext(FeedManager);
 
@@ -30,6 +27,7 @@ export default function PanelAggregator() {
           name: "All Parts",
           hookFeed: false,
           collectionRef: collection(db!, "/parts"),
+          position: {},
         });
       })();
     }
@@ -155,40 +153,5 @@ export default function PanelAggregator() {
     );
   }
 
-  return (
-    <div className="flex-1 pb-5 flex flex-col h-dvh">
-      <div className="flex justify-even px-5">
-        <div className="flex-1 pt-5">
-          <Time />
-        </div>
-        <small className="flex-1 text-center text-gray-500 pt-1 hidden lg:block">
-          PAPER <Version />
-        </small>
-        <div className="flex-1 text-right pt-5">
-          <h3 className="text-base md:text-xl">Parts</h3>
-          <PartCounter />
-        </div>
-      </div>
-      <div className="flex-1 py-5 gap-5 px-5 grid xl:grid-cols-2 grid-cols-1 overflow-scroll h-full">
-        {USD.machines.map(
-          (
-            machine, // TODO: Make it so ya can organzize this
-          ) => (
-            <LivePanel
-              feedSettings={{
-                feedID: `machine${machine}`,
-                name: USD.machineMapping[machine],
-                hookFeed: true,
-                hookFeedId: "allParts",
-                hookCondition: (task) => {
-                  return task.raw.machine === machine;
-                },
-              }}
-              key={machine}
-            />
-          ),
-        )}
-      </div>
-    </div>
-  );
+  return <LiveFeedMain />;
 }

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+span.react-resizable-handle {
+  background: none;
+}
+.react-grid-item > span.react-resizable-handle::after {
+  content: "";
+  @apply absolute bottom-1.5 right-1.5 size-2;
+  @apply border-gray-500 border-b-3 border-r-3;
+}

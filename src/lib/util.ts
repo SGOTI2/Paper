@@ -21,6 +21,13 @@ export function dayOf(date: Date) {
   return date;
 }
 
+export function toTitleCase(str: string) {
+  return str.replace(
+    /\w\S*/g,
+    (text) => text.charAt(0).toUpperCase() + text.substring(1).toLowerCase(),
+  );
+}
+
 export function crackPartPrefix(partNumber: number) {
   const pid = partNumber & 0b0000111111111111;
   const subsystem = (partNumber & 0b1111000000000000) >> 12;

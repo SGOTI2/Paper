@@ -1,5 +1,6 @@
 import type { Unsubscribe } from "firebase/database";
 import type { CollectionReference } from "firebase/firestore";
+import type { LayoutItem } from "react-grid-layout";
 
 // An object that updates based on a snapshot listener in firestore
 export type Feed = {
@@ -28,6 +29,7 @@ export type Feed = {
 export type VisualFeed = {
   feedID: string; // Unique identifier for feed manager to re-aquire feeds that are already setup for a specific query
   name: string;
+  position: Partial<LayoutItem>;
 } & (
   | {
       hookFeed: false;

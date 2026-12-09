@@ -1,7 +1,7 @@
 import LocaleTime from "../lib/localeTime";
 import { type Task, TaskPriority, TaskStatus } from "../lib/networking/types";
 import { cnw } from "../lib/tailwindUtil";
-import "./cellStyles.css";
+import "./LiveFeedCell.css";
 import useOverflow from "./useOverflow";
 
 // DataKey represents the key in `task` that this cell represents
@@ -74,7 +74,6 @@ export default function Cell({
         }
       >
         {(() => {
-          console.log(task[dataKey]);
           if (dataKey === "due") return LocaleTime(task[dataKey]);
           else if (typeof task[dataKey] === "string") return task[dataKey];
           else return task[dataKey].toString();

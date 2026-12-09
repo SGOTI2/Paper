@@ -7,10 +7,12 @@ html {
 
 body {
   @apply bg-gray-900 text-white h-full;
+  position: relative;
 }
 
 #root {
   @apply h-dvh flex flex-col;
+  isolation: isolate;
 }
 
 /* Hide native number input spinners */

@@ -63,9 +63,7 @@ export default function BigNumpad({
         )}
         value={
           usePartPrefix
-            ? USD.subteamPrefixes[subteam] +
-              "-" +
-              num.toString().padStart(3, "0")
+            ? `${USD.subteamPrefixes[subteam]}-${num.toString().padStart(3, "0")}`
             : num.toString()
         }
         onChange={(e) => {
@@ -77,9 +75,7 @@ export default function BigNumpad({
             value = Math.min(value, 4095);
             setNumber(value);
             e.target.value = usePartPrefix
-              ? USD.subteamPrefixes[subteam] +
-                "-" +
-                value.toString().padStart(3, "0")
+              ? `${USD.subteamPrefixes[subteam]}-${value.toString().padStart(3, "0")}`
               : value.toString();
           } else {
             setNumber(0);

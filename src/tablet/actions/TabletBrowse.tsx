@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { FeedManager } from "../../lib/feedManager";
 import type { Task } from "../../lib/networking/types";
 import { cnw } from "../../lib/tailwindUtil";
-import Cell from "../../panel/Cell";
+import Cell from "../../liveFeed/LiveFeedCell";
 import TabletModal from "./TabletModal";
 import TabletTaskData from "./TabletTaskData";
 import useIsVirtualKeyboardOpen from "./useIsKeyboardOpen";
