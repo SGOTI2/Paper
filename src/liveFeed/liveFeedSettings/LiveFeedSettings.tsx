@@ -4,6 +4,7 @@ import { MdClose } from "react-icons/md";
 import LiveFeedSettingsTabs from "./LiveFeedSettingsTabs";
 import type { LiveFeed } from "./liveFeedConfig";
 import LiveFeedSettingsClock from "./submenus/LiveFeedSettingsClock";
+import LiveFeedSettingsGeneral from "./submenus/LiveFeedSettingsGeneral";
 import LiveFeedSettingsGrid from "./submenus/LiveFeedSettingsGrid";
 import LiveFeedSettingsVersion from "./submenus/LiveFeedSettingsVersion";
 
@@ -22,7 +23,16 @@ export default function LiveFeedSettings({
     () => [
       {
         name: "General",
-        content: <h4 className="text-2xl font-bold">General</h4>,
+        content: (
+          <LiveFeedSettingsGeneral
+            currentConfig={liveFeedConfig}
+            setNewConfig={(newConfig: LiveFeed.Config) => {
+              setLiveFeedConfig((draft) => {
+                return { ...draft, ...newConfig };
+              });
+            }}
+          />
+        ),
       },
       {
         name: "Clock",
@@ -51,7 +61,7 @@ export default function LiveFeedSettings({
         ),
       },
       {
-        name: "Panes",
+        name: "Grid",
         content: (
           <LiveFeedSettingsGrid
             currentConfig={liveFeedConfig.grid}

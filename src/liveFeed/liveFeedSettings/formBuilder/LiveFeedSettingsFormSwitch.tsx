@@ -21,6 +21,7 @@ export default function LiveFeedSettingsFormSwitch({
         className={
           "flex h-6 w-13 shrink-0 border border-gray-800 rounded \
          data-checked:bg-blue-500/30 data-checked:border-blue-500 \
+          data-disabled:opacity-40 \
           transition-[border-color,background-color] duration-150 ease-[ease]"
         }
         {...props}

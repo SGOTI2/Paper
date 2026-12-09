@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cnw } from "../lib/tailwindUtil";
 import LiveFeedClock from "./LiveFeedClock";
 import LiveFeedGrid from "./LiveFeedGrid";
 import PartCounter from "./LiveFeedPartCounter";
@@ -9,6 +10,7 @@ import type { LiveFeed } from "./liveFeedSettings/liveFeedConfig";
 
 export default function LiveFeedMain() {
   const [liveFeedConfig, setLiveFeedConfig] = useState<LiveFeed.Config>({
+    statusBarPosition: "top",
     version: {
       enabled: true,
       showPAPER: true,
@@ -66,15 +68,49 @@ export default function LiveFeedMain() {
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
 
   return (
-    <div className="flex-1 pb-5 flex flex-col h-dvh overflow-y-scroll">
-      <div className="flex justify-even px-5">
+    <div
+      className={cnw(
+        "flex-1 pb-5 flex h-dvh overflow-y-scroll",
+        "flex-col",
+        liveFeedConfig.statusBarPosition === "top",
+        "flex-col-reverse",
+        liveFeedConfig.statusBarPosition === "bottom",
+        "flex-row-reverse",
+        liveFeedConfig.statusBarPosition === "right",
+      )}
+    >
+      <div
+        className={cnw(
+          "flex justify-even px-5",
+          "flex-col h-dvh",
+          ["left", "right"].includes(liveFeedConfig.statusBarPosition),
+        )}
+      >
         <div className="flex-1 pt-5">
           <LiveFeedClock config={liveFeedConfig.clock} />
         </div>
-        <small className="flex-1 text-center text-gray-500 pt-1 hidden lg:block">
+        <small
+          className={cnw(
+            "flex-1 text-center text-gray-500 pt-1 hidden lg:block",
+            "lg:flex flex-col justify-center py-5 text-start",
+            liveFeedConfig.statusBarPosition !== "top",
+            "text-end!",
+            liveFeedConfig.statusBarPosition === "right",
+            "text-center! items-center pb-0",
+            liveFeedConfig.statusBarPosition === "bottom",
+          )}
+        >
           <LiveFeedVersion config={liveFeedConfig.version} />
         </small>
-        <div className="flex-1 text-right pt-5">
+        <div
+          className={cnw(
+            "flex-1 text-right pt-5",
+            "flex flex-col justify-end py-5 items-start",
+            ["left", "right"].includes(liveFeedConfig.statusBarPosition),
+            "items-end!",
+            liveFeedConfig.statusBarPosition === "right",
+          )}
+        >
           <h3 className="text-base md:text-xl">Parts</h3>
           <PartCounter />
         </div>
