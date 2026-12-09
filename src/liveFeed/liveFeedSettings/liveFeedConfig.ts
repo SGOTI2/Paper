@@ -116,7 +116,10 @@ export namespace LiveFeed {
     };
   }
 
+  export const StatusBarPositions = ["top", "bottom", "left", "right"] as const;
+
   export type Config = {
+    statusBarPosition: (typeof StatusBarPositions)[number];
     version: Version.Config;
     clock: Clock.Config;
     grid: Grid.Config;
