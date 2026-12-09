@@ -2,9 +2,18 @@ import type { VisualFeed } from "../lib/networking/types";
 import { USD } from "../lib/unifiedStaticData";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
-import { Responsive, useContainerWidth } from "react-grid-layout";
+import {
+  horizontalCompactor,
+  noCompactor,
+  type ResizeHandleAxis,
+  Responsive,
+  useContainerWidth,
+  verticalCompactor,
+} from "react-grid-layout";
 import LiveFeed from "./LiveFeed";
 import type { LiveFeed as LiveFeedType } from "./liveFeedSettings/liveFeedConfig";
+import "./LiveFeedGrid.css";
+import { useMemo } from "react";
 
 const visualFeeds: VisualFeed[] = USD.machines.map((machine, i) => {
   return {
@@ -26,6 +35,17 @@ export default function LiveFeedGrid({
 }) {
   const { width, containerRef, mounted } = useContainerWidth();
 
+  const compactor = useMemo(() => {
+    switch (gridConfig.compactor) {
+      case "horizonatal":
+        return horizontalCompactor;
+      case "vertical":
+        return verticalCompactor;
+      default:
+        return noCompactor;
+    }
+  }, [gridConfig.compactor]);
+
   return (
     <div ref={containerRef} className="flex-1">
       {mounted && (
@@ -43,8 +63,24 @@ export default function LiveFeedGrid({
             ]),
           )}
           width={width}
+          dragConfig={{
+            enabled: gridConfig.dragEnabled,
+            bounded: gridConfig.dragBounded,
+          }}
+          rowHeight={gridConfig.rowHeight}
+          compactor={compactor}
           resizeConfig={{
-            handles: ["nw", "ne", "sw", "se", "n", "s", "e", "w"],
+            enabled: gridConfig.resizeEnabled,
+            handles: gridConfig.resizeHandles,
+            handleComponent: (
+              axis: ResizeHandleAxis,
+              ref: React.Ref<HTMLSpanElement>,
+            ) => (
+              <span
+                ref={ref}
+                className={`react-resizable-handle react-resizable-handle-${axis}`}
+              />
+            ),
           }}
         >
           {visualFeeds.map((feed, i) => (

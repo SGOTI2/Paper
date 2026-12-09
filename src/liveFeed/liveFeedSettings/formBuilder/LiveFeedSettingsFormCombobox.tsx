@@ -28,7 +28,7 @@ export default function LiveFeedSettingsFormCombobox<Value>({
            hover:not-data-disabled:bg-neutral-800 \
            active:not-data-disabled:bg-blue-500/30 active:not-data-disabled:border-blue-500 \
            data-pressed:bg-blue-500/30 data-pressed:border-blue-500 \
-           data-disabled:border-neutral-400 data-disabled:text-neutral-400 \
+           data-disabled:border-gray-400 data-disabled:text-gray-400 \
            focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-white \
            relative [&>input]:pr-10 has-[.combobox-clear]:[&>input]:pr-[calc(0.5rem+2rem*2)]"
           }

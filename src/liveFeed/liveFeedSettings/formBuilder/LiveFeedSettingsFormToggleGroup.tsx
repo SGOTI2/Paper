@@ -15,7 +15,7 @@ export default function LiveFeedSettingsFormToggleGroup<
   ...props
 }: {
   options: readonly Value[];
-  currentValue: Value | undefined;
+  currentValue?: Value;
   useRaw?: boolean;
   title: string;
 } & ToggleGroup.Props<Value> &

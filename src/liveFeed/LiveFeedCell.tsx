@@ -74,7 +74,6 @@ export default function Cell({
         }
       >
         {(() => {
-          console.log(task[dataKey]);
           if (dataKey === "due") return LocaleTime(task[dataKey]);
           else if (typeof task[dataKey] === "string") return task[dataKey];
           else return task[dataKey].toString();

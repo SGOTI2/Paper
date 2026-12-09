@@ -2,10 +2,10 @@ import { Separator } from "@base-ui/react/separator";
 import { produce } from "immer";
 import { useState } from "react";
 import LiveFeedVersion from "../../LiveFeedVersion.tsx";
+import LiveFeedSettingsFormSectionSeperator from "../formBuilder/LiveFeedSettingsFormSectionSeperator.tsx";
 import LiveFeedSettingsFormSwitch from "../formBuilder/LiveFeedSettingsFormSwitch.tsx";
 import LiveFeedSettingsFormToggleGroup from "../formBuilder/LiveFeedSettingsFormToggleGroup.tsx";
 import { LiveFeed } from "../liveFeedConfig.ts";
-import LiveFeedSettingsFormSectionSeperator from "../formBuilder/LiveFeedSettingsFormSectionSeperator.tsx";
 
 export default function LiveFeedSettingsVersion({
   currentConfig,
@@ -18,7 +18,7 @@ export default function LiveFeedSettingsVersion({
     useState<LiveFeed.Version.Config>(currentConfig);
 
   return (
-    <div className="flex gap-3 overflow-hidden">
+    <div className="flex gap-3 h-full">
       <div className="min-w-lg overflow-y-scroll">
         <div className="flex flex-col gap-3">
           <h4 className="text-2xl font-bold">Version General</h4>
@@ -95,8 +95,8 @@ export default function LiveFeedSettingsVersion({
                       draft.hash = newFormat;
                     }),
                   ),
-                )
-              }
+              )
+            }
           />
           <LiveFeedSettingsFormSwitch
             title={"Show Hash"}

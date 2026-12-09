@@ -3,7 +3,8 @@ import { Tabs } from "@base-ui/react/tabs";
 const tabClassName =
   "flex items-center justify-start px-4 py-0 w-32 h-12 text-base text-gray-400 data-active:text-white";
 
-const panelClassName = "ms-3 max-h-full overflow-y-scroll text-sm text-white [[hidden]]:hidden";
+const panelClassName =
+  "ms-3 max-h-full overflow-y-scroll text-sm text-white [[hidden]]:hidden";
 
 export default function LiveFeedSettingsTabs({
   tabs,
@@ -17,7 +18,7 @@ export default function LiveFeedSettingsTabs({
 }) {
   return (
     <Tabs.Root
-      className={`w-full min-h-0 overflow-hidden flex ${rootClassName ?? ""}`}
+      className={`w-full h-full overflow-hidden flex ${rootClassName ?? ""}`}
       defaultValue="overview"
       orientation="vertical"
     >

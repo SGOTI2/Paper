@@ -4,6 +4,7 @@ import { MdClose } from "react-icons/md";
 import LiveFeedSettingsTabs from "./LiveFeedSettingsTabs";
 import type { LiveFeed } from "./liveFeedConfig";
 import LiveFeedSettingsClock from "./submenus/LiveFeedSettingsClock";
+import LiveFeedSettingsGrid from "./submenus/LiveFeedSettingsGrid";
 import LiveFeedSettingsVersion from "./submenus/LiveFeedSettingsVersion";
 
 export default function LiveFeedSettings({
@@ -21,7 +22,7 @@ export default function LiveFeedSettings({
     () => [
       {
         name: "General",
-        content: <p>No content yet</p>,
+        content: <h4 className="text-2xl font-bold">General</h4>,
       },
       {
         name: "Clock",
@@ -49,6 +50,19 @@ export default function LiveFeedSettings({
           />
         ),
       },
+      {
+        name: "Panes",
+        content: (
+          <LiveFeedSettingsGrid
+            currentConfig={liveFeedConfig.grid}
+            setNewConfig={(newConfig: LiveFeed.Grid.Config) => {
+              setLiveFeedConfig((draft) => {
+                return { ...draft, grid: newConfig };
+              });
+            }}
+          />
+        ),
+      },
     ],
     [setLiveFeedConfig, liveFeedConfig],
   );
@@ -66,8 +80,8 @@ export default function LiveFeedSettings({
   return (
     <Dialog.Root open={openModal} onOpenChange={setOpenModal}>
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:opacity-50 supports-[-webkit-touch-callout:none]:absolute" />
-        <Dialog.Popup className="text-white bg-gray-900 p-6 border border-gray-700 rounded absolute top-1/2 left-1/2 -translate-1/2 w-5xl max-w-[80dvw] max-h-[80dvh] z-2 flex flex-col">
+        <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute" />
+        <Dialog.Popup className="text-white bg-gray-900 p-6 border border-gray-700 rounded absolute top-1/2 left-1/2 -translate-1/2 w-[80dvw] h-[80dvh] z-2 flex flex-col transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.90] data-ending-style:opacity-0 data-starting-style:scale-[0.90] data-starting-style:opacity-0">
           <div className="flex items-center justify-between gap-6 mb-6">
             <Dialog.Title className="text-3xl font-bold">
               Live Feed Settings

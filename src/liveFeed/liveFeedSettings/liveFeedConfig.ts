@@ -3,7 +3,11 @@ export namespace LiveFeed {
     export const Prefix = ["Ver. ", "v", "V"] as const;
     export const Hash = ["#", " @ ", "."] as const;
     export const UserId = ["Full", "Prefix", "Postfix"] as const;
-    export const Fingerprint = ["Minimal", "Prefix w/ Stars", "Prefix Unhyphenated"] as const;
+    export const Fingerprint = [
+      "Minimal",
+      "Prefix w/ Stars",
+      "Prefix Unhyphenated",
+    ] as const;
 
     export type Config = {
       enabled: boolean;
@@ -84,12 +88,31 @@ export namespace LiveFeed {
   }
 
   export namespace Grid {
+    export const BreakpointNames = ["lg", "md", "sm", "xs", "xxs"] as const;
+    export const ResizeHandles = [
+      "s",
+      "w",
+      "e",
+      "n",
+      "sw",
+      "nw",
+      "se",
+      "ne",
+    ] as const;
+    export const Compactors = ["vertical", "horizonatal", "none"] as const;
+
     export type Config = {
       breakpoints: {
-        name: string;
+        name: (typeof BreakpointNames)[number];
         size: number;
         cols: number;
       }[];
+      rowHeight: number;
+      dragEnabled: boolean;
+      compactor: (typeof Compactors)[number];
+      dragBounded: boolean;
+      resizeEnabled: boolean;
+      resizeHandles: (typeof ResizeHandles)[number][];
     };
   }
 
@@ -137,5 +160,24 @@ export namespace LiveFeed {
     }
 
     set(selection);
+  }
+
+  export function toggleGroupSetRawList<T extends readonly string[]>(
+    groupSelections: string[],
+    options: T,
+    set: (selection: T[number][]) => void,
+  ): void {
+    const selections: T[number][] = [];
+    groupSelections.forEach((selection) => {
+      if (!(options as readonly string[]).includes(selection)) {
+        console.error(
+          `Failed to convert format back, it cannot be used: ${selection}`,
+        );
+        return;
+      }
+      selections.push(selection);
+    });
+
+    set(selections);
   }
 }

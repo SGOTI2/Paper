@@ -39,7 +39,7 @@ export default function LiveFeedVersion({
     switch (config.fingerprint) {
       case "Minimal":
         return obfuscate(fingerprint).replaceAll("*", "");
-      
+
       case "Prefix Unhyphenated":
         return obfuscate(fingerprint).replaceAll("*", "").replaceAll("-", "");
 
@@ -52,14 +52,17 @@ export default function LiveFeedVersion({
 
   return (
     <>
-      {config.showPAPER && "PAPER"} {config.showVersion && (config.prefix ?? "") + __VERSION__}
+      {config.showPAPER && "PAPER"}{" "}
+      {config.showVersion && (config.prefix ?? "") + __VERSION__}
       {config.showHash && (config.hash ?? "") + __GIT_HASH__}
-      {__MODIFIED__ !== "0" && config.showModified && (<>
-        {" "}
-        <span className="bg-blue-500 p-1 rounded text-white">
-          + {__MODIFIED__} @ {__BUILD_TIME__}
-        </span>
-      </>)}
+      {__MODIFIED__ !== "0" && config.showModified && (
+        <>
+          {" "}
+          <span className="bg-blue-500 p-1 rounded text-white">
+            + {__MODIFIED__} @ {__BUILD_TIME__}
+          </span>
+        </>
+      )}
       <br />
       {config.userId && (
         <>

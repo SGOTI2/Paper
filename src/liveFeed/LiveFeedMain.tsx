@@ -2,10 +2,10 @@ import { useState } from "react";
 import LiveFeedClock from "./LiveFeedClock";
 import LiveFeedGrid from "./LiveFeedGrid";
 import PartCounter from "./LiveFeedPartCounter";
+import LiveFeedVersion from "./LiveFeedVersion";
 import LiveFeedSettings from "./liveFeedSettings/LiveFeedSettings";
 import LiveFeedSettingsButton from "./liveFeedSettings/LiveFeedSettingsButton";
 import type { LiveFeed } from "./liveFeedSettings/liveFeedConfig";
-import LiveFeedVersion from "./LiveFeedVersion";
 
 export default function LiveFeedMain() {
   const [liveFeedConfig, setLiveFeedConfig] = useState<LiveFeed.Config>({
@@ -18,7 +18,7 @@ export default function LiveFeedMain() {
       fingerprint: "Minimal",
       showVersion: true,
       showHash: true,
-      showModified: true
+      showModified: true,
     },
     clock: {
       enabled: true,
@@ -54,6 +54,12 @@ export default function LiveFeedMain() {
           cols: 10,
         },
       ],
+      rowHeight: 100,
+      resizeHandles: ["s", "w", "e", "n", "sw", "nw", "se", "ne"],
+      compactor: "vertical",
+      dragEnabled: true,
+      dragBounded: false,
+      resizeEnabled: true,
     },
   });
 

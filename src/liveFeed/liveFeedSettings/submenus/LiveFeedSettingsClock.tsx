@@ -21,7 +21,7 @@ export default function LiveFeedSettingsClock({
     useState<LiveFeed.Clock.Config>(currentConfig);
 
   return (
-    <div className="flex gap-3 overflow-hidden">
+    <div className="flex gap-3 h-full">
       <LiveFeedSettingsTabs
         rootClassName="min-w-lg"
         tabs={[
