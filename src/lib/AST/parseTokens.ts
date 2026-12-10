@@ -1,8 +1,9 @@
-import type {
-  ASTContext,
-  FilterSpec,
-  ResolvedFilterSpec,
-  Value,
+import {
+  type ASTContext,
+  type FilterSpec,
+  maintainTokenTypes,
+  type ResolvedFilterSpec,
+  type Value,
 } from "./types";
 
 const arrayRegex = /\[(.*)\]/;
@@ -27,7 +28,7 @@ export function resolveToken(value: string, context: ASTContext): Value {
       type: "literal",
       isArray: false,
       value: resolvedValue,
-    }; 
+    };
 
   // Handle arrays
   const possibleArray = value.match(arrayRegex);
@@ -45,22 +46,27 @@ export function resolveToken(value: string, context: ASTContext): Value {
 
   // Test if the token is a object
   const brokenValue = value.split(".");
-  if (brokenValue.length === 0) { // No Value
+  if (brokenValue.length === 0) {
+    // No Value
     return {
       type: "literal",
       isArray: false,
       value: "",
     };
-  } else if (brokenValue.length > 2) { // More than 1 dot (we don't support nested objects)
+  } else if (brokenValue.length > 2) {
+    // More than 1 dot (we don't support nested objects)
     throw SyntaxError(`Value is not allowed, too many dots: "${value}"`);
-  } else if (brokenValue.length === 1) { // No dot, but there is a value, see if its a variable
+  } else if (brokenValue.length === 1) {
+    // No dot, but there is a value, see if its a variable
     const proposedVariableName = brokenValue[0];
     const possibleVariables = context.vars.filter(
       (var_) => var_.name === proposedVariableName,
     );
 
     if (possibleVariables.length === 0) {
-      throw SyntaxError(`This value is for a variable that does not exist: "${value}"`);
+      throw SyntaxError(
+        `This value is for a variable that does not exist: "${value}"`,
+      );
     } else if (possibleVariables.length > 1) {
       throw SyntaxError(`This value can match multiple variables: "${value}"`);
     }
@@ -69,34 +75,44 @@ export function resolveToken(value: string, context: ASTContext): Value {
       type: "literal",
       isArray: false,
       value: possibleVariables[0].value,
-    }; 
+    };
   }
 
   // Match to the correct object provided by context
-  const [ proposedObjectName, proposedObjectKey ] = brokenValue;
+  const [proposedObjectName, proposedObjectKey] = brokenValue;
   const possibleObjects = context.objects.filter(
     (obj) => obj.name === proposedObjectName,
   );
 
   if (possibleObjects.length === 0) {
-    throw SyntaxError(`This value is for a object that does not exist: "${value}"`);
+    throw SyntaxError(
+      `This value is for a object that does not exist: "${value}"`,
+    );
   } else if (possibleObjects.length > 1) {
     throw SyntaxError(`This value can match multiple objects: "${value}"`);
   }
 
   // Search for the key (variable name) in the object
-  const possibleVariables = possibleObjects[0].options.filter((var_) => var_.name === proposedObjectKey)
+  const possibleVariables = possibleObjects[0].options.filter(
+    (var_) => var_.name === proposedObjectKey,
+  );
   if (possibleVariables.length === 0) {
-    throw SyntaxError(`This value is for a variable that does not exist under the object "${possibleObjects}": "${value}"`);
+    throw SyntaxError(
+      `This value is for a variable that does not exist under the object "${possibleObjects}": "${value}"`,
+    );
   } else if (possibleVariables.length > 1) {
-    throw SyntaxError(`This value can match multiple variables under the object "${possibleObjects}": "${value}"`);
+    throw SyntaxError(
+      `This value can match multiple variables under the object "${possibleObjects}": "${value}"`,
+    );
   }
 
   return {
-    type: possibleObjects[0].name,
+    type: maintainTokenTypes.includes(possibleObjects[0].name)
+      ? possibleObjects[0].name
+      : "literal",
     isArray: false,
     value: possibleVariables[0].value,
-  }; 
+  };
 }
 
 export default function parseTokens(
@@ -123,14 +139,14 @@ export default function parseTokens(
       children: childResolvedFilterSpecs,
     };
   }
-  
-  const fieldResolved = resolveToken(filterSpec.field, context);
-  const valueResolved = resolveToken(filterSpec.value, context);
+
+  const rhsResolved = resolveToken(filterSpec.rhs, context);
+  const lhsResolved = resolveToken(filterSpec.lhs, context);
 
   return {
     type: "condition",
-    field: fieldResolved,
+    rhs: rhsResolved,
     op: filterSpec.op,
-    value: valueResolved
-  }
+    lhs: lhsResolved,
+  };
 }

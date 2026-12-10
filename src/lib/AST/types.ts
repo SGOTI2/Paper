@@ -1,15 +1,26 @@
 import type { UnresolvedTask } from "../networking/types";
 
-export const Ops = ["eq", "neq", "gt", "lt", "gte", "lte", "in", "containsAny"];
+export type ComparisonItem = UnresolvedTask;
+
+export const Ops = [
+  "eq",
+  "neq",
+  "gt",
+  "lt",
+  "gte",
+  "lte",
+  "in",
+  "containsAny",
+] as const;
 
 export type Op = (typeof Ops)[number];
 
 export type FilterSpec =
-  | { type: "condition"; field: string; op: Op; value: string }
+  | { type: "condition"; lhs: string; op: Op; rhs: string }
   | { type: "group"; logic: "and" | "or"; children: FilterSpec[] };
 
 export type Value = {
-  type: "literal" | keyof UnresolvedTask;
+  type: "literal" | keyof ComparisonItem;
 } & (
   | {
       isArray: false;
@@ -22,7 +33,7 @@ export type Value = {
 );
 
 export type ResolvedFilterSpec =
-  | { type: "condition"; field: Value; op: Op; value: Value }
+  | { type: "condition"; lhs: Value; op: Op; rhs: Value }
   | { type: "group"; logic: "and" | "or"; children: ResolvedFilterSpec[] };
 
 export type ASTContextVariable = {
@@ -39,3 +50,11 @@ export type ASTContext = {
   vars: ASTContextVariable[];
   objects: ASTContextObject[];
 };
+
+export const maintainTokenTypes: Value["type"][] = [
+  "priority",
+  "machine",
+  "status",
+  "due",
+  "subteam",
+] as const;
