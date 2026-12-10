@@ -6,13 +6,34 @@ import type {
 } from "./types";
 
 const arrayRegex = /\[(.*)\]/;
+const stringRegex = /^(["'])(?:\\.|(?!\1).)*\1$/;
 
-function resolveToken(value: string, context: ASTContext): Value {
+function resolveLiteral(value: string) {
+  if (!Number.isNaN(parseFloat(value))) {
+    return parseFloat(value);
+  }
+  const stringMatches = value.match(stringRegex);
+  if (stringMatches) {
+    return value.slice(1, value.length - 1);
+  }
+  return null;
+}
+
+export function resolveToken(value: string, context: ASTContext): Value {
+  // Handle strings / numbers
+  const resolvedValue = resolveLiteral(value);
+  if (resolvedValue !== null)
+    return {
+      type: "literal",
+      isArray: false,
+      value: resolvedValue,
+    }; 
+
   // Handle arrays
   const possibleArray = value.match(arrayRegex);
 
-  if (possibleArray?.[0] && possibleArray.groups) {
-    const internalResolved = possibleArray.groups[0]
+  if (possibleArray?.[0] && possibleArray?.[1]) {
+    const internalResolved = possibleArray?.[1]
       .split(",")
       .map((nextValue) => resolveToken(nextValue.trim(), context));
     return {
@@ -38,12 +59,8 @@ function resolveToken(value: string, context: ASTContext): Value {
       (var_) => var_.name === proposedVariableName,
     );
 
-    if (possibleVariables.length === 0) { // Not a variable? Use it as a literal
-      return {
-        type: "literal",
-        isArray: false,
-        value: value,
-      };
+    if (possibleVariables.length === 0) {
+      throw SyntaxError(`This value is for a variable that does not exist: "${value}"`);
     } else if (possibleVariables.length > 1) {
       throw SyntaxError(`This value can match multiple variables: "${value}"`);
     }
@@ -61,24 +78,16 @@ function resolveToken(value: string, context: ASTContext): Value {
     (obj) => obj.name === proposedObjectName,
   );
 
-  if (possibleObjects.length === 0) { // No matches for context, use a literal, could maybe throw an error in the future
-    return {
-      type: "literal",
-      isArray: false,
-      value: value,
-    };
+  if (possibleObjects.length === 0) {
+    throw SyntaxError(`This value is for a object that does not exist: "${value}"`);
   } else if (possibleObjects.length > 1) {
     throw SyntaxError(`This value can match multiple objects: "${value}"`);
   }
 
   // Search for the key (variable name) in the object
   const possibleVariables = possibleObjects[0].options.filter((var_) => var_.name === proposedObjectKey)
-  if (possibleVariables.length === 0) { // Not on the object? Use as a literal, could maybe throw an error in the future
-    return {
-      type: "literal",
-      isArray: false,
-      value: value,
-    };
+  if (possibleVariables.length === 0) {
+    throw SyntaxError(`This value is for a variable that does not exist under the object "${possibleObjects}": "${value}"`);
   } else if (possibleVariables.length > 1) {
     throw SyntaxError(`This value can match multiple variables under the object "${possibleObjects}": "${value}"`);
   }
