@@ -10,9 +10,32 @@ export type FilterSpec =
 
 export type Value = {
   type: "literal" | keyof UnresolvedTask;
-  value: string | string[] | number | number[]
-};
+} & (
+  | {
+      isArray: false;
+      value: string | number | null;
+    }
+  | {
+      isArray: true;
+      value: Value[];
+    }
+);
 
 export type ResolvedFilterSpec =
-  | { type: "condition"; field: string; op: Op; value: Value }
-  | { type: "group"; logic: "and" | "or"; children: FilterSpec[] };
+  | { type: "condition"; field: Value; op: Op; value: Value }
+  | { type: "group"; logic: "and" | "or"; children: ResolvedFilterSpec[] };
+
+export type ASTContextVariable = {
+  name: string;
+  value: string | number | null;
+};
+
+export type ASTContextObject = {
+  name: keyof UnresolvedTask;
+  options: ASTContextVariable[];
+};
+
+export type ASTContext = {
+  vars: ASTContextVariable[];
+  objects: ASTContextObject[];
+};
