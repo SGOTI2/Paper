@@ -53,7 +53,7 @@ export default function LiveFeedVersion({
   return (
     <>
       {config.showPAPER && "PAPER"}{" "}
-      {config.showVersion && (config.prefix ?? "") + __VERSION__}
+      {config.showVersion && (config.prefix ?? "") + __VERSION__ + (__VERSION__.at(0) === "0" ? "(ALPHA)" : "")}
       {config.showHash && (config.hash ?? "") + __GIT_HASH__}
       {__MODIFIED__ !== "0" && config.showModified && (
         <>
