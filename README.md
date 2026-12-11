@@ -1,6 +1,19 @@
-# Paper - Parts and Production Electronic Resource
+# PAPER - Parts and Production Electronic Resource
 
 ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)![Biome](https://img.shields.io/badge/biome-%2360A5FA.svg?style=for-the-badge&logo=biome&logoColor=white)![Firebase](https://img.shields.io/badge/firebase-%23DD2C00.svg?style=for-the-badge&logo=firebase&logoColor=white)![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+
+> [!IMPORTANT]  
+> This project is still in heavy development. Expect major changes frequently and no documentation.
+
+## Currently in **ALPHA**
+
+| Date        | Goal                                                            |
+| ----------- | --------------------------------------------------------------- |
+| Jul 14 2026 | Proof of Concept                                                |
+| Nov 24 2026 | Alpha (Minimal Viable Product)                                  |
+| Jan 5 2027  | Beta (Core Functionality Needed for 1511 Done)                  |
+| Mar 1 2027  | Full releace (Bugs, Tests, CD/CI, Settings, Adaptability, etc.) |
+| May 1 2027  | Documentation complete                                          |
 
 ### Setup
 
@@ -18,3 +31,10 @@ python3 ./admin/encrypter2000.py
 # Save the key in a safe spot, you'll use it to login to the admin python script
 npm run dev
 ```
+### Commits
+
+Commits should follow the style provided by [Conventional Commits](https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13). Currently, only commits from `SGOTI2` will be considered as long as the project remains in Alpha / Beta while the overall project structure / layout is being created.
+
+### AI Disclosure
+
+AI is/was used in the making of this project purely for creating tests, suggesting code design, and fixing particularly tricky bugs. No AI generated code is/was commited without a human reading every character and understanding its implications. This is the expectation for all future commits.

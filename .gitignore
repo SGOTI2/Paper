@@ -25,6 +25,9 @@ dist-ssr
 
 *.local*
 
+# Vitest reports and artifacts
+.vitest/
+
 *.json
 !biome.json
 *.enc

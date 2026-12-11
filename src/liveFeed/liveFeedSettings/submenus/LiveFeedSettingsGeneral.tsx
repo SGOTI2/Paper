@@ -43,8 +43,8 @@ export default function LiveFeedSettingsGeneral({
             }
           />
           <LiveFeedSettingsFormSwitch
-            title={"Use global listener with subordinate feed hooks model"}
-            currentValue={true}
+            title={"Use AST subscription query compiler instead of filters"}
+            currentValue={false}
             disabled
             onCheckedChange={(_) => {}}
           />
