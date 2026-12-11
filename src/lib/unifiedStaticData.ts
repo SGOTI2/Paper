@@ -20,14 +20,14 @@ type ContextType = {
 let USDUsingStored = false;
 let StoredData: ContextType | null = null;
 
-if (typeof localStorage !== 'undefined') {
+if (typeof localStorage !== "undefined") {
   const storedUSDRaw = localStorage.getItem("USDConfig");
   const storedUSDVersionRaw = localStorage.getItem("USDConfigVersion");
-  
+
   if (storedUSDRaw && storedUSDVersionRaw) {
     const storedVersion = parseInt(storedUSDVersionRaw, 10);
     const bakedVersion = parseInt(__BUILD_TIME__, 10);
-  
+
     if (storedVersion < bakedVersion) {
       localStorage.removeItem("USDConfig");
       localStorage.removeItem("USDConfigVersion");

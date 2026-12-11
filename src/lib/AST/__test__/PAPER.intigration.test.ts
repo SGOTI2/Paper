@@ -3,12 +3,8 @@ import { resolveTask } from "../../networking/convertDoc";
 import { TaskPriority, TaskStatus } from "../../networking/types";
 import type { USD } from "../../unifiedStaticData";
 import { ASTFilterSolvesTrue } from "../AST";
+import { condition } from "../filterSpecBuilder.ts";
 import PAPERContext from "../PAPERcontext";
-import type { FilterSpec, Op } from "../types";
-
-function condition(lhs: string, op: Op, rhs: string): FilterSpec {
-  return { type: "condition", lhs, op, rhs };
-}
 
 //@ts-expect-error: Type of the config file just needs to match USD.ContextType
 vi.mock(import("../../../../USD.cfg.ts"), () => ({

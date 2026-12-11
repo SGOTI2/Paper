@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ASTFilterSolvesTrue } from "../AST";
-import type { ASTContext, FilterSpec, Op } from "../types";
+import { condition } from "../filterSpecBuilder";
+import type { ASTContext, FilterSpec } from "../types";
 
 const baseContext: ASTContext = {
   vars: [
@@ -11,10 +12,6 @@ const baseContext: ASTContext = {
   ],
   objects: [],
 };
-
-function condition(lhs: string, op: Op, rhs: string): FilterSpec {
-  return { type: "condition", lhs, op, rhs };
-}
 
 describe("ASTFilterSolvesTrue - basic comparisons", () => {
   it("solves equality (eq) when values match", () => {
