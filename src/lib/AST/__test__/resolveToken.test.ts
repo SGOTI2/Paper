@@ -52,9 +52,9 @@ describe("resolveToken - number literals", () => {
     expect(resolveToken("-1245.6789...", noContext)).toStrictEqual(
       literal(-1245.6789),
     );
-    expect(
-      resolveToken("-1245.6789..[..*{}].]", noContext),
-    ).toStrictEqual(literal(-1245.6789));
+    expect(resolveToken("-1245.6789..[..*{}].]", noContext)).toStrictEqual(
+      literal(-1245.6789),
+    );
   });
 });
 

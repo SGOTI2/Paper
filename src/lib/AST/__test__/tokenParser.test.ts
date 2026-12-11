@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import parseTokens from "../parseTokens";
-import type {
-  ASTContext,
-  FilterSpec,
-  Op,
-  ResolvedFilterSpec,
-} from "../types";
+import type { ASTContext, FilterSpec, Op, ResolvedFilterSpec } from "../types";
 
 const noContext: ASTContext = {
   vars: [],

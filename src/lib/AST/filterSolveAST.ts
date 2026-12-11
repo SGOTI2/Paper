@@ -21,6 +21,7 @@ export default function filterSolveAST(
   const rhs = resolvedFilterSpec.rhs.value;
 
   if (lhs === null || rhs === null) {
+    // biome-ignore format: Logic readability
     switch (resolvedFilterSpec.op) {
       case "eq":  return lhs === rhs;
       case "neq": return lhs !== rhs;

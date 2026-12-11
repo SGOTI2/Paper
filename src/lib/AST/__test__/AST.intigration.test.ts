@@ -12,11 +12,7 @@ const baseContext: ASTContext = {
   objects: [],
 };
 
-function condition(
-  lhs: string,
-  op: Op,
-  rhs: string,
-): FilterSpec {
+function condition(lhs: string, op: Op, rhs: string): FilterSpec {
   return { type: "condition", lhs, op, rhs };
 }
 
@@ -28,9 +24,9 @@ describe("ASTFilterSolvesTrue - basic comparisons", () => {
   });
 
   it("solves inequality (neq) when values differ", () => {
-    expect(ASTFilterSolvesTrue(condition("age", "neq", "30"), baseContext)).toBe(
-      true,
-    );
+    expect(
+      ASTFilterSolvesTrue(condition("age", "neq", "30"), baseContext),
+    ).toBe(true);
   });
 
   it("solves less-than (lt)", () => {
@@ -40,15 +36,15 @@ describe("ASTFilterSolvesTrue - basic comparisons", () => {
   });
 
   it("solves less-than-or-equal (lte)", () => {
-    expect(ASTFilterSolvesTrue(condition("age", "lte", "25"), baseContext)).toBe(
-      true,
-    );
+    expect(
+      ASTFilterSolvesTrue(condition("age", "lte", "25"), baseContext),
+    ).toBe(true);
   });
 
   it("solves greater-than (gt)", () => {
-    expect(ASTFilterSolvesTrue(condition("score", "gt", "80"), baseContext)).toBe(
-      true,
-    );
+    expect(
+      ASTFilterSolvesTrue(condition("score", "gt", "80"), baseContext),
+    ).toBe(true);
   });
 
   it("solves greater-than-or-equal (gte)", () => {
@@ -79,9 +75,9 @@ describe("ASTFilterSolvesTrue - literal types", () => {
 
   it("returns false when the number and string literals do not match", () => {
     // age resolves to the number 25, rhs "25" (unquoted) also number -> true
-    expect(
-      ASTFilterSolvesTrue(condition("age", "eq", "25"), baseContext),
-    ).toBe(true);
+    expect(ASTFilterSolvesTrue(condition("age", "eq", "25"), baseContext)).toBe(
+      true,
+    );
     // name resolves to a string, rhs number 25 -> both literal type, but values differ
     expect(
       ASTFilterSolvesTrue(condition("name", "eq", "25"), baseContext),
@@ -134,7 +130,10 @@ describe("ASTFilterSolvesTrue - groups", () => {
         {
           type: "group",
           logic: "or",
-          children: [condition("age", "eq", "99"), condition("age", "eq", "25")],
+          children: [
+            condition("age", "eq", "99"),
+            condition("age", "eq", "25"),
+          ],
         },
         condition("score", "gte", "90"),
       ],
@@ -156,17 +155,17 @@ describe("ASTFilterSolvesTrue - type checking", () => {
     };
     // lhs "status.level" resolves to type "status" (maintained token),
     // rhs 0 resolves to type number -> type mismatch -> false.
-    expect(ASTFilterSolvesTrue(condition("status.level", "eq", "0"), context)).toBe(
-      false,
-    );
+    expect(
+      ASTFilterSolvesTrue(condition("status.level", "eq", "0"), context),
+    ).toBe(false);
   });
 });
 
 describe("ASTFilterSolvesTrue - null values", () => {
   it("solves equality (eq) when both sides are null", () => {
-    expect(ASTFilterSolvesTrue(condition("empty", "eq", "empty"), baseContext)).toBe(
-      true,
-    );
+    expect(
+      ASTFilterSolvesTrue(condition("empty", "eq", "empty"), baseContext),
+    ).toBe(true);
   });
 
   it("returns false for inequality (neq) when both sides are null", () => {
