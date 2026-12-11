@@ -17,8 +17,18 @@ export default function filterSolveAST(
     else return resolvedFilterSpec.children.some(recurse);
   }
 
-  const lhs = resolvedFilterSpec.lhs;
-  const rhs = resolvedFilterSpec.rhs;
+  const lhs = resolvedFilterSpec.lhs.value;
+  const rhs = resolvedFilterSpec.rhs.value;
+
+  if (lhs === null || rhs === null) {
+    switch (resolvedFilterSpec.op) {
+      case "eq":  return lhs === rhs;
+      case "neq": return lhs !== rhs;
+      default:
+        return false;
+    }
+  }
+
   // biome-ignore format: Logic readability
   switch (resolvedFilterSpec.op) {
     case "eq":  return lhs === rhs;
